@@ -9,3 +9,5 @@ __pycache__/
 .claude/
 # Clé personnelle : ne doit jamais être publiée
 donnees/cle-google.txt
+.vercel/
+.env*

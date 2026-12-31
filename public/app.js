@@ -1,8 +1,9 @@
 import { mergeAll, countKinds, distanceKm, LABELS } from './merge.js';
-import { matchResto, decide, GOOD } from './recherche.js';
+import { matchResto, findRestos, decide, GOOD } from './recherche.js';
 import { words } from './texte.js';
 import { gallery, setupPhotos } from './photos.js';
 import { drawCertifs } from './certifs.js';
+import { kept, keep, forget } from './ajouts.js';
 
 const $ = (id) => document.getElementById(id);
 const KINDS = {
@@ -54,10 +55,12 @@ const dot = (k) => el('span', { className: `dot${k === 'supplied' ? ' ring' : k 
 const plural = (n, word) => `${n} ${word.replace(/\(s\)/g, n > 1 ? 's' : '')}`;
 const km = (d) => (d >= 100 ? `${Math.round(d)} km` : d < 1 ? `${Math.round(d * 100) * 10} m` : `${d.toFixed(1).replace('.', ',')} km`);
 const frDate = (iso) => (iso ? new Date(`${iso}T12:00`).toLocaleDateString('fr-FR') : '');
+const AT_HOME = ['localhost', '127.0.0.1'].includes(location.hostname); // sur le PC, sinon en ligne
 async function api(url, options) {
-  const res = await fetch(url, options).catch(() => { throw Object.assign(new Error('L’appli est arrêtée.'), { offline: true }); });
+  const res = await fetch(url, options).catch(() => { throw Object.assign(new Error(AT_HOME ? 'L’appli est arrêtée.' : 'Pas de connexion.'), { offline: true }); });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Le serveur ne répond pas.');
+  if (res.status === 401 && url !== '/api/acces' && !$('lock').open) $('lock').showModal(); // version en ligne : le mot de passe d'abord
+  if (!res.ok) throw Object.assign(new Error(data.error || 'Le serveur ne répond pas.'), { status: res.status });
   return data;
 }
 
@@ -69,7 +72,7 @@ let results = {}, status = {}, reason = {}, reach = {}, withdrawn = [], restos =
 let found = null; // recherche d'un resto par son nom : { q, bySource, official, checked, more, missing, close }
 let updated = {}, needFit = false, listScroll = 0;
 const PAGE = 150; // restos affichés par groupe avant « Afficher la suite »
-let limits = {};
+let limits = {}, osmFixed = false;
 try { for (const [k, on] of Object.entries(JSON.parse(localStorage.getItem('filtres')) || {})) if (KINDS[k]) KINDS[k].on = !!on; } catch { /* rien d'enregistré */ }
 function setFilter(k, on) {
   KINDS[k].on = on;
@@ -185,10 +188,12 @@ async function load(source, id = run) {
   let next;
   try {
     const data = await api(`/api/source/${source}?lat=${zone.lat}&lng=${zone.lng}&radius=${zone.radius}`);
+    if (source === 'mine') data.items = [...data.items, ...kept().filter((r) => distanceKm(r, zone) <= zone.radius)];
     next = data.capped ? 'capped' : 'ok';
     if (id === run) {
       results[source] = data.items;
       updated[source] = data.updated;
+      if (source === 'osm') osmFixed = !!data.fixed;
       // Une source limitée donne les plus proches : tout est là jusqu'au plus lointain reçu.
       reach[source] = Math.max(0, ...data.items.map((r) => distanceKm(r, zone)));
     }
@@ -291,6 +296,7 @@ const stopped = () => Object.keys(status).length > 0 && Object.values(status).ev
 function emptyScreen() {
   const loading = Object.values(status).includes('loading');
   if (!found && stopped()) {
+    if (!AT_HOME) return ['Hors ligne', 'Pas de connexion', ['Vérifie ton réseau, puis réessaie.'], [act('Réessayer', () => search(), true)]];
     return ['Hors service', 'L’appli est arrêtée', ['Le serveur sur ton PC ne répond plus. Double-clique sur lancer.cmd, puis réessaie.'], [act('Réessayer', () => search(), true)]];
   }
   if (restos.length || (loading && !found)) return null;
@@ -441,7 +447,7 @@ function renderOrigins() {
   const day = (s) => (updated[s] ? `du ${frDate(updated[s])}` : 'de date inconnue');
   const live = [['AVS, Achahada, Mosquée de Lyon', 'Lus en direct sur leurs sites à chaque recherche. Un ajout ou un retrait se voit dans l’heure.'],
     ['Assalam Tomblaine', 'Lu sur le site de la mosquée, revérifié toutes les 12 heures.'],
-    ['OpenStreetMap', `Copie ${day('osm')}, remise à jour toute seule chaque semaine.`],
+    ['OpenStreetMap', `Copie ${day('osm')}, ${osmFixed ? 'remise à jour quand tu republies l’appli' : 'remise à jour toute seule chaque semaine'}.`],
     ['Viande certifiée', `Sites des restos lus le ${frDate(updated.supplied) || '?'}. Ne se met pas à jour tout seul.`],
     ['Overture Maps', `Copie ${day('overture')}. Ne se met pas à jour toute seule. © Overture Maps Foundation`]];
   $('origins').replaceChildren(...live.flatMap(([t, d]) => [el('dt', {}, t), el('dd', {}, d)]));
@@ -569,8 +575,12 @@ async function find(q, only = '') {
     only === 'place' ? { best: 0 } : api(`/api/search?q=${encodeURIComponent(q)}&lat=${zone.lat}&lng=${zone.lng}`).catch((e) => e),
   ]);
   if (id !== asked) return; // une recherche plus récente a démarré
+  if (hits.bySource) { // les ajouts gardés sur l'appareil, que le serveur ne connaît pas
+    const own = findRestos(q, { mine: kept() }, (r) => distanceKm(r, zone));
+    if (own.bySource.mine) { hits.bySource.mine = [...(hits.bySource.mine || []), ...own.bySource.mine]; hits.best = Math.max(hits.best, own.best); }
+  }
   const noPlaces = places instanceof Error, noHits = hits instanceof Error;
-  if (noPlaces && noHits || (only && (noPlaces || noHits))) return say(places.offline || hits.offline ? 'L’appli est arrêtée. Double-clique sur lancer.cmd sur ton PC, puis réessaie.' : 'La recherche ne répond pas. Réessaie dans un instant.');
+  if (noPlaces && noHits || (only && (noPlaces || noHits))) return say(!AT_HOME && (places.offline || hits.offline) ? 'Pas de connexion. Vérifie ton réseau, puis réessaie.' : places.offline || hits.offline ? 'L’appli est arrêtée. Double-clique sur lancer.cmd sur ton PC, puis réessaie.' : 'La recherche ne répond pas. Réessaie dans un instant.');
   const list = noPlaces ? [] : places, best = noHits ? 0 : hits.best;
   const choice = only || decide(q, list, best);
   if (choice === 'place') {
@@ -643,6 +653,7 @@ $('add-form').addEventListener('submit', async (e) => {
     const item = await api('/api/mine', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))),
     });
+    if (item.keep) { delete item.keep; keep(item); }
     form.reset(); $('add').close();
     Object.assign(zone, { lat: item.lat, lng: item.lng, label: item.name, q: '' });
     $('others').hidden = true;
@@ -656,7 +667,7 @@ $('add-form').addEventListener('submit', async (e) => {
 });
 async function removeMine(p) {
   if (!confirm(`Supprimer « ${p.name} » de tes ajouts ?`)) return;
-  try { await api(`/api/mine/${encodeURIComponent(p.id)}`, { method: 'DELETE' }); await load('mine'); }
+  try { if (!forget(p.id)) await api(`/api/mine/${encodeURIComponent(p.id)}`, { method: 'DELETE' }); await load('mine'); }
   catch (err) { say(err.message); }
 }
 
@@ -669,8 +680,28 @@ window.addEventListener('popstate', () => {
 window.addEventListener('hashchange', applyView);
 mobile.addEventListener('change', applyView);
 applyView();
-const start = new URLSearchParams(location.search);
-search({ keepFound: true });
-if (start.get('resto')) find(start.get('resto'), 'resto');
-else if (start.get('q')) { history.replaceState(null, '', location.pathname); find(start.get('q')); } // venu de la page d'erreur
-api('/api/source/withdrawn?lat=0&lng=0&radius=1').then((d) => { withdrawn = d.items; render(); }).catch(() => { /* avertissement facultatif */ });
+// Échap ou le bouton retour d'Android ferment la fenêtre : on la rouvre, car il n'y a rien à voir derrière sans mot de passe.
+$('lock').addEventListener('close', () => $('lock').showModal());
+$('lock-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = e.target.querySelector('.main');
+  button.disabled = true; $('lock-error').textContent = '';
+  try {
+    await api('/api/acces', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: $('lock-code').value }) });
+    location.reload();
+  } catch (err) { $('lock-error').textContent = err.message; button.disabled = false; $('lock-code').select(); }
+});
+
+async function begin() {
+  if (!AT_HOME) {
+    // Un seul appel d'abord : si le mot de passe manque, on ne lance pas toute la recherche pour rien.
+    const refused = await api('/api/config').then(() => null, (e) => (e.status ? e : null));
+    if (refused) { if (refused.status !== 401) say(refused.message); return; }
+  }
+  const start = new URLSearchParams(location.search);
+  search({ keepFound: true });
+  if (start.get('resto')) find(start.get('resto'), 'resto');
+  else if (start.get('q')) { history.replaceState(null, '', location.pathname); find(start.get('q')); } // venu de la page d'erreur
+  api('/api/source/withdrawn?lat=0&lng=0&radius=1').then((d) => { withdrawn = d.items; render(); }).catch(() => { /* avertissement facultatif */ });
+}
+begin();

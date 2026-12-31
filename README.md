@@ -12,6 +12,23 @@ node server.mjs
 
 Puis ouvrir http://localhost:4180. Sous Windows, on peut aussi double-cliquer sur `lancer.cmd`.
 
+## Y accéder depuis son téléphone, avec Vercel
+
+L’adresse Vercel est visible de tout Internet : l’appli demande donc un mot de passe, et n’affiche aucun resto sans lui.
+
+1. Dans Vercel, importer ce dépôt et laisser le préréglage « Other ».
+2. Dans « Environment Variables », ajouter `MOT_DE_PASSE`, avec au moins 12 caractères. Ne jamais l’écrire dans le dépôt.
+3. Cliquer sur Deploy, ouvrir l’adresse sur le téléphone et taper le mot de passe. L’appareil s’en souvient un an.
+
+Après un changement de variable, il faut redéployer. Changer le mot de passe déconnecte tous les appareils.
+
+En ligne, deux choses changent :
+
+- Les ajouts restent sur l’appareil où ils sont faits, car Vercel n’enregistre pas de fichier.
+- OpenStreetMap se met à jour seulement quand on republie l’appli avec un nouveau `donnees/osm-france.json`.
+
+Pour Google, mettre la clé dans la variable `CLE_GOOGLE` et ajouter l’adresse Vercel aux sites autorisés de la clé.
+
 ## Chercher
 
 Le même champ accepte une ville, une adresse ou le nom d’un resto. Pour un resto, l’appli liste toutes ses adresses en France, de la plus proche à la plus lointaine, même avec une faute de frappe. On peut préciser la ville : « quick nancy ».

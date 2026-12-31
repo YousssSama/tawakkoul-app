@@ -233,11 +233,13 @@ h1 { white-space: nowrap; font-size: 21px; font-weight: 700; font-stretch: 108%;
 /* ---------- fenêtres ---------- */
 dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 12px; padding: 24px; color: var(--ink); }
 dialog::backdrop { background: rgb(31 26 61 / .55); }
+#lock { max-width: 400px; }
+#lock::backdrop { background: var(--ink); }
 dialog h2 { font-size: 23px; font-weight: 700; letter-spacing: -.01em; }
-#add-form { display: grid; gap: 16px; }
-#add-form label { display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
-#add-form input, #add-form select, #add-form textarea { font-size: 16px; font-weight: 400; min-height: 46px; }
-#add-form small { font-size: 14px; font-weight: 400; color: var(--muted); }
+:is(#add-form, #lock-form) { display: grid; gap: 16px; }
+:is(#add-form, #lock-form) label { display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
+:is(#add-form, #lock-form) input, :is(#add-form, #lock-form) select, :is(#add-form, #lock-form) textarea { font-size: 16px; font-weight: 400; min-height: 46px; }
+:is(#add-form, #lock-form) small { font-size: 14px; font-weight: 400; color: var(--muted); }
 .actions { display: flex; justify-content: flex-end; gap: 8px; }
 .error { margin: 0; color: var(--alarm); font-size: 15px; }
 .error:empty { display: none; }

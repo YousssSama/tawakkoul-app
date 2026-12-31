@@ -1,19 +1,22 @@
-// Serveur local de la carte des restos halal. Aucune dépendance : node server.mjs
+// Serveur de la carte des restos halal. Aucune dépendance : node server.mjs
+// Sur Vercel, api/index.mjs lance le même code en ligne : mot de passe obligatoire, et aucun fichier écrit.
 import http from 'node:http';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { distanceKm } from './public/merge.js';
 import { pickCities, findRestos, closeNames } from './public/recherche.js';
 import { sitePhotos, streetView } from './photos.mjs';
 import { request, text, fetchOsm, fetchFrance } from './osm.mjs';
+import { isOpen, unlock, ready } from './verrou.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const MINE = path.join(ROOT, 'donnees', 'mes-restos.json');
 const PORT = Number(process.env.PORT) || 4180;
 const MIN = 60_000;
+let online = false;
 
 // ---------- outils ----------
 const cache = new Map();
@@ -97,8 +100,8 @@ function refreshFrance() {
 }
 async function osm({ lat, lng, radius }) {
   france ||= await readFile(OSM_FILE, 'utf8').then(JSON.parse).catch(() => null);
-  if (!france || Date.now() - france.at > WEEK) refreshFrance();
-  if (france) return { items: near(france.items, lat, lng, radius), updated: new Date(france.at).toISOString().slice(0, 10) };
+  if (!online && (!france || Date.now() - france.at > WEEK)) refreshFrance();
+  if (france) return { items: near(france.items, lat, lng, radius), updated: new Date(france.at).toISOString().slice(0, 10), fixed: online };
   // Tout premier lancement, sans fichier : on lit seulement la zone demandée.
   return { items: await cached(`osm:${lat.toFixed(3)},${lng.toFixed(3)},${radius}`, 60 * MIN, () => fetchOsm(`(around:${radius * 1000},${lat},${lng})`)) };
 }
@@ -220,13 +223,14 @@ async function addMine(body) {
     id: `mine-${randomUUID()}`, name, address: place.label, zip: '', city: '', lat: place.lat, lng: place.lng,
     cert: body.cert, note: clip(body.note, 500), updated: new Date().toISOString().slice(0, 10),
   };
+  if (online) return { ...item, keep: true }; // rien ne s'enregistre en ligne : la page garde l'ajout sur l'appareil
   await locked(async () => writeMine([...(await readMine()), item]));
   return item;
 }
 
 // ---------- HTTP ----------
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
-const SOURCES = { avs, argml, achahada, assalam, supplied, osm, overture, withdrawn, mine: async (p) => ({ items: near(await readMine(), p.lat, p.lng, p.radius) }) };
+const SOURCES = { avs, argml, achahada, assalam, supplied, osm, overture, withdrawn, mine: async (p) => ({ items: online ? [] : near(await readMine(), p.lat, p.lng, p.radius) }) };
 const TYPES = { '.woff2': 'font/woff2', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 // Un resto cherché par son nom, partout en France. Achahada et la Mosquée de Lyon ne le permettent pas :
@@ -265,21 +269,37 @@ const ERRORS = {
 async function errorPage(status) {
   const [stamp, title, message] = ERRORS[status] || ERRORS[500];
   const html = await readFile(path.join(ROOT, 'pages', 'erreur.html'), 'utf8');
-  const values = { stamp, title, message };
+  const values = { stamp, title, message: online && status !== 404 ? 'L’erreur vient de l’appli, pas de toi. Recharge la page dans un instant.' : message };
   return html.replace(/\{\{(\w+)\}\}/g, (_, k) => escape(values[k] ?? ''));
 }
 
 async function readBody(req) {
-  let raw = '';
-  for await (const chunk of req) { raw += chunk; if (raw.length > 20_000) throw new HttpError(413, 'Message trop long.'); }
+  // Vercel a déjà lu le message ; y accéder échoue s'il est mal écrit.
+  let given;
+  try { given = req.body; } catch { throw new HttpError(400, 'Message illisible.'); }
+  if (given && typeof given === 'object' && !Buffer.isBuffer(given)) return given;
+  let raw = given ? String(given) : '';
+  if (given === undefined) for await (const chunk of req) { raw += chunk; if (raw.length > 20_000) break; }
+  if (raw.length > 20_000) throw new HttpError(413, 'Message trop long.');
   try { return JSON.parse(raw); } catch { throw new HttpError(400, 'Message illisible.'); }
 }
 
-async function route(req, url) {
+async function route(req, url, res) {
   const p = url.pathname;
+  // Empêche un autre site ouvert dans le navigateur d'écrire dans tes données.
+  if (req.method !== 'GET' && req.headers.origin !== `${online ? 'https' : 'http'}://${req.headers.host}`) throw new HttpError(403, 'Origine refusée.');
+  if (online) {
+    const secret = process.env.MOT_DE_PASSE;
+    if (!ready(secret)) throw new HttpError(503, 'Le mot de passe n’est pas réglé. Dans Vercel, ajoute MOT_DE_PASSE (12 caractères au moins), puis redéploie.');
+    if (p === '/api/acces' && req.method === 'POST') {
+      const cookie = unlock((await readBody(req))?.code, secret);
+      if (!cookie) { await new Promise((r) => setTimeout(r, 1000)); throw new HttpError(401, 'Ce n’est pas le bon mot de passe.'); }
+      res.setHeader('Set-Cookie', cookie);
+      return { ok: true };
+    }
+    if (!isOpen(req.headers.cookie, secret)) throw new HttpError(401, 'Mot de passe demandé.');
+  }
   if (req.method !== 'GET') {
-    // Empêche un autre site ouvert dans le navigateur d'écrire dans tes données.
-    if (req.headers.origin !== `http://${req.headers.host}`) throw new HttpError(403, 'Origine refusée.');
     if (p === '/api/mine' && req.method === 'POST') return addMine(await readBody(req));
     if (p.startsWith('/api/mine/') && req.method === 'DELETE') {
       const id = decodeURIComponent(p.slice('/api/mine/'.length));
@@ -292,7 +312,7 @@ async function route(req, url) {
     const q = (url.searchParams.get('q') || '').trim().slice(0, 200);
     return q.length < 3 ? [] : places(q);
   }
-  if (p === '/api/config') return { google: (await readFile(path.join(ROOT, 'donnees', 'cle-google.txt'), 'utf8').catch(() => '')).trim() };
+  if (p === '/api/config') return { google: (process.env.CLE_GOOGLE || await readFile(path.join(ROOT, 'donnees', 'cle-google.txt'), 'utf8').catch(() => '')).trim() };
   if (p === '/api/photos' || p === '/api/street') {
     const [lat, lng] = ['lat', 'lng'].map((k) => Number(url.searchParams.get(k) || NaN));
     if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw new HttpError(400, 'Zone invalide.');
@@ -319,15 +339,15 @@ async function route(req, url) {
   throw new HttpError(404, 'Page introuvable.');
 }
 
-http.createServer(async (req, res) => {
+async function handle(req, res) {
   const json = (status, data) => {
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify(data));
   };
   try {
-    if (![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) throw new HttpError(403, 'Hôte refusé.');
+    if (!online && ![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) throw new HttpError(403, 'Hôte refusé.');
     const url = new URL(req.url, `http://${req.headers.host}`);
-    if (url.pathname.startsWith('/api/')) return json(200, await route(req, url));
+    if (url.pathname.startsWith('/api/')) return json(200, await route(req, url, res));
     let name;
     try { name = decodeURIComponent(url.pathname); } catch { throw new HttpError(404, 'Page introuvable.'); }
     const file = path.normalize(path.join(PUBLIC, name === '/' ? 'index.html' : name));
@@ -344,4 +364,12 @@ http.createServer(async (req, res) => {
     }
     json(e.status || 500, { error: e.status ? e.message : 'Erreur du serveur.' });
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`Carte prête : http://localhost:${PORT}`));
+}
+export function createHandler(options = {}) {
+  online = !!options.online;
+  return handle;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  http.createServer(createHandler()).listen(PORT, '127.0.0.1', () => console.log(`Carte prête : http://localhost:${PORT}`));
+}

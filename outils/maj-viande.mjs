@@ -2,7 +2,7 @@
 // Pour chaque resto d'une cuisine concernée (OpenStreetMap, Overture, et donnees/sites-a-lire.json) qui a un site,
 // on lit l'accueil et au plus deux pages utiles, on cherche le nom d'un certificateur et on garde la phrase exacte comme preuve.
 // Usage : node outils/maj-viande.mjs           toute la France, une quinzaine de minutes
-//         node outils/maj-viande.mjs --belgique   seulement la Belgique, deux minutes environ
+//         node outils/maj-viande.mjs --pays=BE    un seul voisin (BE ou LU), deux minutes au plus
 //         node outils/maj-viande.mjs --sites   seulement donnees/sites-a-lire.json, quelques secondes
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { readPage, isWebSite, allowedBy, dropBlocks, tagsOf, attribute } from './lire-page.mjs';
 import { fillAddresses } from '../osm.mjs';
-import { isBelgian, tidy } from '../belgique.mjs';
+import { ABROAD, tidy } from '../pays.mjs';
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'donnees');
 const UA = 'carte-halal-locale/1.0';
@@ -115,8 +115,9 @@ async function seeds() {
   return out;
 }
 
-async function restaurants(belgium) {
-  const query = `[out:json][timeout:120];area["ISO3166-1"="${belgium ? 'BE' : 'FR'}"][admin_level=2]->.f;
+// country : BE ou LU ; rien pour la France
+async function restaurants(country) {
+  const query = `[out:json][timeout:120];area["ISO3166-1"="${country || 'FR'}"][admin_level=2]->.f;
     (nwr(area.f)["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]["diet:halal"~"^(yes|only)$"][~"^(website|contact:website|url)$"~"."];
      nwr(area.f)["amenity"~"^(restaurant|fast_food)$"]["diet:halal"!="no"]["cuisine"~"burger|chicken|kebab|tacos|turkish|lebanese|syrian|moroccan|algerian|tunisian|couscous|oriental|arab|persian|afghan|indian|pakistani|african|senegalese|thai|asian|wok|chinese|vietnamese|grill|steak|barbecue|american|pizza|sandwich|bagel|mexican"][~"^(website|contact:website|url)$"~"."];
     );out center tags;`;
@@ -125,19 +126,21 @@ async function restaurants(belgium) {
   });
   if (!res.ok) throw new Error(`OpenStreetMap : réponse ${res.status}`);
   const osm = (await res.json()).elements.filter((e) => e.tags.name).map(({ tags: t, ...e }) => ({
-    id: `osm-${e.type}-${e.id}`, name: t.name, ...(belgium && { country: 'BE' }), address: t['addr:street'] ? [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ') : '',
+    id: `osm-${e.type}-${e.id}`, name: t.name, ...(country && { country }), address: t['addr:street'] ? [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ') : '',
     zip: t['addr:postcode'] || '', city: t['addr:city'] || '', lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon,
     phone: t.phone || t['contact:phone'] || '', site: t.website || t['contact:website'] || t.url,
   }));
   const { items } = JSON.parse(await readFile(path.join(DATA, 'overture-halal.json'), 'utf8'));
   const ov = items.filter((r) => r.site && r.confidence >= 0.5).map(({ confidence, type, updated, ...r }) => ({ ...r, id: `overture-${r.id}` }));
-  return [...(belgium ? [] : await seeds()), ...ov.filter((r) => isBelgian(r) === belgium), ...osm].map(tidy);
+  return [...(country ? [] : await seeds()), ...ov.filter((r) => r.country === country), ...osm].map(tidy);
 }
 
 async function main() {
-  const onlySeeds = process.argv.includes('--sites'), onlyBelgium = process.argv.includes('--belgique');
+  const onlySeeds = process.argv.includes('--sites'), only = process.argv.find((a) => a.startsWith('--pays='))?.slice(7);
+  if (only && !ABROAD[only]) throw new Error(`Pays inconnu : ${only}. Choix : ${Object.keys(ABROAD).join(', ')}`);
+  const everywhere = async () => { const all = []; for (const c of [undefined, ...Object.keys(ABROAD)]) all.push(...(await restaurants(c))); return all; };
   const bySite = new Map();
-  for (const r of await (onlySeeds ? seeds() : onlyBelgium ? restaurants(true) : [...(await restaurants(false)), ...(await restaurants(true))])) {
+  for (const r of await (onlySeeds ? seeds() : only ? restaurants(only) : everywhere())) {
     try {
       const u = new URL(/^https?:/i.test(r.site) ? r.site : `https://${r.site}`);
       if (!isWebSite(u) || SKIP.test(u.hostname)) continue;
@@ -187,9 +190,9 @@ async function main() {
   console.log('second essai pour', retry.length, 'sites');
   queue.push(...retry);
   await readAll(true);
-  if (onlySeeds || onlyBelgium) {
+  if (onlySeeds || only) {
     const old = JSON.parse(await readFile(path.join(DATA, 'viande-certifiee.json'), 'utf8')).items;
-    out.push(...old.filter((r) => (onlySeeds ? !r.id.startsWith('main-') : r.id.startsWith('main-') || !isBelgian(r))));
+    out.push(...old.filter((r) => (onlySeeds ? !r.id.startsWith('main-') : r.id.startsWith('main-') || r.country !== only)));
   }
   await fillAddresses(out); // adresse retrouvée d'après la position quand la fiche n'en a pas
   out.sort((a, b) => a.name.localeCompare(b.name));

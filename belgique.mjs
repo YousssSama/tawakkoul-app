@@ -6,7 +6,6 @@ import { request } from './web.mjs';
 import { words } from './public/texte.js';
 import { distanceKm } from './public/merge.js';
 
-export const isBelgian = (r) => r.country === 'BE';
 export const inBrussels = (zip) => /^1(?:0\d\d|1\d\d|20\d|210)$/.test(zip);
 
 const BRUSSELS = [
@@ -36,7 +35,7 @@ const BRUSSELS = [
 ];
 // Le reste du pays : donnees/communes-belges.json, fabriqué par outils/maj-communes.py, la plus peuplée d'abord
 const OTHERS = JSON.parse(readFileSync(new URL('./donnees/communes-belges.json', import.meta.url), 'utf8'));
-const PLACES = [...BRUSSELS, ...OTHERS].map(([zip, name, others, lat, lng, people]) => ({ zip, name, names: [name, ...others], lat, lng, people }));
+const PLACES = [...BRUSSELS, ...OTHERS].map(([zip, name, others, lat, lng, people]) => ({ country: 'BE', zip, name, names: [name, ...others], lat, lng, people }));
 const spelled = (s) => words(s).join(' ');
 const BY_ZIP = new Map(), BY_NAME = new Map();
 for (const p of PLACES) {
@@ -133,15 +132,14 @@ async function urbisAddress(q, limit = 5) {
 
 // ---------- fiches des restos ----------
 // En Belgique le numéro suit la rue, et les rues ont souvent deux noms : « Chaussée de Mons - Bergensesteenweg 200 ».
-export function tidy(r) {
-  if (!isBelgian(r)) return r;
-  const number = String(r.address || '').match(/^(.*?\D)[\s,]+(\d+\s?[a-z]?)$/i);
-  const street = (number ? number[1] : String(r.address || '')).split(/ [-–/] /)[0].replace(/[\s,]+$/, '');
-  return { ...r, address: number ? `${number[2]} ${street}` : street, city: cityOf(r) };
+export function numberFirst(address) {
+  const number = String(address || '').match(/^(.*?\D)[\s,]+(\d+\s?[a-z]?)$/i);
+  const street = (number ? number[1] : String(address || '')).split(/ [-–/] /)[0].replace(/[\s,]+$/, '');
+  return number ? `${number[2]} ${street}` : street;
 }
+export const tidy = (r) => ({ ...r, address: numberFirst(r.address), city: cityOf(r) });
 // Les autres noms de sa ville, pour la recherche par nom
 export function withAlias(r) {
-  if (!isBelgian(r)) return r;
   const own = spelled(r.city || ''), names = BY_ZIP.get(r.zip)?.find((p) => spelled(p.name) === own)?.names.slice(1) || [];
   return { ...r, alias: inBrussels(r.zip) ? [...names, 'Bruxelles', 'Brussel'] : names };
 }
@@ -163,8 +161,8 @@ const REVERSE = { urbis: async (r) => {
 const nearest = (r) => PLACES.reduce((best, p) => { const d = distanceKm(r, p); return d < best.d ? { d, p } : best; }, { d: 6, p: null }).p;
 const isFlemish = (zip) => /^(1[5-9]|[23]|[89])\d+$/.test(zip);
 // Adresse retrouvée d'après la position. En Wallonie, sans service pour cela, on demande à OpenStreetMap le numéro voisin (osm.mjs).
-export async function fillBelgium(items, neighbours) {
-  const queue = items.filter((r) => isBelgian(r) && !(r.address && r.zip && r.city)), later = [];
+export async function fill(items, neighbours) {
+  const queue = items.filter((r) => !(r.address && r.zip && r.city)), later = [];
   let failed = 0;
   const complete = (r, a) => {
     if (a && distanceKm(r, a) <= 0.08) {
@@ -183,7 +181,7 @@ export async function fillBelgium(items, neighbours) {
     const found = await neighbours(later).catch((e) => { console.error('[adresses de Wallonie]', e.message); return []; });
     for (const r of later) complete(r, found.map((a) => ({ a, d: distanceKm(r, a) })).sort((x, y) => x.d - y.d)[0]?.a);
   }
-  for (const r of items.filter(isBelgian)) {
+  for (const r of items) {
     r.zip ||= nearest(r)?.zip || '';
     r.city = cityOf(r) || nearest(r)?.name || '';
   }

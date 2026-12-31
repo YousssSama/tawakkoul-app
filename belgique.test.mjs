@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { withAlias, belgianTyped, plausible, communeFeatures, isBelgian, tidy } from './belgique.mjs';
+import { belgianTyped, plausible } from './belgique.mjs';
+import { communeFeatures, tidy, withAlias } from './pays.mjs';
 import { pickCities } from './public/recherche.js';
 import { mergeAll } from './public/merge.js';
 
@@ -26,9 +27,9 @@ test('les adresses belges s’écrivent comme les autres', () => {
   assert.ok(withAlias(antwerp).alias.includes('Antwerpen'));
   assert.equal(tidy({ lat: 48.69, lng: 6.18, address: 'Rue X 12' }).address, 'Rue X 12');
 });
-test('un resto qui se dit certifié sans nommer personne reste « déclaré »', () => {
+test('un resto qui se dit halal ou certifié sans nommer personne reste « déclaré »', () => {
   const items = JSON.parse(readFileSync(new URL('./donnees/annonces.json', import.meta.url), 'utf8'));
-  assert.ok(items.length && items.every((r) => isBelgian(r) && r.quote && r.url.startsWith('https://')));
+  assert.ok(items.length && items.every((r) => ['BE', 'LU'].includes(r.country) && r.quote && r.url.startsWith('https://')));
   for (const r of mergeAll({ announced: items }, BXL)) assert.deepEqual([r.labels, r.kinds], [[], ['declared']]);
 });
 test('une rue inventée n’est jamais placée au hasard', () => {

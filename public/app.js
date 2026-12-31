@@ -493,7 +493,7 @@ function row(r, inCard = false) {
 const OSM_TEXT = {
   only: 'Déclaré 100 % halal sur OpenStreetMap', yes: 'Déclaré halal ou avec des plats halal sur OpenStreetMap',
   limited: 'Quelques plats halal selon OpenStreetMap', name: 'Le mot « halal » est dans son nom',
-  unknown: 'Personne n’a précisé s’il est halal. À demander sur place',
+  unknown: 'Sa fiche OpenStreetMap ne dit pas s’il est halal. À demander sur place',
 };
 const proof = (kind, text, ...extra) => el('li', {}, dot(kind), el('div', {}, el('p', {}, text), ...extra));
 const links = (...items) => el('div', { className: 'links' }, ...items);
@@ -514,7 +514,8 @@ function proofLine(p) {
       ...p.certs.map((c) => el('blockquote', {}, `« …${c.quote}… » `, link(c.url, 'Voir la page'))), links(explain('supplied', 'Quelle différence ?')));
   }
   if (p.source === 'announced') {
-    return proof('declared', `Se dit certifié halal sur son site, lu le ${frDate(p.checked)}, sans nommer l’organisme. Demande à voir le certificat.`,
+    const said = /[cz]ertifi/i.test(p.quote) ? 'Se dit certifié halal' : 'Se dit halal';
+    return proof('declared', `${said} sur son site, lu le ${frDate(p.checked)}, sans nommer d’organisme. Demande à voir le certificat.`,
       el('blockquote', {}, `« ${p.quote} » `, link(p.url, 'Voir la page')));
   }
   if (p.source === 'overture') {

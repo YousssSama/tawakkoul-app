@@ -70,7 +70,7 @@ export const CERTIFS = [
     { id: 'halalcorrect', name: 'Halal Correct', line: 'Étourdissement toléré dans des cas particuliers.',
       who: 'Organisme néerlandais, actif en Europe du Nord.',
       facts: [[non, 'Principe : aucun étourdissement. Mais il le tolère dans certains cas, s’il est réversible']], url: 'https://halalcorrect.com/about/halal-meaning/' },
-  ], after: 'Aussi présents en Belgique : EIHC, HFCE, Halal Expertise, EuroHalal et Service Contrôle Halal. Leur règle sur l’étourdissement n’a pas été trouvée, donc l’appli ne les reconnaît pas.' },
+  ], after: 'Aussi présents en Belgique : EIHC, HFCE, Halal Expertise, EuroHalal et Service Contrôle Halal. Leur règle sur l’étourdissement n’a pas été trouvée, donc l’appli ne les reconnaît pas. Au Luxembourg, aucun organisme du pays n’a été trouvé, et la loi y impose l’étourdissement : une viande sans étourdissement vient forcément de l’étranger.' },
 ];
 
 const SIGNS = { oui: ['m5 12.5 4.5 4.5L19 7.5'], non: ['m7 7 10 10M17 7 7 17'], rien: ['M7 12h10'] };

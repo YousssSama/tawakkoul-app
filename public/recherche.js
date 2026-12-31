@@ -49,7 +49,7 @@ function wordScore(typed, word) {
   const n = max ? typos(typed, word, max) : 1;
   return n <= max ? 0.86 - 0.08 * (n - 1) : 0;
 }
-const best = (typed, list) => list.reduce((top, w) => Math.max(top, wordScore(typed, w)), 0);
+export const best = (typed, list) => list.reduce((top, w) => Math.max(top, wordScore(typed, w)), 0);
 
 const cache = new WeakMap(); // les noms ne changent pas : on ne les découpe qu'une fois
 function parts(r) {

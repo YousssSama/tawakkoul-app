@@ -10,7 +10,7 @@ import { pickCities, findRestos, closeNames } from './public/recherche.js';
 import { sitePhotos, streetView } from './photos.mjs';
 import { request } from './web.mjs';
 import { text, fetchOsm, fetchAll } from './osm.mjs';
-import { communeFeatures, belgianTyped, belgianAddress, asPlace, tidy, withAlias } from './belgique.mjs';
+import { communeFeatures, abroadTyped, abroadAddress, asPlace, tidy, withAlias } from './pays.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -83,7 +83,7 @@ const achahada = storeLocator({
   own: /cropped-main_logo/i, image: (u) => u.replace(/-\d+x\d+(?=\.\w+$)/, ''), // la vignette fait 150 px, on prend l'original
 });
 
-// OpenStreetMap : la France et la Belgique sont gardées dans un fichier local, relu en arrière-plan une fois par semaine.
+// OpenStreetMap : la France et ses voisins sont gardés dans un fichier local, relu en arrière-plan une fois par semaine.
 const OSM_FILE = path.join(ROOT, 'donnees', 'osm.json');
 const WEEK = 7 * 24 * 60 * MIN;
 let france = null, refreshing = null;
@@ -154,7 +154,7 @@ async function assalam({ lat, lng, radius }) {
   return { items: near(all, lat, lng, radius) };
 }
 
-// Overture Maps (licence ouverte) : fichier local pour la France et la Belgique, mis à jour avec outils/maj-overture.py
+// Overture Maps (licence ouverte) : fichier local pour la France et ses voisins, mis à jour avec outils/maj-overture.py
 async function overture({ lat, lng, radius }) {
   const all = await cached('overture', 24 * 60 * MIN, async () => {
     const raw = await readFile(path.join(ROOT, 'donnees', 'overture-halal.json'), 'utf8')
@@ -177,7 +177,7 @@ async function supplied({ lat, lng, radius }) {
   return { items: near(all.items, lat, lng, radius), updated: all.updated };
 }
 
-// Restos qui disent sur leur site servir de la viande « certifiée halal », sans nommer l'organisme : seulement déclarés halal.
+// Restos qui se disent halal ou certifiés sur leur site, sans nommer d'organisme : seulement déclarés halal.
 async function announced({ lat, lng, radius }) {
   const items = await cached('announced', 5 * MIN, () => readFile(path.join(ROOT, 'donnees', 'annonces.json'), 'utf8').then(JSON.parse));
   return { items: near(items, lat, lng, radius) };
@@ -200,10 +200,8 @@ const locked = (job) => (queue = queue.catch(() => {}).then(job)); // une écrit
 
 const CERTS = ['avs', 'achahada', 'argml', 'assalam', 'halalservices', 'alajna', 'halalverif', 'viande', 'tawakkoul', 'autre', 'aucun'];
 async function geocode(q, limit = 5) {
-  if (belgianTyped(q)) {
-    const found = await belgianAddress(q, limit);
-    if (found.length) return found;
-  }
+  const abroad = await abroadAddress(q, limit);
+  if (abroad.length) return abroad;
   const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, limit })}`);
   return (data.features || []).map((f) => ({
     label: f.properties.label, type: f.properties.type, score: f.properties.score,
@@ -214,18 +212,18 @@ async function geocode(q, limit = 5) {
 // Lieu tapé dans la recherche. Sans chiffre, on cherche d'abord une ville, la plus peuplée en tête :
 // sinon « Saint-Ouen » tombe sur une rue de la Manche.
 async function places(q) {
-  const commune = /\d/.test(q) && belgianTyped(q)?.commune; // « 4000 » ou « Saint-Gilles 1060 »
-  if (commune) return [asPlace(commune)];
+  const typed = abroadTyped(q);
+  if (/\d/.test(q) && typed?.communes) return typed.communes.map(asPlace); // « 4000 » ou « Saint-Gilles 1060 »
   if (!/\d/.test(q)) {
     const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, type: 'municipality', limit: 20 })}`);
     const cities = pickCities(q, [...(data.features || []), ...communeFeatures]);
     if (cities.length) return cities;
+    if (typed?.communes) return typed.communes.map(asPlace); // « Esch-sur-Alzette, Luxembourg »
   }
-  // Rue belge inconnue du registre (« boulevard Tirou » s'y appelle « Boulevard Joseph Tirou ») : on ouvre au moins la bonne ville.
-  const near = belgianTyped(q)?.place;
-  if (near && /\d|\b(?:rue|avenue|boulevard|place|chauss[ée]e|quai|square|\w+(?:straat|laan|plein|steenweg))\b/i.test(q)) {
-    const found = await belgianAddress(q);
-    return found.length ? found : [{ ...asPlace(near), match: 0, score: 0.7 }];
+  // Rue étrangère inconnue du registre (« boulevard Tirou » s'y appelle « Boulevard Joseph Tirou ») : on ouvre au moins la bonne ville.
+  if (typed?.place && /\d|\b(?:rue|avenue|boulevard|place|chauss[ée]e|quai|square|\w+(?:straat|laan|plein|steenweg))\b/i.test(q)) {
+    const found = await abroadAddress(q);
+    return found.length ? found : [{ ...asPlace(typed.place), match: 0, score: 0.7 }];
   }
   return geocode(q);
 }
@@ -256,8 +254,8 @@ const TYPES = { '.woff2': 'font/woff2', '.html': 'text/html', '.js': 'text/javas
 // la page va lire leurs listes autour des adresses trouvées.
 // La recherche garde en mémoire les mots de chaque fiche : on lui rend toujours le même objet.
 const named = new WeakMap();
-const withBelgianNames = (r) => {
-  if (r.country !== 'BE') return r;
+const withNames = (r) => {
+  if (!r.country) return r;
   if (!named.has(r)) named.set(r, withAlias(r));
   return named.get(r);
 };
@@ -270,7 +268,7 @@ async function searchByName(q, from) {
     catch (e) { console.error(`[recherche, ${s}]`, e.message); missing.push(s); }
   }));
   if (missing.length === names.length) throw new HttpError(502, 'La recherche ne répond pas.');
-  for (const s of names) if (lists[s]) lists[s] = lists[s].map(withBelgianNames);
+  for (const s of names) if (lists[s]) lists[s] = lists[s].map(withNames);
   const found = findRestos(q, lists, (r) => distanceKm(r, from));
   return { ...found, missing, close: found.best ? [] : closeNames(q, Object.values(lists).flat()) };
 }

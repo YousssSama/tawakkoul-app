@@ -1,6 +1,6 @@
 // Lecture d'OpenStreetMap (données ouvertes, licence ODbL) : utilisée par le serveur et par outils/maj-osm.mjs
 import { request } from './web.mjs';
-import { isBelgian, tidy, fillBelgium } from './belgique.mjs';
+import { ABROAD, isFrench, tidy, fillAbroad } from './pays.mjs';
 const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 // Certaines fiches ont un e-mail ou « no » à la place du site : on ne garde qu'une vraie adresse web.
@@ -56,8 +56,8 @@ const csvLine = (l) =>
 
 // Beaucoup de fiches n'ont pas d'adresse complète : on la retrouve d'après la position (Géoplateforme, IGN).
 export async function fillAddresses(items) {
-  await fillBelgium(items, neighbours);
-  const missing = items.filter((r) => !(r.address && r.zip && r.city) && Number.isFinite(r.lat) && Number.isFinite(r.lng) && !isBelgian(r));
+  await fillAbroad(items, neighbours);
+  const missing = items.filter((r) => !(r.address && r.zip && r.city) && Number.isFinite(r.lat) && Number.isFinite(r.lng) && isFrench(r));
   for (let i = 0; i < missing.length; i += 2000) {
     const part = missing.slice(i, i + 2000);
     const form = new FormData();
@@ -95,11 +95,13 @@ async function neighbours(restos) {
 }
 
 const country = (code) => `area["ISO3166-1"="${code}"][admin_level=2]->.f;`;
-export const fetchBelgium = () => fetchOsm('(area.f)', { before: country('BE'), timeout: 90, country: 'BE' });
+export const fetchAbroad = (code) => fetchOsm('(area.f)', { before: country(code), timeout: 90, country: code });
 export const fetchFrance = () => fetchOsm('(area.f)', { before: country('FR'), timeout: 150 });
-// Toute la carte. Si la Belgique ne répond pas, on garde ses restos d'avant plutôt que de les perdre.
+// Toute la carte. Si un pays voisin ne répond pas, on garde ses restos d'avant plutôt que de les perdre.
 export async function fetchAll(old = []) {
-  const france = await fetchFrance();
-  const belgium = await fetchBelgium().catch((e) => { console.error('[osm, Belgique]', e.message); return old.filter(isBelgian); });
-  return [...france, ...belgium];
+  const all = await fetchFrance();
+  for (const code of Object.keys(ABROAD)) {
+    all.push(...(await fetchAbroad(code).catch((e) => { console.error(`[osm, ${ABROAD[code].name}]`, e.message); return old.filter((r) => r.country === code); })));
+  }
+  return all;
 }

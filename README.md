@@ -1,6 +1,6 @@
 # Mes restos halal
 
-Carte des restos halal en France et en Belgique, avec le label de chacun et la preuve qui va avec. L'appli tourne en local, sur son propre ordinateur.
+Carte des restos halal en France, en Belgique et au Luxembourg, avec le label de chacun et la preuve qui va avec. L'appli tourne en local, sur son propre ordinateur.
 
 ## Lancer l'appli
 
@@ -30,7 +30,7 @@ Pour Google, mettre la clé dans la variable `CLE_GOOGLE` et ajouter l’adresse
 
 ## Chercher
 
-Le même champ accepte une ville, une adresse ou le nom d’un resto. Pour un resto, l’appli liste toutes ses adresses en France et en Belgique, de la plus proche à la plus lointaine, même avec une faute de frappe. On peut préciser la ville : « quick nancy ».
+Le même champ accepte une ville, une adresse ou le nom d’un resto. Pour un resto, l’appli liste toutes ses adresses en France, en Belgique et au Luxembourg, de la plus proche à la plus lointaine, même avec une faute de frappe. On peut préciser la ville : « quick nancy ».
 
 Achahada et la Mosquée de Lyon ne permettent pas de chercher par nom. L’appli vérifie leurs listes autour des cinq premières adresses, de chaque fiche ouverte, et des fiches visibles à l’écran dont le site annonce un de ces deux labels. Un resto présent seulement chez eux, loin de la zone affichée, peut donc manquer.
 
@@ -51,9 +51,9 @@ Une catégorie sans resto dans la zone n'est pas affichée. « Déclaré halal �
 - **OpenStreetMap** (`donnees/osm.json`) : © les contributeurs d'OpenStreetMap, licence [ODbL](https://www.openstreetmap.org/copyright).
 - **Overture Maps** (`donnees/overture-halal.json`) : [Overture Maps Foundation](https://docs.overturemaps.org/attribution/).
 - **Sites des restos** (`donnees/viande-certifiee.json`) : la phrase qui cite le label, avec le lien.
-- **Annonces sans organisme** (`donnees/annonces.json`) : restos qui se disent certifiés sans nommer par qui. Relevés à la main, classés « Déclaré halal ».
-- **Adresses** : Géoplateforme (IGN) pour la France, UrbIS (Paradigm) pour Bruxelles, BeSt Address et Geolocation (Flandre) pour le reste de la Belgique.
-- **Communes belges** (`donnees/communes-belges.json`) : [GeoNames](https://www.geonames.org/) (CC BY 4.0) et OpenStreetMap.
+- **Annonces sans organisme** (`donnees/annonces.json`) : restos qui se disent halal ou certifiés sur leur site, sans nommer par qui. Relevés à la main, classés « Déclaré halal ».
+- **Adresses** : Géoplateforme (IGN) pour la France, UrbIS (Paradigm) pour Bruxelles, BeSt Address et Geolocation (Flandre) pour le reste de la Belgique, [geoportail.lu](https://www.geoportail.lu/) pour le Luxembourg.
+- **Communes voisines** (`donnees/communes-belges.json`, `donnees/communes-luxembourg.json`) : [GeoNames](https://www.geonames.org/) (CC BY 4.0) et OpenStreetMap.
 
 Une certification peut changer : vérifier sur place ou auprès de l'organisme.
 
@@ -65,14 +65,15 @@ node outils/maj-viande.mjs     # relit les sites des restos
 python outils/maj-overture.py  # Overture Maps, demande le module duckdb
 ```
 
-Pour ne relire que la Belgique, ajouter `--belgique` à l’une de ces commandes.
+Pour ne relire qu’un pays voisin, ajouter `--pays=BE` ou `--pays=LU` à l’une de ces commandes.
 
-## Belgique
+## Belgique et Luxembourg
 
-Tout est dans `belgique.mjs` : les communes, la recherche d’adresses et la mise en forme des fiches. Un resto belge porte `"country": "BE"` dans les données.
+Un fichier par pays, `belgique.mjs` et `luxembourg.mjs`, contient ses communes, sa recherche d’adresses et la mise en forme de ses fiches. `pays.mjs` les réunit. Un resto étranger porte `"country": "BE"` ou `"LU"` dans les données.
 
-- Les noms de villes se cherchent en français, en néerlandais ou en allemand. La liste vient de `outils/maj-communes.py`, à relancer seulement si des communes fusionnent.
+- Les noms de villes se cherchent dans toutes les langues du pays. La liste vient de `outils/maj-communes.py`, à relancer seulement si des communes fusionnent.
 - Au 31/12/2026, AVS, Achahada et la Mosquée de Lyon n’y ont aucun resto agréé, et presque aucun site de resto ne nomme son certificateur. Presque tout y est donc « Déclaré halal » ou « À vérifier ».
+- Au Luxembourg, la [loi du 27 juin 2018](https://data.legilux.public.lu/file/eli-etat-leg-loi-2018-06-27-a537-jo-fr-pdf.pdf) (article 9) impose l’étourdissement avant toute mise à mort.
 
 ## Tests
 

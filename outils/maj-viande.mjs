@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { readPage, isWebSite, matchesRule, dropBlocks, tagsOf, attribute } from './lire-page.mjs';
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'donnees');
 const UA = 'carte-halal-locale/1.0';
@@ -52,55 +53,48 @@ export function findCerts(text) {
 const ACCENTS = { acute: '\u0301', grave: '\u0300', circ: '\u0302', uml: '\u0308', cedil: '\u0327' };
 const ENT = { amp: '&', quot: '"', apos: "'", nbsp: ' ', oelig: 'œ', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»', ndash: '–', mdash: '—', hellip: '…' };
 export const toText = (html) => {
-  const metas = [...html.matchAll(/<meta[^>]+(?:name|property)="(?:og:)?description"[^>]*content="([^"]*)"/gi)].map((m) => m[1]).join(' . ');
-  return `${metas} . ${html}`
-    .replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ')
+  const metas = [...tagsOf(html, 'meta')].filter(({ tag }) => /^(og:)?description$/i.test(attribute(tag, 'name') || attribute(tag, 'property')))
+    .map(({ tag }) => attribute(tag, 'content')).join(' . ');
+  return dropBlocks(`${metas} . ${html}`).replace(/<[^<>]*>/g, ' ')
     .replace(/&#(\d+);/g, (_, n) => (n < 0x110000 ? String.fromCodePoint(n) : ' ')).replace(/&#x([\da-f]{1,5});/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&([a-z])(acute|grave|circ|uml|cedil);/gi, (_, l, a) => (l + ACCENTS[a.toLowerCase()]).normalize('NFC'))
     .replace(/&(\w+);/g, (m, n) => ENT[n] ?? m).replace(/\s+/g, ' ');
 };
 
-async function get(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,text/plain' }, signal: AbortSignal.timeout(9000) });
-  if (!res.ok) throw new Error(String(res.status));
-  if (!/text\/(html|plain)/.test(res.headers.get('content-type') || '')) throw new Error('type');
-  const body = await res.text();
-  return { url: res.url, body: body.slice(0, 3_000_000) };
-}
-
 // Respecte robots.txt : règles du groupe « * »
 async function allowedBy(origin) {
   let rules = [];
   try {
-    const { body } = await get(`${origin}/robots.txt`);
+    const { body } = await readPage(`${origin}/robots.txt`);
     let mine = false, reading = false;
     for (const line of body.split(/\r?\n/)) {
       const [, k, v] = line.match(/^\s*([a-z-]+)\s*:\s*([^#]*)/i) || [];
       if (!k) continue;
       if (/^user-agent$/i.test(k)) { mine = (reading ? false : mine) || v.trim() === '*'; reading = false; }
-      else { reading = true; if (mine && /^disallow$/i.test(k) && v.trim()) rules.push(v.trim()); }
+      else { reading = true; if (mine && /^disallow$/i.test(k) && v.trim()) rules.push(v.trim().slice(0, 500)); }
     }
   } catch { /* pas de robots.txt lisible : rien d'interdit */ }
-  rules = rules.map((r) => new RegExp('^' + r.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')));
-  return (p) => !rules.some((r) => r.test(p));
+  rules = rules.slice(0, 1000);
+  return (p) => !rules.some((r) => matchesRule(r, p.slice(0, 2000)));
 }
 
-async function inspect(site, robots) {
+export async function inspect(site, robots) {
   const start = new URL(site);
   if (!robots.has(start.origin)) robots.set(start.origin, await allowedBy(start.origin));
   const allowed = robots.get(start.origin);
   if (!allowed(start.pathname)) return { status: 'robots' };
-  const home = await get(start.href);
+  const home = await readPage(start.href);
   const base = new URL(home.url);
   if (SKIP.test(base.hostname)) return { status: 'plateforme' };
-  const links = [...home.body.matchAll(/<a\b[^>]*href="([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
-    .filter(([, href, label]) => /halal|certif|engagement|qualit|viande|propos|histoire|concept|faq/i.test(href + ' ' + label.replace(/<[^>]*>/g, '')))
-    .flatMap(([, href]) => { try { return [new URL(href, base)]; } catch { return []; } })
+  const links = [...tagsOf(home.body, 'a')]
+    .map(({ tag, after }) => [attribute(tag, 'href').split('#')[0], after.replace(/<[^<>]*>/g, '')])
+    .filter(([href, label]) => href && /halal|certif|engagement|qualit|viande|propos|histoire|concept|faq/i.test(`${href} ${label}`))
+    .flatMap(([href]) => { try { return [new URL(href, base)]; } catch { return []; } })
     .filter((u) => u.origin === base.origin && u.pathname !== base.pathname && !/\.(pdf|jpe?g|png|webp)$/i.test(u.pathname) && allowed(u.pathname))
     .map((u) => u.href);
   links.sort((a, b) => /halal|certif/i.test(b) - /halal|certif/i.test(a));
   const pages = [home];
-  for (const u of [...new Set(links)].slice(0, 2)) { try { pages.push(await get(u)); } catch { /* page absente */ } }
+  for (const u of [...new Set(links)].slice(0, 2)) { try { pages.push(await readPage(u)); } catch { /* page absente */ } }
   const certs = new Map();
   for (const p of pages) for (const c of findCerts(toText(p.body))) if (!certs.has(c.name)) certs.set(c.name, { ...c, url: p.url });
   return { status: certs.size ? 'trouvé' : 'rien', certs: [...certs.values()] };
@@ -146,7 +140,7 @@ async function main() {
   for (const r of await (onlySeeds ? seeds() : restaurants())) {
     try {
       const u = new URL(/^https?:/i.test(r.site) ? r.site : `https://${r.site}`);
-      if (!/^https?:$/.test(u.protocol) || !/\.[a-z]{2,}$/i.test(u.hostname) || SKIP.test(u.hostname)) continue;
+      if (!isWebSite(u) || SKIP.test(u.hostname)) continue;
       u.hash = ''; u.search = '';
       if (!bySite.has(u.href)) bySite.set(u.href, []);
       bySite.get(u.href).push(r);

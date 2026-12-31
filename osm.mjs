@@ -18,7 +18,7 @@ export async function request(url, { timeout = 6_000, tries = 3, ...options } = 
 
 const ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', rsquo: '’', ndash: '–' };
 export const text = (v) =>
-  String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/&#(\d+);/g, (_, n) => (Number(n) < 0x110000 ? String.fromCodePoint(Number(n)) : ' '))
     .replace(/&(\w+);/g, (m, n) => ENTITIES[n] ?? m).replace(/\s+/g, ' ').trim();
 
 // zone : filtre Overpass, par exemple (around:5000,48.69,6.18) ou (area.f)

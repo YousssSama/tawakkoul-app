@@ -10,7 +10,7 @@ import { pickCities, findRestos, closeNames } from './public/recherche.js';
 import { sitePhotos, streetView } from './photos.mjs';
 import { request } from './web.mjs';
 import { text, fetchOsm, fetchAll } from './osm.mjs';
-import { communeFeatures, brusselsTyped, brusselsAddress, asPlace, tidy } from './bruxelles.mjs';
+import { communeFeatures, belgianTyped, belgianAddress, asPlace, tidy, withAlias } from './belgique.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -83,7 +83,7 @@ const achahada = storeLocator({
   own: /cropped-main_logo/i, image: (u) => u.replace(/-\d+x\d+(?=\.\w+$)/, ''), // la vignette fait 150 px, on prend l'original
 });
 
-// OpenStreetMap : toute la France et Bruxelles sont gardées dans un fichier local, relu en arrière-plan une fois par semaine.
+// OpenStreetMap : la France et la Belgique sont gardées dans un fichier local, relu en arrière-plan une fois par semaine.
 const OSM_FILE = path.join(ROOT, 'donnees', 'osm.json');
 const WEEK = 7 * 24 * 60 * MIN;
 let france = null, refreshing = null;
@@ -154,7 +154,7 @@ async function assalam({ lat, lng, radius }) {
   return { items: near(all, lat, lng, radius) };
 }
 
-// Overture Maps (licence ouverte) : fichier local pour la France et Bruxelles, mis à jour avec outils/maj-overture.py
+// Overture Maps (licence ouverte) : fichier local pour la France et la Belgique, mis à jour avec outils/maj-overture.py
 async function overture({ lat, lng, radius }) {
   const all = await cached('overture', 24 * 60 * MIN, async () => {
     const raw = await readFile(path.join(ROOT, 'donnees', 'overture-halal.json'), 'utf8')
@@ -200,8 +200,8 @@ const locked = (job) => (queue = queue.catch(() => {}).then(job)); // une écrit
 
 const CERTS = ['avs', 'achahada', 'argml', 'assalam', 'halalservices', 'alajna', 'halalverif', 'viande', 'tawakkoul', 'autre', 'aucun'];
 async function geocode(q, limit = 5) {
-  if (brusselsTyped(q)) {
-    const found = await brusselsAddress(q, limit);
+  if (belgianTyped(q)) {
+    const found = await belgianAddress(q, limit);
     if (found.length) return found;
   }
   const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, limit })}`);
@@ -214,12 +214,18 @@ async function geocode(q, limit = 5) {
 // Lieu tapé dans la recherche. Sans chiffre, on cherche d'abord une ville, la plus peuplée en tête :
 // sinon « Saint-Ouen » tombe sur une rue de la Manche.
 async function places(q) {
-  const commune = /\d/.test(q) && brusselsTyped(q)?.commune; // « 1070 » ou « Saint-Gilles 1060 »
+  const commune = /\d/.test(q) && belgianTyped(q)?.commune; // « 4000 » ou « Saint-Gilles 1060 »
   if (commune) return [asPlace(commune)];
   if (!/\d/.test(q)) {
     const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, type: 'municipality', limit: 20 })}`);
     const cities = pickCities(q, [...(data.features || []), ...communeFeatures]);
     if (cities.length) return cities;
+  }
+  // Rue belge inconnue du registre (« boulevard Tirou » s'y appelle « Boulevard Joseph Tirou ») : on ouvre au moins la bonne ville.
+  const near = belgianTyped(q)?.place;
+  if (near && /\d|\b(?:rue|avenue|boulevard|place|chauss[ée]e|quai|square|\w+(?:straat|laan|plein|steenweg))\b/i.test(q)) {
+    const found = await belgianAddress(q);
+    return found.length ? found : [{ ...asPlace(near), match: 0, score: 0.7 }];
   }
   return geocode(q);
 }
@@ -248,6 +254,13 @@ const TYPES = { '.woff2': 'font/woff2', '.html': 'text/html', '.js': 'text/javas
 
 // Un resto cherché par son nom, sur toute la carte. Achahada et la Mosquée de Lyon ne le permettent pas :
 // la page va lire leurs listes autour des adresses trouvées.
+// La recherche garde en mémoire les mots de chaque fiche : on lui rend toujours le même objet.
+const named = new WeakMap();
+const withBelgianNames = (r) => {
+  if (r.country !== 'BE') return r;
+  if (!named.has(r)) named.set(r, withAlias(r));
+  return named.get(r);
+};
 const EVERYWHERE = { lat: 46.6, lng: 2.4, radius: 25_000 };
 async function searchByName(q, from) {
   const names = ['avs', 'assalam', 'mine', 'supplied', 'announced', 'osm', 'overture'];
@@ -257,6 +270,7 @@ async function searchByName(q, from) {
     catch (e) { console.error(`[recherche, ${s}]`, e.message); missing.push(s); }
   }));
   if (missing.length === names.length) throw new HttpError(502, 'La recherche ne répond pas.');
+  for (const s of names) if (lists[s]) lists[s] = lists[s].map(withBelgianNames);
   const found = findRestos(q, lists, (r) => distanceKm(r, from));
   return { ...found, missing, close: found.best ? [] : closeNames(q, Object.values(lists).flat()) };
 }

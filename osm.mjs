@@ -1,6 +1,6 @@
 // Lecture d'OpenStreetMap (données ouvertes, licence ODbL) : utilisée par le serveur et par outils/maj-osm.mjs
 import { request } from './web.mjs';
-import { BOX, inBrussels, tidy, fillBrussels } from './bruxelles.mjs';
+import { isBelgian, tidy, fillBelgium } from './belgique.mjs';
 const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 // Certaines fiches ont un e-mail ou « no » à la place du site : on ne garde qu'une vraie adresse web.
@@ -11,14 +11,7 @@ export const text = (v) =>
   String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/&#(\d+);/g, (_, n) => (Number(n) < 0x110000 ? String.fromCodePoint(Number(n)) : ' '))
     .replace(/&(\w+);/g, (m, n) => ENTITIES[n] ?? m).replace(/\s+/g, ' ').trim();
 
-// zone : filtre Overpass, par exemple (around:5000,48.69,6.18) ou (area.f)
-export async function fetchOsm(zone, { before = '', timeout = 25 } = {}) {
-  const food = '["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]';
-  const query = `[out:json][timeout:${timeout}];${before}(
-    nwr${zone}${food}["diet:halal"~"^(yes|only|limited)$"];
-    nwr${zone}${food}["name"~"halal",i]["diet:halal"!="no"];
-    nwr${zone}${food}["cuisine"~"kebab|tacos|turkish|lebanese|syrian|moroccan|algerian|tunisian|pakistani|afghan"][!"diet:halal"];
-  );out center meta;`;
+async function overpass(query, timeout) {
   let data, lastError;
   for (const url of SERVERS) {
     try {
@@ -30,10 +23,22 @@ export async function fetchOsm(zone, { before = '', timeout = 25 } = {}) {
     } catch (e) { lastError = e; data = null; }
   }
   if (!data) throw lastError;
+  return data;
+}
+
+// zone : filtre Overpass, par exemple (around:5000,48.69,6.18) ou (area.f)
+export async function fetchOsm(zone, { before = '', timeout = 25, country } = {}) {
+  const food = '["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]';
+  const query = `[out:json][timeout:${timeout}];${before}(
+    nwr${zone}${food}["diet:halal"~"^(yes|only|limited)$"];
+    nwr${zone}${food}["name"~"halal",i]["diet:halal"!="no"];
+    nwr${zone}${food}["cuisine"~"kebab|tacos|turkish|lebanese|syrian|moroccan|algerian|tunisian|pakistani|afghan"][!"diet:halal"];
+  );out center meta;`;
+  const data = await overpass(query, timeout);
   const items = data.elements.filter((e) => e.tags?.name).map((e) => {
     const t = e.tags;
     return tidy({
-      id: `osm-${e.type}-${e.id}`, name: text(t.name),
+      id: `osm-${e.type}-${e.id}`, name: text(t.name), ...(country && { country }),
       address: t['addr:street'] ? text([t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ')) : '',
       zip: text(t['addr:postcode']), city: text(t['addr:city']),
       lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon,
@@ -51,8 +56,8 @@ const csvLine = (l) =>
 
 // Beaucoup de fiches n'ont pas d'adresse complète : on la retrouve d'après la position (Géoplateforme, IGN).
 export async function fillAddresses(items) {
-  await fillBrussels(items.filter(inBrussels));
-  const missing = items.filter((r) => !(r.address && r.zip && r.city) && Number.isFinite(r.lat) && Number.isFinite(r.lng) && !inBrussels(r));
+  await fillBelgium(items, neighbours);
+  const missing = items.filter((r) => !(r.address && r.zip && r.city) && Number.isFinite(r.lat) && Number.isFinite(r.lng) && !isBelgian(r));
   for (let i = 0; i < missing.length; i += 2000) {
     const part = missing.slice(i, i + 2000);
     const form = new FormData();
@@ -78,11 +83,23 @@ export async function fillAddresses(items) {
   }
 }
 
-export const fetchBrussels = () => fetchOsm(`(${BOX})`, { timeout: 60 });
-export const fetchFrance = () => fetchOsm('(area.f)', { before: 'area["ISO3166-1"="FR"][admin_level=2]->.f;', timeout: 150 });
-// Toute la carte. Si Bruxelles ne répond pas, on garde ses restos d'avant plutôt que de les perdre.
+// Les adresses inscrites sur les bâtiments à moins de 40 m de chaque resto
+async function neighbours(restos) {
+  const out = [];
+  for (let i = 0; i < restos.length; i += 150) {
+    const around = restos.slice(i, i + 150).map((r) => `nwr(around:40,${r.lat},${r.lng})["addr:street"]["addr:housenumber"];`).join('');
+    const { elements } = await overpass(`[out:json][timeout:60];(${around});out center tags;`, 60);
+    out.push(...elements.map(({ tags: t, ...e }) => ({ lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon, address: `${t['addr:housenumber']} ${t['addr:street']}`, zip: t['addr:postcode'] || '' })));
+  }
+  return out;
+}
+
+const country = (code) => `area["ISO3166-1"="${code}"][admin_level=2]->.f;`;
+export const fetchBelgium = () => fetchOsm('(area.f)', { before: country('BE'), timeout: 90, country: 'BE' });
+export const fetchFrance = () => fetchOsm('(area.f)', { before: country('FR'), timeout: 150 });
+// Toute la carte. Si la Belgique ne répond pas, on garde ses restos d'avant plutôt que de les perdre.
 export async function fetchAll(old = []) {
   const france = await fetchFrance();
-  const brussels = await fetchBrussels().catch((e) => { console.error('[osm, Bruxelles]', e.message); return old.filter(inBrussels); });
-  return [...france, ...brussels];
+  const belgium = await fetchBelgium().catch((e) => { console.error('[osm, Belgique]', e.message); return old.filter(isBelgian); });
+  return [...france, ...belgium];
 }

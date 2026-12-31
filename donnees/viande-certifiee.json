@@ -125,6 +125,97 @@
    "guessed": true
   },
   {
+   "id": "main-Bloomy Brunch & Coffee Chambéry",
+   "name": "Bloomy Brunch & Coffee Chambéry",
+   "address": "37 Rue Croix d'Or",
+   "zip": "73000",
+   "city": "Chambéry",
+   "lat": 45.564683,
+   "lng": 5.923752,
+   "phone": "",
+   "site": "https://www.bloomybrunch.com/",
+   "certs": [
+    {
+     "name": "AVS",
+     "quote": "fruit, vineyard peach and strawberry. Prix en euros TTC, service compris. Viandes halal certifiées AVS ou Achahada. Prices in euros, tax and service included. Halal meat certified AVS or Achahada.",
+     "url": "https://www.bloomybrunch.com/"
+    },
+    {
+     "name": "Achahada",
+     "quote": "vineyard peach and strawberry. Prix en euros TTC, service compris. Viandes halal certifiées AVS ou Achahada. Prices in euros, tax and service included. Halal meat certified AVS or Achahada.",
+     "url": "https://www.bloomybrunch.com/"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "main-Bloomy Brunch & Coffee Grenoble",
+   "name": "Bloomy Brunch & Coffee Grenoble",
+   "address": "48 Avenue Alsace Lorraine",
+   "zip": "38000",
+   "city": "Grenoble",
+   "lat": 45.19007,
+   "lng": 5.71654,
+   "phone": "",
+   "site": "https://www.bloomybrunch.com/",
+   "certs": [
+    {
+     "name": "AVS",
+     "quote": "fruit, vineyard peach and strawberry. Prix en euros TTC, service compris. Viandes halal certifiées AVS ou Achahada. Prices in euros, tax and service included. Halal meat certified AVS or Achahada.",
+     "url": "https://www.bloomybrunch.com/"
+    },
+    {
+     "name": "Achahada",
+     "quote": "vineyard peach and strawberry. Prix en euros TTC, service compris. Viandes halal certifiées AVS ou Achahada. Prices in euros, tax and service included. Halal meat certified AVS or Achahada.",
+     "url": "https://www.bloomybrunch.com/"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "main-Bloomy Brunch & Coffee Lyon",
+   "name": "Bloomy Brunch & Coffee Lyon",
+   "address": "12 Quai Victor Augagneur",
+   "zip": "69003",
+   "city": "Lyon",
+   "lat": 45.760241,
+   "lng": 4.841199,
+   "phone": "",
+   "site": "https://www.bloomybrunch.com/",
+   "certs": [
+    {
+     "name": "AVS",
+     "quote": "fruit, vineyard peach and strawberry. Prix en euros TTC, service compris. Viandes halal certifiées AVS ou Achahada. Prices in euros, tax and service included. Halal meat certified AVS or Achahada.",
+     "url": "https://www.bloomybrunch.com/"
+    },
+    {
+     "name": "Achahada",
+     "quote": "vineyard peach and strawberry. Prix en euros TTC, service compris. Viandes halal certifiées AVS ou Achahada. Prices in euros, tax and service included. Halal meat certified AVS or Achahada.",
+     "url": "https://www.bloomybrunch.com/"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "main-Ça Kroustille !",
+   "name": "Ça Kroustille !",
+   "address": "65 Cours Albert Thomas",
+   "zip": "69003",
+   "city": "Lyon",
+   "lat": 45.747274,
+   "lng": 4.866829,
+   "phone": "",
+   "site": "https://www.cakroustille.com/",
+   "certs": [
+    {
+     "name": "AVS",
+     "quote": "transparence ! 😊 Notre poulet frit Notre poulet est issu d'une agriculture raisonnée, Halal AVS (méthode d'abattage avec un cahier des charges exigeant pour le respect de l'animal) L'origine des",
+     "url": "https://www.cakroustille.com/"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
    "id": "osm-node-2869388464",
    "name": "Dragon Wok",
    "address": "108 Avenue de Flandre",

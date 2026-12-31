@@ -499,6 +499,12 @@ const proof = (kind, text, ...extra) => el('li', {}, dot(kind), el('div', {}, el
 const links = (...items) => el('div', { className: 'links' }, ...items);
 const explain = (k, label) => el('button', { type: 'button', className: 'link', onclick: () => { wanted = k; location.hash = '#certifications'; } }, label);
 function proofLine(p) {
+  if (p.partly) {
+    const { body, quote, url, checked } = p.partly;
+    return proof('unknown', body ? `Son site nomme ${body}, un organisme que tu n’as pas retenu. Lu le ${frDate(checked)}.`
+      : `Pas entièrement halal d’après son site, lu le ${frDate(checked)}. Demande sur place ce qui l’est.`,
+    quote ? el('blockquote', {}, `« ${quote} » `, link(url, 'Voir la page')) : links(link(url, 'Voir la page')));
+  }
   if (LABELS.includes(p.source)) {
     return proof(p.source, el('span', {}, `Sur la liste officielle ${KINDS[p.source].name}`, p.ref ? el('span', {}, ', agrément ', el('span', { className: 'ref' }, p.ref)) : null, '.'),
       links(link(p.link, 'Voir la liste'), explain(p.source, 'Ce que ce label vérifie')));
@@ -522,10 +528,6 @@ function proofLine(p) {
     return proof(p.confidence < 0.5 ? 'unknown' : 'declared',
       `Classé restaurant halal dans Overture Maps${p.updated ? `, fiche du ${frDate(p.updated)}` : ''}${p.confidence < 0.5 ? '. Fiche peu sûre : vérifie qu’il existe encore' : ''}.`,
       /^https?:/.test(p.site || '') ? links(link(p.site, 'Voir son site')) : null);
-  }
-  if (p.partly) {
-    return proof('unknown', `Pas entièrement halal d’après son site, lu le ${frDate(p.partly.checked)}. Demande sur place ce qui l’est.`,
-      el('blockquote', {}, `« ${p.partly.quote} » `, link(p.partly.url, 'Voir la page')));
   }
   return proof(p.halal === 'unknown' ? 'unknown' : 'declared',
     `${OSM_TEXT[p.halal] || OSM_TEXT.yes}${p.updated ? `, fiche modifiée le ${frDate(p.updated)}` : ''}.`, links(link(p.link, 'Voir la fiche')));

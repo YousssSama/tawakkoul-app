@@ -5,5 +5,82 @@
   "quote": "Nos steaks hachés maison ne sont pas halal.",
   "url": "https://www.burgerboogie.com/",
   "checked": "2026-12-31"
+ },
+ {
+  "id": "osm-node-12747680671",
+  "name": "Piou! Piou!, 229 rue Saint-Denis, Paris",
+  "body": "HQC",
+  "url": "https://piou-piou.fr/certificat-halal/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "osm-node-12747725004",
+  "name": "Piou! Piou!, 3 rue Saint-Lazare, Paris",
+  "body": "HQC",
+  "url": "https://piou-piou.fr/certificat-halal/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "annonce-be-node-1271974251",
+  "name": "Chefdag, Gand",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "annonce-be-node-6432752890",
+  "name": "Chefdag, Lochristi",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "annonce-be-node-7825335032",
+  "name": "Chefdag, Gand",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "annonce-be-node-10931877502",
+  "name": "Chefdag, Gand",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "annonce-be-node-11506885930",
+  "name": "Chefdag, Gilly",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "overture-39859bf6-e641-4477-b63f-3ab25e080855",
+  "name": "ChefDag Cora Châtelineau, Châtelet",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "overture-54756d76-d900-4dc0-86d3-ebf20895a764",
+  "name": "ChefDag Cora Châtelineau, Châtelet",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "overture-930984ec-7032-4f25-a899-effd9b0667c4",
+  "name": "ChefDag Cora Châtelineau, Châtelet",
+  "body": "EIHC",
+  "url": "https://chefdag.com/certificates/",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "annonce-be-node-10931177400",
+  "name": "CTR Chicken Beringen",
+  "body": "ECC",
+  "url": "https://ctrchickenberingen.online/halal-certificaat/",
+  "checked": "2026-12-31"
  }
 ]

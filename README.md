@@ -51,7 +51,7 @@ Une catégorie sans resto dans la zone n'est pas affichée. « Déclaré halal �
 - **OpenStreetMap** (`donnees/osm.json`) : © les contributeurs d'OpenStreetMap, licence [ODbL](https://www.openstreetmap.org/copyright).
 - **Overture Maps** (`donnees/overture-halal.json`) : [Overture Maps Foundation](https://docs.overturemaps.org/attribution/).
 - **Sites des restos** (`donnees/viande-certifiee.json`) : la phrase qui cite le label, avec le lien.
-- **Corrections** (`donnees/corrections.json`) : restos notés halal sur OpenStreetMap alors que leur propre site dit que ce n’est vrai que d’une partie de la carte. Ils passent en « À vérifier », avec la phrase du site.
+- **Corrections** (`donnees/corrections.json`) : restos notés halal ailleurs alors que leur propre site dit que ce n’est vrai que d’une partie de la carte, ou montre le certificat d’un organisme écarté (`body`). Ils passent en « À vérifier », avec l’explication et le lien.
 - **Annonces sans organisme** (`donnees/annonces.json`) : restos qui se disent halal ou certifiés sur leur site, sans nommer par qui. Trouvés avec `outils/chercher-annonces.mjs`, relus un par un, classés « Déclaré halal ». Un resto qui a seulement « des options halal », ou qui sert du porc, n’y entre pas. Pareil si sa page nomme un organisme écarté (Mosquée de Paris, Mosquée d’Évry, HQC…).
 - **Adresses** : Géoplateforme (IGN) pour la France, UrbIS (Paradigm) pour Bruxelles, BeSt Address et Geolocation (Flandre) pour le reste de la Belgique, [geoportail.lu](https://www.geoportail.lu/) pour le Luxembourg.
 - **Communes voisines** (`donnees/communes-belges.json`, `donnees/communes-luxembourg.json`) : [GeoNames](https://www.geonames.org/) (CC BY 4.0) et OpenStreetMap.

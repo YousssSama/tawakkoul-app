@@ -99,7 +99,8 @@ function refreshFrance() {
     .finally(() => { setTimeout(() => { refreshing = null; }, 60 * MIN).unref(); });
   return refreshing;
 }
-// Restos notés halal sur OpenStreetMap alors que leur propre site dit que ce n'est vrai que d'une partie de la carte.
+// Restos notés halal (OpenStreetMap, Overture, annonces) alors que leur propre site dit que ce n'est vrai que d'une partie
+// de la carte, ou nomme un organisme non retenu (body).
 async function corrected(items) {
   const list = await cached('corrections', 5 * MIN, () => readFile(path.join(ROOT, 'donnees', 'corrections.json'), 'utf8').then(JSON.parse)
     .catch((e) => { if (e.code === 'ENOENT') return []; throw e; }));
@@ -170,7 +171,7 @@ async function overture({ lat, lng, radius }) {
     const { items, release } = JSON.parse(raw);
     return { updated: String(release || '').slice(0, 10), items: items.map((r) => tidy({ ...r, id: `overture-${r.id}`, address: r.address || '', zip: r.zip || '', city: r.city || '' })) };
   });
-  return { items: near(all.items, lat, lng, radius), updated: all.updated };
+  return { items: await corrected(near(all.items, lat, lng, radius)), updated: all.updated };
 }
 
 // Restos qui achètent de la viande certifiée sans être eux-mêmes agréés :
@@ -188,7 +189,7 @@ async function supplied({ lat, lng, radius }) {
 // Restos qui se disent halal ou certifiés sur leur site, sans nommer d'organisme : seulement déclarés halal.
 async function announced({ lat, lng, radius }) {
   const items = await cached('announced', 5 * MIN, () => readFile(path.join(ROOT, 'donnees', 'annonces.json'), 'utf8').then(JSON.parse));
-  return { items: near(items, lat, lng, radius) };
+  return { items: await corrected(near(items, lat, lng, radius)) };
 }
 
 // ---------- mes restos ----------

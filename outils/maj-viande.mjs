@@ -47,7 +47,7 @@ export function findCerts(text) {
       const after = text.slice(m.index + m[0].length, m.index + m[0].length + 100);
       if (needsContext && !MEAT.test(before.slice(-70) + ' ' + after.slice(0, 70))) continue;
       if (DENIED.test(before) || /^[^.!?]{0,60}\bnon (?:trouvée?|communiquée?|vérifiée?)/i.test(after)) continue;
-      const quote = `${before.replace(/^\S*\s/, '')}${m[0]}${after.replace(/\s\S*$/, '')}`.trim();
+      const quote = `${before.replace(/^\S*\s/, '')}${m[0]}${after.replace(/\s\S*$/, '')}`.replace(/\s*<[^<>]*$/, '').trim();
       found.push({ name, quote });
       break;
     }

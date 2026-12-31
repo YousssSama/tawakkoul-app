@@ -8,5 +8,9 @@
   {"name":"Onyxia O’Parinor","address":"Centre commercial O’Parinor, niveau 1","zip":"93600","city":"Aulnay-sous-Bois","lat":48.957183,"lng":2.47636,"site":"https://onyxia-restaurant.fr/restaurant-oparinor-aulnay.html"},
   {"name":"Onyxia Rosny 2","address":"Centre commercial Rosny 2","zip":"93110","city":"Rosny-sous-Bois","lat":48.88323,"lng":2.477617,"site":"https://onyxia-restaurant.fr/restaurant-rosny-2.html"},
   {"name":"Asian House Villeurbanne","address":"100 rue Anatole France 69100 Villeurbanne","site":"https://asian-house.fr/"},
-  {"name":"Le Wok Saint-Germain","address":"45 rue Dauphine 75006 Paris","site":"https://www.lewoksaintgermain.com/"}
+  {"name":"Le Wok Saint-Germain","address":"45 rue Dauphine 75006 Paris","site":"https://www.lewoksaintgermain.com/"},
+  {"name":"Ça Kroustille !","address":"65 cours Albert Thomas 69003 Lyon","site":"https://www.cakroustille.com/"},
+  {"name":"Bloomy Brunch & Coffee Lyon","address":"12 quai Victor Augagneur 69003 Lyon","site":"https://www.bloomybrunch.com/"},
+  {"name":"Bloomy Brunch & Coffee Chambéry","address":"37 rue Croix d'Or 73000 Chambéry","site":"https://www.bloomybrunch.com/"},
+  {"name":"Bloomy Brunch & Coffee Grenoble","address":"48 avenue Alsace Lorraine 38000 Grenoble","site":"https://www.bloomybrunch.com/"}
 ]

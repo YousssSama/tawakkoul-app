@@ -108,6 +108,7 @@ export function mergeAll(bySource, center, withdrawn = []) {
 
 // Catégorie d'une preuve, celle des filtres de la page
 export function kindOf(p) {
+  if (p.partly) return 'unknown';
   if (p.source === 'overture') return p.confidence < 0.5 ? 'unknown' : 'declared';
   if (p.source === 'announced') return 'declared';
   if (p.source !== 'osm') return p.source;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeAll, samePlace, distanceKm } from './public/merge.js';
+import { mergeAll, samePlace, distanceKm, showDeclared } from './public/merge.js';
 
 const at = (name, dx = 0, more = {}) => ({ id: `${name}-${dx}`, name, city: '', lat: 48.69 + dx, lng: 6.18, ...more });
 
@@ -51,4 +51,12 @@ test('un resto qui annonce un label et figure à quelques rues sur la liste offi
   assert.deepEqual(mergeAll({ argml: [official], supplied: [site('Quick', 'Mosquée de Lyon')] }, official).map((r) => r.labels), [['argml']]);
   assert.equal(mergeAll({ argml: [official], supplied: [site('Quick', 'AVS')] }, official).length, 2);
   assert.equal(mergeAll({ argml: [official], supplied: [site('Noo Wok', 'Mosquée de Lyon')] }, official).length, 2);
+});
+test('les déclarés halal s’affichent seuls quand la zone n’a rien de mieux', () => {
+  assert.equal(showDeclared({ declared: 21, unknown: 42 }), true);
+  for (const k of ['avs', 'assalam', 'supplied', 'mine']) assert.equal(showDeclared({ declared: 21, [k]: 1 }), false, k);
+  assert.equal(showDeclared({ unknown: 5 }), false);
+  assert.equal(showDeclared({ declared: 21 }, { refused: true }), false);
+  assert.equal(showDeclared({ declared: 21 }, { loading: true }), false);
+  assert.equal(showDeclared({ declared: 21 }, { loading: true, before: true }), true);
 });

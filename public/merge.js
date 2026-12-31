@@ -114,6 +114,13 @@ export function kindOf(p) {
   return p.halal === 'unknown' ? 'unknown' : 'declared';
 }
 
+// Dans une zone sans resto certifié, fourni en viande certifiée ni ajouté, les « déclarés halal » s'affichent d'eux-mêmes.
+// On attend la fin de la recherche, pour ne pas les montrer juste avant l'arrivée d'un certifié.
+export function showDeclared(total, { before = false, loading = false, refused = false } = {}) {
+  if (refused || !total.declared || [...LABELS, 'mine', 'supplied'].some((k) => total[k])) return false;
+  return loading ? before : true;
+}
+
 // Nombre de restos par catégorie. Une catégorie absente n'a aucun resto dans la zone : la page ne la montre pas.
 export function countKinds(restos) {
   const n = {};

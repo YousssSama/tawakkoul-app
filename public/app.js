@@ -1,4 +1,4 @@
-import { mergeAll, countKinds, distanceKm, LABELS } from './merge.js';
+import { mergeAll, countKinds, showDeclared, distanceKm, LABELS } from './merge.js';
 import { matchResto, findRestos, decide, GOOD } from './recherche.js';
 import { words } from './texte.js';
 import { gallery, setupPhotos } from './photos.js';
@@ -74,7 +74,9 @@ let updated = {}, needFit = false, listScroll = 0;
 const PAGE = 150; // restos affichés par groupe avant « Afficher la suite »
 let limits = {}, osmFixed = false;
 try { for (const [k, on] of Object.entries(JSON.parse(localStorage.getItem('filtres')) || {})) if (KINDS[k]) KINDS[k].on = !!on; } catch { /* rien d'enregistré */ }
+let alone = false, refused = false; // « déclarés halal » affichés d'eux-mêmes, ou masqués à la main dans cette zone
 function setFilter(k, on) {
+  if (k === 'declared') refused = !on;
   KINDS[k].on = on;
   $(`c-${k}`).checked = on;
   try { localStorage.setItem('filtres', JSON.stringify(Object.fromEntries(Object.entries(KINDS).map(([n, v]) => [n, v.on])))); } catch { /* stockage bloqué */ }
@@ -169,7 +171,7 @@ async function loadVisible() {
 async function search({ fit = true, keepFound = false } = {}) {
   const id = ++run;
   if (!keepFound) leaveFound();
-  results = {}; reason = {}; limits = {}; updated = {}; openId = null;
+  results = {}; reason = {}; limits = {}; updated = {}; openId = null; refused = false;
   say('');
   status = Object.fromEntries(Object.keys(SOURCES).map((s) => [s, 'loading']));
   $('here').hidden = true;
@@ -339,10 +341,13 @@ function render() {
     $(`n-${k}`).textContent = n;
     $(`f-${k}`).hidden = n === 0; // un filtre sans resto dans la zone n'a rien à faire là
   }
+  const loading = Object.keys(SOURCES).filter((s) => status[s] === 'loading');
+  alone = !found && showDeclared(total, { before: alone, loading: loading.length > 0, refused });
   const on = checked();
+  if (alone && !on.includes('declared')) on.push('declared');
+  $('c-declared').checked = on.includes('declared');
   const shown = found ? restos : restos.filter((r) => r.kinds.some((k) => on.includes(k))); // un resto cherché par son nom s'affiche quel que soit son label
 
-  const loading = Object.keys(SOURCES).filter((s) => status[s] === 'loading');
   const certified = shown.filter((r) => r.labels.length).length;
   const area = `à ${zone.radius} km autour ${of(zone.label)}`;
   const sentence = found
@@ -360,6 +365,7 @@ function render() {
     if (restos.length) notices.push(el('li', {}, `Distances depuis ${zone.label}.${restos.length > 1 ? ' Les listes d’Achahada et de la Mosquée de Lyon sont vérifiées au fur et à mesure que tu défiles.' : ''}`));
     if (found.missing.length) notices.push(el('li', { className: 'bad' }, `Recherche incomplète, ces sources ne répondent pas : ${found.missing.map((s) => SOURCES[s]).join(', ')}.`));
   } else if (loading.length) notices.push(el('li', {}, `En attente : ${loading.map((s) => SOURCES[s]).join(', ')}`));
+  if (alone && !KINDS.declared.on) notices.push(el('li', {}, 'Rien de certifié ici : voici les restos qui se déclarent halal. Demande le certificat sur place.'));
   $('list').setAttribute('aria-busy', String(loading.length > 0));
   for (const s of found ? [] : Object.keys(SOURCES)) {
     if (status[s] === 'error' || (status[s] === 'offline' && !stopped() && !loading.length)) {
@@ -395,7 +401,7 @@ function render() {
   // Ce que les filtres masquent par défaut reste annoncé en bas de liste.
   const visible = new Set(shown);
   for (const [k, what] of [['declared', 'déclarés halal, sans certificat vérifié'], ['unknown', 'à vérifier : personne n’a précisé s’ils sont halal']]) {
-    const n = found || KINDS[k].on ? 0 : restos.filter((r) => !visible.has(r) && mainKindOf(r) === k).length;
+    const n = found || on.includes(k) ? 0 : restos.filter((r) => !visible.has(r) && mainKindOf(r) === k).length;
     if (!n) continue;
     $('list').append(el('li', { className: 'more' },
       el('p', {}, `${n} resto${n > 1 ? 's' : ''} ${n > 1 ? what : what.replace('déclarés', 'déclaré').replace('s’ils sont', 's’il est')}`),

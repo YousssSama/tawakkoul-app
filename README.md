@@ -43,7 +43,7 @@ Achahada et la Mosquée de Lyon ne permettent pas de chercher par nom. L’appli
 | Déclaré halal | Indiqué halal sur une base ouverte, sans certificat vérifié |
 | À vérifier | Cuisine souvent halal, mais personne ne l'a précisé |
 
-Une catégorie sans resto dans la zone n'est pas affichée. « Déclaré halal » et « À vérifier » sont décochés par défaut.
+Une catégorie sans resto dans la zone n'est pas affichée. « Déclaré halal » et « À vérifier » sont décochés par défaut. Dans une zone sans resto certifié, fourni en viande certifiée ni ajouté, « Déclaré halal » se coche de lui-même, sans changer le choix enregistré. Si on le décoche, il le reste jusqu'à la recherche suivante.
 
 ## D'où viennent les données
 

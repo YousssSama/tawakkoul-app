@@ -16,7 +16,7 @@ Puis ouvrir http://localhost:4180. Sous Windows, on peut aussi double-cliquer su
 
 Le même champ accepte une ville, une adresse ou le nom d’un resto. Pour un resto, l’appli liste toutes ses adresses en France, de la plus proche à la plus lointaine, même avec une faute de frappe. On peut préciser la ville : « quick nancy ».
 
-Achahada et la Mosquée de Lyon ne permettent pas de chercher par nom. L’appli vérifie leurs listes autour des cinq premières adresses, puis de chaque fiche ouverte. Un resto présent seulement chez eux, loin de la zone affichée, peut donc manquer.
+Achahada et la Mosquée de Lyon ne permettent pas de chercher par nom. L’appli vérifie leurs listes autour des cinq premières adresses, de chaque fiche ouverte, et des fiches visibles à l’écran dont le site annonce un de ces deux labels. Un resto présent seulement chez eux, loin de la zone affichée, peut donc manquer.
 
 ## Ce que veulent dire les catégories
 

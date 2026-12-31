@@ -44,3 +44,11 @@ test('viande certifiée : pas de label officiel, classé entre certifié et déc
   assert.deepEqual(out.map((r) => r.name), ['Dragon Wok', 'Kaï Sabaï', 'Yara']);
   assert.deepEqual([out[1].labels, out[1].kinds], [[], ['supplied']]);
 });
+
+test('un resto qui annonce un label et figure à quelques rues sur la liste officielle est agréé', () => {
+  const site = (name, cert) => ({ id: 's', name, city: 'Reims', lat: 49.25, lng: 4.03, certs: [{ name: cert }] });
+  const official = { id: 'a', name: 'QUICK REIMS', city: 'Reims', lat: 49.253, lng: 4.03 }; // 333 m
+  assert.deepEqual(mergeAll({ argml: [official], supplied: [site('Quick', 'Mosquée de Lyon')] }, official).map((r) => r.labels), [['argml']]);
+  assert.equal(mergeAll({ argml: [official], supplied: [site('Quick', 'AVS')] }, official).length, 2);
+  assert.equal(mergeAll({ argml: [official], supplied: [site('Noo Wok', 'Mosquée de Lyon')] }, official).length, 2);
+});

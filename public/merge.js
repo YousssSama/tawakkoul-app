@@ -22,6 +22,11 @@ export function sameName(a, b) {
   const [small, big] = [nameKey(a), nameKey(b)].sort((x, y) => x.size - y.size);
   return small.size > 0 && [...small].every((w) => big.has(w));
 }
+// Le resto dit sur son site être certifié par l'organisme dont la liste contient ce nom, à quelques rues :
+// les deux positions sont parfois décalées, mais c'est le même.
+const SAID = { avs: 'AVS', achahada: 'Achahada', argml: 'Mosquée de Lyon' };
+const announced = (place, r, source) => source === 'supplied' && distanceKm(place, r) <= 0.4 && sameName(place, r)
+  && place.proofs.some((p) => r.certs?.some((c) => c.name === SAID[p.source]));
 // Même numéro, même rue et un mot du nom en commun : « Magnifiko Picolo » et « Piccolo Magnifiko ».
 function sameDoorAndWord(a, b) {
   const door = addressKey(a.address);
@@ -63,7 +68,7 @@ export function mergeAll(bySource, center, withdrawn = []) {
       if (REPEATS.includes(source) && around.some((o) => o.proofs.some((p) => p.source === source && distanceKm(p, r) < 0.06 && sameName(p, r)))) continue;
       // Le plus proche d'abord, et jamais deux fiches d'une même source ensemble.
       const twin = around
-        .filter((o) => !o.proofs.some((p) => p.source === source) && samePlace(o, r))
+        .filter((o) => !o.proofs.some((p) => p.source === source) && (samePlace(o, r) || announced(o, r, source)))
         .sort((x, y) => distanceKm(x, r) - distanceKm(y, r))[0];
       if (twin) {
         twin.proofs.push(proof);

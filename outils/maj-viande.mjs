@@ -29,8 +29,7 @@ const CERTS = [
   ['Halal Verif', /\bhalal[ -]?v[ée]rif\b/gi],
   ['Deeni', /\bdeeni\b/gi, true],
   ['Khalis', /\bkhalis\b/gi, true],
-  ['Mosquée de Paris', /\bSFCVH\b|mosqu[ée]e de paris/gi, true],
-  ['Mosquée d’Évry', /\bACMIF\b|mosqu[ée]e d['’][ée]vry/gi, true],
+  // Mosquée de Paris (SFCVH) et Mosquée d'Évry (ACMIF) : écartées volontairement, leurs critères ne conviennent pas.
   ['Altakwa', /\bal[ -]?takwa\b/gi, true],
 ];
 const DENIED = /\b(?:pas|non|sans|aucune?|ni|plus)\b[^.!?]{0,40}$/i;

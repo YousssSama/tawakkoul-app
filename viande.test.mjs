@@ -17,6 +17,10 @@ test('une phrase négative ne compte pas', () => {
 test('les commentaires et scripts de la page ne comptent pas', () => {
   assert.deepEqual(names('<!-- viande halal AVS --><script>"viande AVS"</script><p>Bienvenue</p>'), []);
 });
+test('les mosquées de Paris et d’Évry ne sont pas reconnues comme labels', () => {
+  assert.deepEqual(names('<p>Viande halal certifiée par la Mosquée de Paris (SFCVH) et la Mosquée d’Évry (ACMIF)</p>'), []);
+  assert.deepEqual(names('<p>Poulet halal Mosquée de Paris, bœuf halal AVS</p>'), ['AVS']);
+});
 test('halal sans certificateur ne donne rien', () => {
   assert.deepEqual(names('<p>Restaurant 100 % halal</p>'), []);
 });

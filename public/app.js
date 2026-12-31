@@ -177,11 +177,13 @@ function foundRestos() {
   return all.sort((a, b) => a.near - b.near || a.distance - b.distance);
 }
 // Achahada et la Mosquée de Lyon : on regarde leur liste autour d'une adresse trouvée, pour savoir si elle est agréée.
-async function checkOfficial(r) {
-  const mine = found, key = r && `${r.lat.toFixed(3)},${r.lng.toFixed(3)}`;
-  if (!mine || !r || mine.checked.has(key)) return;
-  mine.checked.add(key);
-  await Promise.all(official.map(async (s) => {
+async function checkOfficial(r, sources = official) {
+  const mine = found;
+  if (!mine || !r) return;
+  await Promise.all(sources.map(async (s) => {
+    const key = `${s}:${r.lat.toFixed(3)},${r.lng.toFixed(3)}`;
+    if (mine.checked.has(key)) return;
+    mine.checked.add(key);
     try {
       const { items } = await api(`/api/source/${s}?lat=${r.lat}&lng=${r.lng}&radius=1`);
       if (found !== mine || !items.length) return;
@@ -189,6 +191,27 @@ async function checkOfficial(r) {
       render();
     } catch { mine.checked.delete(key); }
   }));
+}
+// Une fiche qui apparaît à l'écran et dont le site cite un de ces organismes est vérifiée d'elle-même, trois à la fois.
+const waiting = [];
+let checking = 0;
+const seenRows = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const r = e.isIntersecting && found && restos.find((x) => `r-${x.id}` === e.target.id);
+    if (!r || r.labels.length) continue;
+    const said = r.proofs.flatMap((p) => p.certs || []).map((c) => c.name);
+    const sources = official.filter((s) => said.includes(KINDS[s].name));
+    if (sources.length) waiting.push([found, r, sources]);
+  }
+  nextCheck();
+});
+async function nextCheck() {
+  while (checking < 3 && waiting.length) {
+    const [mine, r, sources] = waiting.shift();
+    if (mine !== found) continue;
+    checking++;
+    checkOfficial(r, sources).finally(() => { checking--; nextCheck(); });
+  }
 }
 function showFound(q, data) {
   found = { q, ...data, official: { achahada: [], argml: [] }, checked: new Set() };
@@ -203,7 +226,7 @@ function showFound(q, data) {
   fitZone();
   if (!mobile.matches) $('back').closest('.panel').scrollTop = 0; else if (!onMap()) window.scrollTo(0, 0);
   if (restos.length === 1) toggle(restos[0].id);
-  restos.slice(0, 5).forEach(checkOfficial);
+  restos.slice(0, 5).forEach((r) => checkOfficial(r));
 }
 function leaveFound() {
   if (!found && !new URLSearchParams(location.search).has('resto')) return;
@@ -294,7 +317,7 @@ function render() {
   if (found) {
     if (found.more) notices.push(el('li', {}, 'Il y en a plus de 300 : voici les plus proches. Ajoute une ville pour préciser.'));
     else if (restos.length > 10) notices.push(el('li', {}, `Trop de choix ? Ajoute une ville, par exemple « ${found.q} Nancy ».`));
-    if (restos.length) notices.push(el('li', {}, `Distances depuis ${zone.label}. Ouvre une fiche pour vérifier si elle est agréée par Achahada ou la Mosquée de Lyon.`));
+    if (restos.length) notices.push(el('li', {}, `Distances depuis ${zone.label}. Les listes d’Achahada et de la Mosquée de Lyon sont vérifiées au fur et à mesure que tu défiles.`));
     if (found.missing.length) notices.push(el('li', { className: 'bad' }, `Recherche incomplète, ces sources ne répondent pas : ${found.missing.map((s) => SOURCES[s]).join(', ')}.`));
   } else if (loading.length) notices.push(el('li', {}, `En attente : ${loading.map((s) => SOURCES[s]).join(', ')}`));
   $('list').setAttribute('aria-busy', String(loading.length > 0));
@@ -331,6 +354,8 @@ function render() {
       el('button', { type: 'button', className: 'btn', onclick: () => { setFilter(k, true); focusRow(restos.find((r) => mainKindOf(r) === k && !r.labels.length)); } }, n > 1 ? 'Les afficher' : 'L’afficher')));
   }
 
+  seenRows.disconnect();
+  if (found) for (const li of $('list').querySelectorAll('.resto')) seenRows.observe(li);
   renderEmpty();
   restoreFocus(focus);
   renderCard();

@@ -1,7 +1,7 @@
 // Photos d'un resto : celles de son propre site, sinon une vue libre de la rue.
 // Rien n'est copié sur le disque : on ne garde que des adresses d'images, que le navigateur affiche depuis leur site.
 import { readPage, isWebSite, allowedBy, dropBlocks, tagsOf, attribute } from './outils/lire-page.mjs';
-import { request } from './osm.mjs';
+import { request } from './web.mjs';
 import { distanceKm } from './public/merge.js';
 
 // Réseaux et plateformes : leurs pages demandent une connexion ou ne montrent pas ce resto.

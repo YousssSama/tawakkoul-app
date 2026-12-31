@@ -8,7 +8,9 @@ import { randomUUID } from 'node:crypto';
 import { distanceKm } from './public/merge.js';
 import { pickCities, findRestos, closeNames } from './public/recherche.js';
 import { sitePhotos, streetView } from './photos.mjs';
-import { request, text, fetchOsm, fetchFrance } from './osm.mjs';
+import { request } from './web.mjs';
+import { text, fetchOsm, fetchAll } from './osm.mjs';
+import { communeFeatures, brusselsTyped, brusselsAddress, asPlace, tidy } from './bruxelles.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -81,12 +83,12 @@ const achahada = storeLocator({
   own: /cropped-main_logo/i, image: (u) => u.replace(/-\d+x\d+(?=\.\w+$)/, ''), // la vignette fait 150 px, on prend l'original
 });
 
-// OpenStreetMap : toute la France est gardée dans un fichier local, relu en arrière-plan une fois par semaine.
-const OSM_FILE = path.join(ROOT, 'donnees', 'osm-france.json');
+// OpenStreetMap : toute la France et Bruxelles sont gardées dans un fichier local, relu en arrière-plan une fois par semaine.
+const OSM_FILE = path.join(ROOT, 'donnees', 'osm.json');
 const WEEK = 7 * 24 * 60 * MIN;
 let france = null, refreshing = null;
 function refreshFrance() {
-  refreshing ||= fetchFrance()
+  refreshing ||= fetchAll(france?.items)
     .then(async (items) => {
       if (items.length < 1000) throw new Error('liste anormalement courte, ancienne liste gardée');
       france = { at: Date.now(), items };
@@ -152,13 +154,13 @@ async function assalam({ lat, lng, radius }) {
   return { items: near(all, lat, lng, radius) };
 }
 
-// Overture Maps (licence ouverte) : fichier local pour toute la France, mis à jour avec outils/maj-overture.py
+// Overture Maps (licence ouverte) : fichier local pour la France et Bruxelles, mis à jour avec outils/maj-overture.py
 async function overture({ lat, lng, radius }) {
   const all = await cached('overture', 24 * 60 * MIN, async () => {
     const raw = await readFile(path.join(ROOT, 'donnees', 'overture-halal.json'), 'utf8')
       .catch(() => { throw new HttpError(503, 'Le fichier Overture manque. Lance outils/maj-overture.py pour le créer.'); });
     const { items, release } = JSON.parse(raw);
-    return { updated: String(release || '').slice(0, 10), items: items.map((r) => ({ ...r, id: `overture-${r.id}`, address: r.address || '', zip: r.zip || '', city: r.city || '' })) };
+    return { updated: String(release || '').slice(0, 10), items: items.map((r) => tidy({ ...r, id: `overture-${r.id}`, address: r.address || '', zip: r.zip || '', city: r.city || '' })) };
   });
   return { items: near(all.items, lat, lng, radius), updated: all.updated };
 }
@@ -173,6 +175,12 @@ async function supplied({ lat, lng, radius }) {
     return { updated: sites.updated, items: [...signals, ...sites.items.map((r) => ({ ...r, id: `site-${r.id}` }))] };
   });
   return { items: near(all.items, lat, lng, radius), updated: all.updated };
+}
+
+// Restos qui disent sur leur site servir de la viande « certifiée halal », sans nommer l'organisme : seulement déclarés halal.
+async function announced({ lat, lng, radius }) {
+  const items = await cached('announced', 5 * MIN, () => readFile(path.join(ROOT, 'donnees', 'annonces.json'), 'utf8').then(JSON.parse));
+  return { items: near(items, lat, lng, radius) };
 }
 
 // ---------- mes restos ----------
@@ -190,8 +198,12 @@ const writeMine = (list) => writeSafe(MINE, JSON.stringify(list, null, 2));
 let queue = Promise.resolve();
 const locked = (job) => (queue = queue.catch(() => {}).then(job)); // une écriture à la fois
 
-const CERTS = ['avs', 'achahada', 'argml', 'assalam', 'halalservices', 'alajna', 'viande', 'tawakkoul', 'autre', 'aucun'];
+const CERTS = ['avs', 'achahada', 'argml', 'assalam', 'halalservices', 'alajna', 'halalverif', 'viande', 'tawakkoul', 'autre', 'aucun'];
 async function geocode(q, limit = 5) {
+  if (brusselsTyped(q)) {
+    const found = await brusselsAddress(q, limit);
+    if (found.length) return found;
+  }
   const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, limit })}`);
   return (data.features || []).map((f) => ({
     label: f.properties.label, type: f.properties.type, score: f.properties.score,
@@ -202,9 +214,11 @@ async function geocode(q, limit = 5) {
 // Lieu tapé dans la recherche. Sans chiffre, on cherche d'abord une ville, la plus peuplée en tête :
 // sinon « Saint-Ouen » tombe sur une rue de la Manche.
 async function places(q) {
+  const commune = /\d/.test(q) && brusselsTyped(q)?.commune; // « 1070 » ou « Saint-Gilles 1060 »
+  if (commune) return [asPlace(commune)];
   if (!/\d/.test(q)) {
     const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, type: 'municipality', limit: 20 })}`);
-    const cities = pickCities(q, data.features || []);
+    const cities = pickCities(q, [...(data.features || []), ...communeFeatures]);
     if (cities.length) return cities;
   }
   return geocode(q);
@@ -229,14 +243,14 @@ async function addMine(body) {
 
 // ---------- HTTP ----------
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
-const SOURCES = { avs, argml, achahada, assalam, supplied, osm, overture, withdrawn, mine: async (p) => ({ items: online ? [] : near(await readMine(), p.lat, p.lng, p.radius) }) };
+const SOURCES = { avs, argml, achahada, assalam, supplied, announced, osm, overture, withdrawn, mine: async (p) => ({ items: online ? [] : near(await readMine(), p.lat, p.lng, p.radius) }) };
 const TYPES = { '.woff2': 'font/woff2', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
-// Un resto cherché par son nom, partout en France. Achahada et la Mosquée de Lyon ne le permettent pas :
+// Un resto cherché par son nom, sur toute la carte. Achahada et la Mosquée de Lyon ne le permettent pas :
 // la page va lire leurs listes autour des adresses trouvées.
 const EVERYWHERE = { lat: 46.6, lng: 2.4, radius: 25_000 };
 async function searchByName(q, from) {
-  const names = ['avs', 'assalam', 'mine', 'supplied', 'osm', 'overture'];
+  const names = ['avs', 'assalam', 'mine', 'supplied', 'announced', 'osm', 'overture'];
   const lists = {}, missing = [];
   await Promise.all(names.map(async (s) => {
     try { lists[s] = (await SOURCES[s](EVERYWHERE)).items; }
@@ -249,7 +263,7 @@ async function searchByName(q, from) {
 
 // Sites connus d'un resto affiché : on part de ses numéros de fiche, jamais d'une adresse envoyée par la page.
 async function sitesOf(ids, at) {
-  const lists = await Promise.all(['avs', 'mine', 'supplied', 'osm', 'overture'].map((s) => SOURCES[s]({ ...at, radius: 0.5 }).then((d) => d.items, () => [])));
+  const lists = await Promise.all(['avs', 'mine', 'supplied', 'announced', 'osm', 'overture'].map((s) => SOURCES[s]({ ...at, radius: 0.5 }).then((d) => d.items, () => [])));
   const all = lists.flat().filter((r) => ids.includes(r.id)).map((r) => r.site || r.certs?.[0]?.url).filter((u) => URL.canParse(u || ''));
   return [...new Map(all.map((u) => [new URL(u).hostname, u])).values()].slice(0, 2);
 }

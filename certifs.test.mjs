@@ -16,7 +16,7 @@ test('les labels dits « reconnus » le sont vraiment, les écartés jamais', ()
     const name = c.name.replace(/.*\((.+)\)/, '$1');
     assert.equal(findCerts(`Notre viande halal est certifiée ${name}.`).length, 1, name);
   }
-  for (const n of ['Mosquée de Paris', 'SFCVH', 'Mosquée d’Évry']) assert.deepEqual(findCerts(`Notre viande halal est certifiée ${n}.`), []);
+  for (const n of ['Mosquée de Paris', 'SFCVH', 'Mosquée d’Évry', 'HQC', 'Halal Correct', 'HFCE', 'Halal Expertise', 'EuroHalal', 'Service Contrôle Halal']) assert.deepEqual(findCerts(`Notre viande halal est certifiée ${n}.`), []);
 });
 test('chaque description cite sa source, ou dit qu’elle vient de Tawakkoul', () => {
   for (const c of CERTIFS.flatMap((g) => g.items)) assert.ok(c.url?.startsWith('https://') || /Tawakkoul/.test(c.who), c.name);

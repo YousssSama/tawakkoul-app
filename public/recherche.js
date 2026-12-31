@@ -55,7 +55,8 @@ const cache = new WeakMap(); // les noms ne changent pas : on ne les découpe qu
 function parts(r) {
   let p = cache.get(r);
   if (!p) {
-    const all = words(r.name), city = words(r.city), core = all.filter((w) => !STOP.has(w));
+    // Un resto d'Ixelles répond aussi à « bruxelles », comme il est écrit sur les enseignes.
+    const all = words(r.name), city = [...words(r.city), ...(/^1[0-2]\d\d$/.test(r.zip) ? ['bruxelles'] : [])], core = all.filter((w) => !STOP.has(w));
     const name = core.length ? core : all;
     const own = name.filter((w) => !city.includes(w));
     p = {
@@ -138,7 +139,9 @@ export function pickCities(typed, features) {
     const scores = wanted.map((w, i) => (name[i] ? wordScore(w, name[i]) : 0));
     const match = scores.length && scores.every(Boolean) ? (scores.reduce((a, b) => a + b) / scores.length) * (name.length === wanted.length ? 1 : 0.98) : 0;
     return { label: p.label, type: p.type, score: p.score, zip: p.postcode, city: p.city, context: p.context, people: p.population || 0, match, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] };
-  }).filter((c) => c.match).sort((a, b) => Math.round((b.match - a.match) * 10) || b.people - a.people).slice(0, 5);
+  }).filter((c) => c.match).sort((a, b) => Math.round((b.match - a.match) * 10) || b.people - a.people || b.match - a.match)
+    // Une ville connue sous deux noms ne compte qu'une fois, et un nom exact écarte ceux qui lui ressemblent de loin.
+    .filter((c, i, all) => all.findIndex((x) => x.zip === c.zip && x.label === c.label) === i && (c.match >= 0.9 || all.every((x) => x.match < 1))).slice(0, 5);
 }
 
 // Ville, adresse ou resto ? Renvoie 'place', 'resto' ou 'none'.

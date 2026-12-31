@@ -16,11 +16,11 @@ const KINDS = {
   declared: { name: 'Déclaré halal', on: false },
   unknown: { name: 'À vérifier', on: false },
 };
-const SOURCES = { avs: 'AVS', achahada: 'Achahada', argml: 'Mosquée de Lyon', assalam: 'Assalam Tomblaine', mine: 'Mes ajouts', supplied: 'Viande certifiée', osm: 'OpenStreetMap', overture: 'Overture Maps' };
+const SOURCES = { avs: 'AVS', achahada: 'Achahada', argml: 'Mosquée de Lyon', assalam: 'Assalam Tomblaine', mine: 'Mes ajouts', supplied: 'Viande certifiée', announced: 'Sites des restos', osm: 'OpenStreetMap', overture: 'Overture Maps' };
 const MY_CERTS = {
   avs: 'Certificat AVS vu sur place', achahada: 'Certificat Achahada vu sur place',
   argml: 'Certificat Mosquée de Lyon vu sur place', assalam: 'Certificat Assalam vu sur place',
-  halalservices: 'Certificat Halal Services vu sur place', alajna: 'Certificat Alajna vu sur place', viande: 'Dit acheter de la viande certifiée', tawakkoul: 'Trouvé sur Tawakkoul',
+  halalservices: 'Certificat Halal Services vu sur place', alajna: 'Certificat Alajna vu sur place', halalverif: 'Certificat Halal Verif vu sur place', viande: 'Dit acheter de la viande certifiée', tawakkoul: 'Trouvé sur Tawakkoul',
   autre: 'Autre certificat', aucun: 'Pas de certificat',
 };
 const css = getComputedStyle(document.documentElement);
@@ -55,6 +55,7 @@ const dot = (k) => el('span', { className: `dot${k === 'supplied' ? ' ring' : k 
 const plural = (n, word) => `${n} ${word.replace(/\(s\)/g, n > 1 ? 's' : '')}`;
 const km = (d) => (d >= 100 ? `${Math.round(d)} km` : d < 1 ? `${Math.round(d * 100) * 10} m` : `${d.toFixed(1).replace('.', ',')} km`);
 const frDate = (iso) => (iso ? new Date(`${iso}T12:00`).toLocaleDateString('fr-FR') : '');
+const of = (name) => (/^[aeiouàâéèêîïôœ]/i.test(name) ? `d’${name}` : `de ${name}`); // d’Ixelles, de Nancy
 const AT_HOME = ['localhost', '127.0.0.1'].includes(location.hostname); // sur le PC, sinon en ligne
 async function api(url, options) {
   const res = await fetch(url, options).catch(() => { throw Object.assign(new Error(AT_HOME ? 'L’appli est arrêtée.' : 'Pas de connexion.'), { offline: true }); });
@@ -304,7 +305,7 @@ function emptyScreen() {
   }
   if (!found) {
     const wider = [5, 10, 20, 50].find((n) => n > zone.radius);
-    return ['Rien ici', 'Aucun resto dans cette zone', [`On n’a rien trouvé à ${zone.radius} km autour de ${zone.label}.`],
+    return ['Rien ici', 'Aucun resto dans cette zone', [`On n’a rien trouvé à ${zone.radius} km autour ${of(zone.label)}.`],
       [wider && act(`Chercher à ${wider} km`, () => { zone.radius = wider; search(); }, true), act('Ajouter un resto', () => openAdd())]];
   }
   const { q, close } = found;
@@ -331,7 +332,7 @@ function render() {
   if (openId && !restos.some((r) => r.id === openId)) openId = restos.find((r) => r.proofs.some((p) => p.id === openId))?.id ?? openId;
   $('filters').hidden = !!found;
   $('back').hidden = !found;
-  $('back').replaceChildren(icon('back'), `Restos autour de ${zone.label}`);
+  $('back').replaceChildren(icon('back'), `Restos autour ${of(zone.label)}`);
   const total = countKinds(restos);
   for (const k of Object.keys(KINDS)) {
     const n = total[k] || 0;
@@ -343,12 +344,12 @@ function render() {
 
   const loading = Object.keys(SOURCES).filter((s) => status[s] === 'loading');
   const certified = shown.filter((r) => r.labels.length).length;
-  const area = `à ${zone.radius} km autour de ${zone.label}`;
+  const area = `à ${zone.radius} km autour ${of(zone.label)}`;
   const sentence = found
     ? restos.length ? [plural(restos.length, 'adresse(s)'), `pour « ${found.q} »`] : [`Aucun resto nommé « ${found.q} »`, '']
     : certified ? [plural(certified, 'resto(s) certifié(s)'), shown.length > certified ? `et ${plural(shown.length - certified, 'autre(s)')}, ${area}` : area]
     : shown.length ? [plural(shown.length, 'resto(s)'), `aucun certifié, ${area}`]
-    : loading.length ? [`Recherche autour de ${zone.label}…`, '']
+    : loading.length ? [`Recherche autour ${of(zone.label)}…`, '']
     : [restos.length ? 'Aucun resto avec ces filtres' : 'Aucun resto trouvé', area];
   if ($('summary').textContent !== sentence.join(' ')) $('summary').replaceChildren(el('strong', {}, sentence[0]), ' ', el('span', {}, sentence[1])); // sinon un lecteur d'écran répète
 
@@ -505,6 +506,10 @@ function proofLine(p) {
     if (p.via) return proof('supplied', `Viande ${names} selon ${p.via}, vérifiée le ${frDate(p.checked)}. Le resto lui-même n’est pas forcément agréé.`, links(explain('supplied', 'Quelle différence ?')));
     return proof('supplied', `Annonce de la viande ${names} sur son site, lu le ${frDate(p.checked)}. Le resto lui-même n’est pas forcément agréé.`,
       ...p.certs.map((c) => el('blockquote', {}, `« …${c.quote}… » `, link(c.url, 'Voir la page'))), links(explain('supplied', 'Quelle différence ?')));
+  }
+  if (p.source === 'announced') {
+    return proof('declared', `Se dit certifié halal sur son site, lu le ${frDate(p.checked)}, sans nommer l’organisme. Demande à voir le certificat.`,
+      el('blockquote', {}, `« ${p.quote} » `, link(p.url, 'Voir la page')));
   }
   if (p.source === 'overture') {
     return proof(p.confidence < 0.5 ? 'unknown' : 'declared',

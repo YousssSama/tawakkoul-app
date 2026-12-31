@@ -37,7 +37,7 @@ function sameDoorAndWord(a, b) {
 export const samePlace = (a, b) => distanceKm(a, b) <= 0.2 && (sameName(a, b) || sameDoorAndWord(a, b));
 
 export const LABELS = ['avs', 'achahada', 'argml', 'assalam'];
-const ORDER = [...LABELS, 'mine', 'supplied', 'osm', 'overture'];
+const ORDER = [...LABELS, 'mine', 'supplied', 'announced', 'osm', 'overture'];
 const REPEATS = ['supplied', 'overture']; // sources qui peuvent citer deux fois le même resto
 const RANK = ['mine', 'supplied', 'declared', 'unknown'];
 
@@ -109,6 +109,7 @@ export function mergeAll(bySource, center, withdrawn = []) {
 // Catégorie d'une preuve, celle des filtres de la page
 export function kindOf(p) {
   if (p.source === 'overture') return p.confidence < 0.5 ? 'unknown' : 'declared';
+  if (p.source === 'announced') return 'declared';
   if (p.source !== 'osm') return p.source;
   return p.halal === 'unknown' ? 'unknown' : 'declared';
 }

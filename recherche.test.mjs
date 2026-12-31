@@ -41,7 +41,7 @@ test('les fautes sont comptées juste', () => {
   assert.deepEqual([typos('quick', 'quick', 2), typos('quick', 'qiuck', 2), typos('quick', 'quik', 2), typos('abcdef', 'uvwxyz', 2)], [0, 1, 1, 3]);
 });
 test('chercher dans toute la France reste rapide', () => {
-  const { items } = JSON.parse(readFileSync(new URL('./donnees/osm-france.json', import.meta.url), 'utf8'));
+  const { items } = JSON.parse(readFileSync(new URL('./donnees/osm.json', import.meta.url), 'utf8'));
   findRestos('quick', { osm: items }, () => 0);
   const t = performance.now();
   const { bySource } = findRestos('tasty krousti nancy', { osm: items }, () => 0);

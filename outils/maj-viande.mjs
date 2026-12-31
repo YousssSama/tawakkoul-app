@@ -2,6 +2,7 @@
 // Pour chaque resto d'une cuisine concernée (OpenStreetMap, Overture, et donnees/sites-a-lire.json) qui a un site,
 // on lit l'accueil et au plus deux pages utiles, on cherche le nom d'un certificateur et on garde la phrase exacte comme preuve.
 // Usage : node outils/maj-viande.mjs           toute la France, une quinzaine de minutes
+//         node outils/maj-viande.mjs --bruxelles   seulement Bruxelles, une minute environ
 //         node outils/maj-viande.mjs --sites   seulement donnees/sites-a-lire.json, quelques secondes
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { readPage, isWebSite, allowedBy, dropBlocks, tagsOf, attribute } from './lire-page.mjs';
 import { fillAddresses } from '../osm.mjs';
+import { BOX, inBrussels, tidy } from '../bruxelles.mjs';
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'donnees');
 const UA = 'carte-halal-locale/1.0';
@@ -113,10 +115,11 @@ async function seeds() {
   return out;
 }
 
-async function restaurants() {
-  const query = `[out:json][timeout:120];area["ISO3166-1"="FR"][admin_level=2]->.f;
-    (nwr(area.f)["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]["diet:halal"~"^(yes|only)$"][~"^(website|contact:website|url)$"~"."];
-     nwr(area.f)["amenity"~"^(restaurant|fast_food)$"]["diet:halal"!="no"]["cuisine"~"burger|chicken|kebab|tacos|turkish|lebanese|syrian|moroccan|algerian|tunisian|couscous|oriental|arab|persian|afghan|indian|pakistani|african|senegalese|thai|asian|wok|chinese|vietnamese|grill|steak|barbecue|american|pizza|sandwich|bagel|mexican"][~"^(website|contact:website|url)$"~"."];
+async function restaurants(brussels) {
+  const zone = brussels ? `(${BOX})` : '(area.f)';
+  const query = `[out:json][timeout:120];${brussels ? '' : 'area["ISO3166-1"="FR"][admin_level=2]->.f;'}
+    (nwr${zone}["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]["diet:halal"~"^(yes|only)$"][~"^(website|contact:website|url)$"~"."];
+     nwr${zone}["amenity"~"^(restaurant|fast_food)$"]["diet:halal"!="no"]["cuisine"~"burger|chicken|kebab|tacos|turkish|lebanese|syrian|moroccan|algerian|tunisian|couscous|oriental|arab|persian|afghan|indian|pakistani|african|senegalese|thai|asian|wok|chinese|vietnamese|grill|steak|barbecue|american|pizza|sandwich|bagel|mexican"][~"^(website|contact:website|url)$"~"."];
     );out center tags;`;
   const res = await fetch('https://overpass-api.de/api/interpreter', {
     method: 'POST', headers: { 'User-Agent': UA }, body: new URLSearchParams({ data: query }), signal: AbortSignal.timeout(130_000),
@@ -129,13 +132,13 @@ async function restaurants() {
   }));
   const { items } = JSON.parse(await readFile(path.join(DATA, 'overture-halal.json'), 'utf8'));
   const ov = items.filter((r) => r.site && r.confidence >= 0.5).map(({ confidence, type, updated, ...r }) => ({ ...r, id: `overture-${r.id}` }));
-  return [...(await seeds()), ...ov, ...osm];
+  return [...(brussels ? [] : await seeds()), ...ov.filter((r) => inBrussels(r) === brussels), ...osm].map(tidy);
 }
 
 async function main() {
-  const onlySeeds = process.argv.includes('--sites');
+  const onlySeeds = process.argv.includes('--sites'), onlyBrussels = process.argv.includes('--bruxelles');
   const bySite = new Map();
-  for (const r of await (onlySeeds ? seeds() : restaurants())) {
+  for (const r of await (onlySeeds ? seeds() : onlyBrussels ? restaurants(true) : [...(await restaurants(false)), ...(await restaurants(true))])) {
     try {
       const u = new URL(/^https?:/i.test(r.site) ? r.site : `https://${r.site}`);
       if (!isWebSite(u) || SKIP.test(u.hostname)) continue;
@@ -185,9 +188,9 @@ async function main() {
   console.log('second essai pour', retry.length, 'sites');
   queue.push(...retry);
   await readAll(true);
-  if (onlySeeds) {
+  if (onlySeeds || onlyBrussels) {
     const old = JSON.parse(await readFile(path.join(DATA, 'viande-certifiee.json'), 'utf8')).items;
-    out.push(...old.filter((r) => !r.id.startsWith('main-')));
+    out.push(...old.filter((r) => (onlySeeds ? !r.id.startsWith('main-') : r.id.startsWith('main-') || !inBrussels(r))));
   }
   await fillAddresses(out); // adresse retrouvée d'après la position quand la fiche n'en a pas
   out.sort((a, b) => a.name.localeCompare(b.name));

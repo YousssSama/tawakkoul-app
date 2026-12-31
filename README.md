@@ -1,6 +1,6 @@
 # Mes restos halal
 
-Carte des restos halal en France, avec le label de chacun et la preuve qui va avec. L'appli tourne en local, sur son propre ordinateur.
+Carte des restos halal en France et à Bruxelles, avec le label de chacun et la preuve qui va avec. L'appli tourne en local, sur son propre ordinateur.
 
 ## Lancer l'appli
 
@@ -24,13 +24,13 @@ Après un changement de variable, il faut redéployer.
 En ligne, deux choses changent :
 
 - Les ajouts restent sur l’appareil où ils sont faits, car Vercel n’enregistre pas de fichier.
-- OpenStreetMap se met à jour seulement quand on republie l’appli avec un nouveau `donnees/osm-france.json`.
+- OpenStreetMap se met à jour seulement quand on republie l’appli avec un nouveau `donnees/osm.json`.
 
 Pour Google, mettre la clé dans la variable `CLE_GOOGLE` et ajouter l’adresse Vercel aux sites autorisés de la clé.
 
 ## Chercher
 
-Le même champ accepte une ville, une adresse ou le nom d’un resto. Pour un resto, l’appli liste toutes ses adresses en France, de la plus proche à la plus lointaine, même avec une faute de frappe. On peut préciser la ville : « quick nancy ».
+Le même champ accepte une ville, une adresse ou le nom d’un resto. Pour un resto, l’appli liste toutes ses adresses en France et à Bruxelles, de la plus proche à la plus lointaine, même avec une faute de frappe. On peut préciser la ville : « quick nancy ».
 
 Achahada et la Mosquée de Lyon ne permettent pas de chercher par nom. L’appli vérifie leurs listes autour des cinq premières adresses, de chaque fiche ouverte, et des fiches visibles à l’écran dont le site annonce un de ces deux labels. Un resto présent seulement chez eux, loin de la zone affichée, peut donc manquer.
 
@@ -48,10 +48,11 @@ Une catégorie sans resto dans la zone n'est pas affichée. « Déclaré halal �
 ## D'où viennent les données
 
 - **AVS, Achahada, ARGML (Mosquée de Lyon), Mosquée de Tomblaine** : lues en direct sur leurs sites. Rien n'est copié dans ce dépôt.
-- **OpenStreetMap** (`donnees/osm-france.json`) : © les contributeurs d'OpenStreetMap, licence [ODbL](https://www.openstreetmap.org/copyright).
+- **OpenStreetMap** (`donnees/osm.json`) : © les contributeurs d'OpenStreetMap, licence [ODbL](https://www.openstreetmap.org/copyright).
 - **Overture Maps** (`donnees/overture-halal.json`) : [Overture Maps Foundation](https://docs.overturemaps.org/attribution/).
 - **Sites des restos** (`donnees/viande-certifiee.json`) : la phrase qui cite le label, avec le lien.
-- **Adresses** : Géoplateforme (IGN).
+- **Annonces sans organisme** (`donnees/annonces.json`) : restos qui se disent certifiés sans nommer par qui. Relevés à la main, classés « Déclaré halal ».
+- **Adresses** : Géoplateforme (IGN) pour la France, UrbIS (Paradigm) pour Bruxelles.
 
 Une certification peut changer : vérifier sur place ou auprès de l'organisme.
 
@@ -62,6 +63,12 @@ node outils/maj-osm.mjs        # OpenStreetMap, aussi fait tout seul chaque sema
 node outils/maj-viande.mjs     # relit les sites des restos
 python outils/maj-overture.py  # Overture Maps, demande le module duckdb
 ```
+
+Pour ne relire que Bruxelles, ajouter `--bruxelles` à l’une de ces commandes.
+
+## Bruxelles
+
+Première zone hors de France, décrite dans `bruxelles.mjs` : ses limites, ses communes et la recherche d’adresses. AVS, Achahada et la Mosquée de Lyon n’y ont aucun resto agréé, et aucun site de resto lu le 31/12/2026 ne nomme son certificateur. Presque tout y est donc « Déclaré halal » ou « À vérifier ».
 
 ## Tests
 
@@ -74,8 +81,8 @@ node --test
 L’onglet Certifications décrit chaque organisme. Les textes sont dans `public/certifs.js`, relevés sur le site de chacun le 31/12/2026.
 
 - **Avec leur liste de restos** : AVS, Achahada, Mosquée de Lyon, Assalam (mosquée de Tomblaine, autour de Nancy).
-- **Reconnus quand un resto les annonce** : Halal Services, Alajna, Altakwa, EHT, HMC, et HAC, Khalis, Halal Verif, Deeni dont les critères n’ont pas été trouvés.
-- **Écartés** : Mosquée de Paris, SFCVH, Mosquée d’Évry.
+- **Reconnus quand un resto les annonce** : Halal Services, Alajna, Altakwa, EHT, HMC, Halal Verif, et HAC, Khalis, Deeni dont les critères n’ont pas été trouvés.
+- **Écartés** : Mosquée de Paris, SFCVH, Mosquée d’Évry, HQC, Halal Correct.
 
 Les critères d’Alajna viennent seulement de la grille de Tawakkoul : aucun site officiel trouvé.
 

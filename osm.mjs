@@ -1,22 +1,10 @@
 // Lecture d'OpenStreetMap (données ouvertes, licence ODbL) : utilisée par le serveur et par outils/maj-osm.mjs
-const UA = 'carte-halal-locale/1.0';
+import { request } from './web.mjs';
+import { BOX, inBrussels, tidy, fillBrussels } from './bruxelles.mjs';
 const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
-// Certains sites laissent parfois une connexion sans réponse : des essais courts valent mieux qu'une longue attente.
 // Certaines fiches ont un e-mail ou « no » à la place du site : on ne garde qu'une vraie adresse web.
 export const siteOf = (v) => String(v || '').split(/;| /)[0].match(/^(?:https?:\/\/)?[^\s@/]+\.[a-z]{2,}(?:[/?#:].*)?$/i)?.[0] || '';
-export async function request(url, { timeout = 6_000, tries = 3, ...options } = {}) {
-  for (let n = 1; ; n++) {
-    try {
-      const res = await fetch(url, { ...options, headers: { 'User-Agent': UA, ...options.headers }, signal: AbortSignal.timeout(timeout) });
-      if (!res.ok) throw Object.assign(new Error(`réponse ${res.status}`), { fatal: res.status < 500 && res.status !== 429 });
-      return await res.text();
-    } catch (e) {
-      if (n >= tries || e.fatal) throw e;
-      await new Promise((r) => setTimeout(r, 700 * n));
-    }
-  }
-}
 
 const ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', rsquo: '’', ndash: '–' };
 export const text = (v) =>
@@ -44,7 +32,7 @@ export async function fetchOsm(zone, { before = '', timeout = 25 } = {}) {
   if (!data) throw lastError;
   const items = data.elements.filter((e) => e.tags?.name).map((e) => {
     const t = e.tags;
-    return {
+    return tidy({
       id: `osm-${e.type}-${e.id}`, name: text(t.name),
       address: t['addr:street'] ? text([t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ')) : '',
       zip: text(t['addr:postcode']), city: text(t['addr:city']),
@@ -52,7 +40,7 @@ export async function fetchOsm(zone, { before = '', timeout = 25 } = {}) {
       site: siteOf(t.website || t['contact:website']), phone: text(t.phone || t['contact:phone']), cuisine: text(t.cuisine).replace(/;/g, ', ').replace(/_/g, ' '),
       halal: t['diet:halal'] || (/halal/i.test(t.name) ? 'name' : 'unknown'),
       updated: (e.timestamp || '').slice(0, 10), link: `https://www.openstreetmap.org/${e.type}/${e.id}`,
-    };
+    });
   });
   await fillAddresses(items);
   return items;
@@ -63,7 +51,8 @@ const csvLine = (l) =>
 
 // Beaucoup de fiches n'ont pas d'adresse complète : on la retrouve d'après la position (Géoplateforme, IGN).
 export async function fillAddresses(items) {
-  const missing = items.filter((r) => !(r.address && r.zip && r.city) && Number.isFinite(r.lat) && Number.isFinite(r.lng));
+  await fillBrussels(items.filter(inBrussels));
+  const missing = items.filter((r) => !(r.address && r.zip && r.city) && Number.isFinite(r.lat) && Number.isFinite(r.lng) && !inBrussels(r));
   for (let i = 0; i < missing.length; i += 2000) {
     const part = missing.slice(i, i + 2000);
     const form = new FormData();
@@ -89,4 +78,11 @@ export async function fillAddresses(items) {
   }
 }
 
+export const fetchBrussels = () => fetchOsm(`(${BOX})`, { timeout: 60 });
 export const fetchFrance = () => fetchOsm('(area.f)', { before: 'area["ISO3166-1"="FR"][admin_level=2]->.f;', timeout: 150 });
+// Toute la carte. Si Bruxelles ne répond pas, on garde ses restos d'avant plutôt que de les perdre.
+export async function fetchAll(old = []) {
+  const france = await fetchFrance();
+  const brussels = await fetchBrussels().catch((e) => { console.error('[osm, Bruxelles]', e.message); return old.filter(inBrussels); });
+  return [...france, ...brussels];
+}

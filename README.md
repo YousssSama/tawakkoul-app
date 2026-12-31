@@ -14,13 +14,12 @@ Puis ouvrir http://localhost:4180. Sous Windows, on peut aussi double-cliquer su
 
 ## Y accéder depuis son téléphone, avec Vercel
 
-L’adresse Vercel est visible de tout Internet : l’appli demande donc un mot de passe, et n’affiche aucun resto sans lui.
+L’adresse Vercel est ouverte : toute personne qui la connaît voit la carte. Les moteurs de recherche ont pour consigne de ne pas la référencer.
 
 1. Dans Vercel, importer ce dépôt et laisser le préréglage « Other ».
-2. Dans « Environment Variables », ajouter `MOT_DE_PASSE`, avec au moins 12 caractères. Ne jamais l’écrire dans le dépôt.
-3. Cliquer sur Deploy, ouvrir l’adresse sur le téléphone et taper le mot de passe. L’appareil s’en souvient un an.
+2. Cliquer sur Deploy, puis ouvrir l’adresse sur le téléphone.
 
-Après un changement de variable, il faut redéployer. Changer le mot de passe déconnecte tous les appareils.
+Après un changement de variable, il faut redéployer.
 
 En ligne, deux choses changent :
 

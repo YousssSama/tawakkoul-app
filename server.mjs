@@ -1,5 +1,5 @@
 // Serveur de la carte des restos halal. Aucune dépendance : node server.mjs
-// Sur Vercel, api/index.mjs lance le même code en ligne : mot de passe obligatoire, et aucun fichier écrit.
+// Sur Vercel, api/index.mjs lance le même code en ligne, sans écrire aucun fichier.
 import http from 'node:http';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,7 +9,6 @@ import { distanceKm } from './public/merge.js';
 import { pickCities, findRestos, closeNames } from './public/recherche.js';
 import { sitePhotos, streetView } from './photos.mjs';
 import { request, text, fetchOsm, fetchFrance } from './osm.mjs';
-import { isOpen, unlock, ready } from './verrou.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -284,21 +283,10 @@ async function readBody(req) {
   try { return JSON.parse(raw); } catch { throw new HttpError(400, 'Message illisible.'); }
 }
 
-async function route(req, url, res) {
+async function route(req, url) {
   const p = url.pathname;
   // Empêche un autre site ouvert dans le navigateur d'écrire dans tes données.
   if (req.method !== 'GET' && req.headers.origin !== `${online ? 'https' : 'http'}://${req.headers.host}`) throw new HttpError(403, 'Origine refusée.');
-  if (online) {
-    const secret = process.env.MOT_DE_PASSE;
-    if (!ready(secret)) throw new HttpError(503, 'Le mot de passe n’est pas réglé. Dans Vercel, ajoute MOT_DE_PASSE (12 caractères au moins), puis redéploie.');
-    if (p === '/api/acces' && req.method === 'POST') {
-      const cookie = unlock((await readBody(req))?.code, secret);
-      if (!cookie) { await new Promise((r) => setTimeout(r, 1000)); throw new HttpError(401, 'Ce n’est pas le bon mot de passe.'); }
-      res.setHeader('Set-Cookie', cookie);
-      return { ok: true };
-    }
-    if (!isOpen(req.headers.cookie, secret)) throw new HttpError(401, 'Mot de passe demandé.');
-  }
   if (req.method !== 'GET') {
     if (p === '/api/mine' && req.method === 'POST') return addMine(await readBody(req));
     if (p.startsWith('/api/mine/') && req.method === 'DELETE') {
@@ -347,7 +335,7 @@ async function handle(req, res) {
   try {
     if (!online && ![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) throw new HttpError(403, 'Hôte refusé.');
     const url = new URL(req.url, `http://${req.headers.host}`);
-    if (url.pathname.startsWith('/api/')) return json(200, await route(req, url, res));
+    if (url.pathname.startsWith('/api/')) return json(200, await route(req, url));
     let name;
     try { name = decodeURIComponent(url.pathname); } catch { throw new HttpError(404, 'Page introuvable.'); }
     const file = path.normalize(path.join(PUBLIC, name === '/' ? 'index.html' : name));

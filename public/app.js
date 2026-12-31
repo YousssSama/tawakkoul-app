@@ -59,8 +59,7 @@ const AT_HOME = ['localhost', '127.0.0.1'].includes(location.hostname); // sur l
 async function api(url, options) {
   const res = await fetch(url, options).catch(() => { throw Object.assign(new Error(AT_HOME ? 'L’appli est arrêtée.' : 'Pas de connexion.'), { offline: true }); });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401 && url !== '/api/acces' && !$('lock').open) $('lock').showModal(); // version en ligne : le mot de passe d'abord
-  if (!res.ok) throw Object.assign(new Error(data.error || 'Le serveur ne répond pas.'), { status: res.status });
+  if (!res.ok) throw new Error(data.error || 'Le serveur ne répond pas.');
   return data;
 }
 
@@ -680,28 +679,9 @@ window.addEventListener('popstate', () => {
 window.addEventListener('hashchange', applyView);
 mobile.addEventListener('change', applyView);
 applyView();
-// Échap ou le bouton retour d'Android ferment la fenêtre : on la rouvre, car il n'y a rien à voir derrière sans mot de passe.
-$('lock').addEventListener('close', () => $('lock').showModal());
-$('lock-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const button = e.target.querySelector('.main');
-  button.disabled = true; $('lock-error').textContent = '';
-  try {
-    await api('/api/acces', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: $('lock-code').value }) });
-    location.reload();
-  } catch (err) { $('lock-error').textContent = err.message; button.disabled = false; $('lock-code').select(); }
-});
 
-async function begin() {
-  if (!AT_HOME) {
-    // Un seul appel d'abord : si le mot de passe manque, on ne lance pas toute la recherche pour rien.
-    const refused = await api('/api/config').then(() => null, (e) => (e.status ? e : null));
-    if (refused) { if (refused.status !== 401) say(refused.message); return; }
-  }
-  const start = new URLSearchParams(location.search);
-  search({ keepFound: true });
-  if (start.get('resto')) find(start.get('resto'), 'resto');
-  else if (start.get('q')) { history.replaceState(null, '', location.pathname); find(start.get('q')); } // venu de la page d'erreur
-  api('/api/source/withdrawn?lat=0&lng=0&radius=1').then((d) => { withdrawn = d.items; render(); }).catch(() => { /* avertissement facultatif */ });
-}
-begin();
+const start = new URLSearchParams(location.search);
+search({ keepFound: true });
+if (start.get('resto')) find(start.get('resto'), 'resto');
+else if (start.get('q')) { history.replaceState(null, '', location.pathname); find(start.get('q')); } // venu de la page d'erreur
+api('/api/source/withdrawn?lat=0&lng=0&radius=1').then((d) => { withdrawn = d.items; render(); }).catch(() => { /* avertissement facultatif */ });

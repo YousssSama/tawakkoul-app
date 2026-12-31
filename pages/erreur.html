@@ -13,10 +13,12 @@
     <p class="stamp void" aria-hidden="true"><span>{{stamp}}</span></p>
     <h1>{{title}}</h1>
     <p>{{message}}</p>
-    <form action="/" class="search">
+    <form action="/" role="search">
+      <div class="field">
       <label class="sr" for="q">Ville, adresse ou nom d’un resto</label>
       <input id="q" name="q" type="search" placeholder="Ville, adresse ou resto" required minlength="2" autocomplete="off">
-      <button class="btn main">Chercher</button>
+      <button class="submit" aria-label="Chercher" title="Chercher"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </div>
     </form>
     <p><a href="/">Revenir à la carte</a></p>
   </main>

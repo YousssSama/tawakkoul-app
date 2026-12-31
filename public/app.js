@@ -34,6 +34,21 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 const link = (href, label) => el('a', { href, target: '_blank', rel: 'noopener' }, label);
+const ICONS = {
+  route: 'M5 21V11a4 4 0 0 1 4-4h10M15 3l4 4-4 4', star: 'm12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z',
+  phone: 'M6 3h3.5l1.5 5-2.2 1.5a13 13 0 0 0 5.7 5.7L16 13l5 1.5V18a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z',
+  map: 'm9 4-6 2.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20', around: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  close: 'm6 6 12 12M18 6 6 18', back: 'M19 12H5M11 6l-6 6 6 6',
+};
+function icon(name) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true');
+  path.setAttribute('d', ICONS[name]); svg.append(path);
+  return svg;
+}
+// Le signe d'une catégorie, le même que sur la carte, dans les filtres et dans l'aide.
+const dot = (k) => el('span', { className: `dot${k === 'supplied' ? ' ring' : k === 'declared' || k === 'unknown' ? ' small' : ''}`, c: k, 'aria-hidden': 'true' });
+const plural = (n, word) => `${n} ${word.replace(/\(s\)/g, n > 1 ? 's' : '')}`;
 const km = (d) => (d >= 100 ? `${Math.round(d)} km` : d < 1 ? `${Math.round(d * 100) * 10} m` : `${d.toFixed(1).replace('.', ',')} km`);
 const frDate = (iso) => (iso ? new Date(`${iso}T12:00`).toLocaleDateString('fr-FR') : '');
 async function api(url, options) {
@@ -71,8 +86,9 @@ function applyView() {
   if (before === 'list' && next === 'map') listScroll = window.scrollY;
   document.body.dataset.view = next;
   if (mobile.matches && next === 'map') window.scrollTo(0, 0);
-  $('switch').textContent = next === 'map' ? 'Voir la liste' : 'Voir la carte';
-  $('switch').href = next === 'map' ? '#liste' : '#carte';
+  for (const a of $('views').children) {
+    if ((a.hash === '#carte') === (next === 'map')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
   if (mapVisible()) {
     map.invalidateSize({ animate: false });
     const r = restos.find((x) => x.id === openId);
@@ -80,6 +96,8 @@ function applyView() {
     else if (needFit) fitZone();
   }
   render();
+  // La fiche couvre le bas de la carte : le resto se place au milieu de ce qui reste visible.
+  if (mobile.matches && next === 'map' && !$('card').hidden) map.panBy([0, ($('card').offsetHeight + 26) / 2], { animate: false });
   if (mobile.matches && next === 'list' && before === 'map') {
     const open = openId && $(`r-${openId}`);
     if (open) open.scrollIntoView({ block: 'center' }); else window.scrollTo(0, listScroll);
@@ -98,6 +116,13 @@ L.control.zoom({ position: mobile.matches ? 'topright' : 'bottomright', zoomInTi
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
+// Halo autour du resto ouvert, ou de celui que la souris survole dans la liste.
+const halo = L.circleMarker([0, 0], { radius: 20, weight: 2, opacity: 0, fillOpacity: 0, interactive: false }).addTo(map);
+function highlight(r) {
+  if (!r) return halo.setStyle({ opacity: 0, fillOpacity: 0 });
+  const c = color(r.labels[0] || mainKindOf(r));
+  halo.setLatLng([r.lat, r.lng]).setStyle({ color: c, fillColor: c, opacity: 1, fillOpacity: 0.22 });
+}
 const markers = L.layerGroup().addTo(map);
 // Le contour de sélection sert au clavier, pas à la souris ni au doigt.
 $('map').addEventListener('pointerdown', () => $('map').classList.add('by-pointer'), true);
@@ -291,7 +316,7 @@ function render() {
   if (openId && !restos.some((r) => r.id === openId)) openId = restos.find((r) => r.proofs.some((p) => p.id === openId))?.id ?? openId;
   $('filters').hidden = !!found;
   $('back').hidden = !found;
-  $('back').textContent = `Revenir aux restos autour de ${zone.label}`;
+  $('back').replaceChildren(icon('back'), `Restos autour de ${zone.label}`);
   const total = countKinds(restos);
   for (const k of Object.keys(KINDS)) {
     const n = total[k] || 0;
@@ -303,21 +328,20 @@ function render() {
 
   const loading = Object.keys(SOURCES).filter((s) => status[s] === 'loading');
   const certified = shown.filter((r) => r.labels.length).length;
-  const count = `${shown.length} resto${shown.length > 1 ? 's' : ''} à ${zone.radius} km autour de ${zone.label}`;
+  const area = `à ${zone.radius} km autour de ${zone.label}`;
   const sentence = found
-    ? restos.length ? `${restos.length} adresse${restos.length > 1 ? 's' : ''} pour « ${found.q} »` : `Aucun resto nommé « ${found.q} »`
-    : shown.length
-    ? `${count}, ${certified ? `dont ${certified} certifié${certified > 1 ? 's' : ''}` : 'aucun certifié'}`
-    : loading.length ? `Recherche autour de ${zone.label}…` : restos.length
-        ? `Aucun resto avec ces filtres à ${zone.radius} km autour de ${zone.label}`
-        : `Aucun resto trouvé à ${zone.radius} km autour de ${zone.label}. Agrandis le rayon.`;
-  if ($('summary').textContent !== sentence) $('summary').textContent = sentence; // sinon un lecteur d'écran répète
+    ? restos.length ? [plural(restos.length, 'adresse(s)'), `pour « ${found.q} »`] : [`Aucun resto nommé « ${found.q} »`, '']
+    : certified ? [plural(certified, 'resto(s) certifié(s)'), shown.length > certified ? `et ${plural(shown.length - certified, 'autre(s)')}, ${area}` : area]
+    : shown.length ? [plural(shown.length, 'resto(s)'), `aucun certifié, ${area}`]
+    : loading.length ? [`Recherche autour de ${zone.label}…`, '']
+    : [restos.length ? 'Aucun resto avec ces filtres' : 'Aucun resto trouvé', area];
+  if ($('summary').textContent !== sentence.join(' ')) $('summary').replaceChildren(el('strong', {}, sentence[0]), ' ', el('span', {}, sentence[1])); // sinon un lecteur d'écran répète
 
   const notices = [];
   if (found) {
     if (found.more) notices.push(el('li', {}, 'Il y en a plus de 300 : voici les plus proches. Ajoute une ville pour préciser.'));
     else if (restos.length > 10) notices.push(el('li', {}, `Trop de choix ? Ajoute une ville, par exemple « ${found.q} Nancy ».`));
-    if (restos.length) notices.push(el('li', {}, `Distances depuis ${zone.label}. Les listes d’Achahada et de la Mosquée de Lyon sont vérifiées au fur et à mesure que tu défiles.`));
+    if (restos.length) notices.push(el('li', {}, `Distances depuis ${zone.label}.${restos.length > 1 ? ' Les listes d’Achahada et de la Mosquée de Lyon sont vérifiées au fur et à mesure que tu défiles.' : ''}`));
     if (found.missing.length) notices.push(el('li', { className: 'bad' }, `Recherche incomplète, ces sources ne répondent pas : ${found.missing.map((s) => SOURCES[s]).join(', ')}.`));
   } else if (loading.length) notices.push(el('li', {}, `En attente : ${loading.map((s) => SOURCES[s]).join(', ')}`));
   $('list').setAttribute('aria-busy', String(loading.length > 0));
@@ -326,7 +350,7 @@ function render() {
       notices.push(el('li', { className: 'bad' }, `${/fichier/.test(reason[s] || '') ? reason[s] : `${SOURCES[s]} ne répond pas, ses restos manquent.`} `,
         el('button', { type: 'button', className: 'link', onclick: () => { status[s] = 'loading'; render(); load(s); } }, 'Réessayer')));
     }
-    if (status[s] === 'capped') notices.push(el('li', {}, `${SOURCES[s]} : complet jusqu’à ${km(reach[s])}. Pour plus loin, zoome sur un quartier de la carte, ses restos s’ajoutent tout seuls.`));
+    if (status[s] === 'capped') notices.push(el('li', {}, `${SOURCES[s]} : liste complète jusqu’à ${km(reach[s])}. Plus loin, zoome sur la carte pour voir la suite.`));
   }
   $('notices').replaceChildren(...notices);
   // Un titre par niveau de confiance
@@ -342,8 +366,11 @@ function render() {
     const max = Math.max(limits[label] || PAGE, inside.findIndex((r) => r.id === openId) + 1);
     const more = inside.length > max && el('li', { className: 'more' },
       el('button', { type: 'button', className: 'btn', onclick: () => { limits[label] = max + PAGE; render(); focusRow(inside[max]); } }, `Afficher la suite (${inside.length - max})`));
-    return [el('li', { className: 'group' }, el('h2', {}, `${label} (${inside.length})`)), ...inside.slice(0, max).map((r) => row(r)), ...(more ? [more] : [])];
+    return [el('li', { className: 'group' }, el('h2', {}, `${label} `, el('span', {}, inside.length))), ...inside.slice(0, max).map((r) => row(r)), ...(more ? [more] : [])];
   }));
+  if (!shown.length && loading.length && !found) {
+    $('list').append(...Array.from({ length: 6 }, () => el('li', { className: 'ghost', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'))));
+  }
   // Ce que les filtres masquent par défaut reste annoncé en bas de liste.
   const visible = new Set(shown);
   for (const [k, what] of [['declared', 'déclarés halal, sans certificat vérifié'], ['unknown', 'à vérifier : personne n’a précisé s’ils sont halal']]) {
@@ -361,7 +388,8 @@ function render() {
   renderCard();
   renderOrigins();
 
-  ring.setStyle({ opacity: found ? 0 : 1 });
+  ring.setStyle({ opacity: found ? 0 : 0.7 });
+  highlight(shown.find((r) => r.id === openId));
   markers.clearLayers();
   // La liste va du plus sûr au moins sûr : on dessine à l'envers pour garder les certifiés au-dessus.
   for (const r of [...shown].reverse()) {
@@ -369,7 +397,7 @@ function render() {
     // La forme dit la même chose que la couleur : plein = certifié, anneau épais = viande certifiée, petit anneau = non vérifié.
     const c = color(kind), solid = r.labels.length || kind === 'mine', ringed = kind === 'supplied';
     L.circleMarker([r.lat, r.lng], {
-      radius: r.id === openId ? 13 : solid ? 9 : ringed ? 8 : 5, color: solid ? '#fff' : c, weight: solid ? 2 : ringed ? 5 : 2.5, bubblingMouseEvents: false,
+      radius: r.id === openId ? 12 : solid ? 9 : ringed ? 8 : 5, color: solid ? '#fff' : c, weight: solid ? 2 : ringed ? 5 : 2.5, bubblingMouseEvents: false,
       fillColor: solid ? c : '#fff', fillOpacity: 1,
     }).bindTooltip(el('span', {}, r.name)).on('click', () => toggle(r.id, true)).addTo(markers);
   }
@@ -404,20 +432,29 @@ function renderOrigins() {
 
 const mainKindOf = (r) => ['mine', 'supplied', 'declared', 'unknown'].find((k) => r.kinds.includes(k)) || r.kinds[0];
 const certNames = (r) => [...new Set(r.proofs.filter((p) => p.source === 'supplied').flatMap((p) => p.certs.map((c) => c.name)))].join(', ');
+// Chaque tampon est posé un peu de travers, comme à la main, et toujours pareil pour un même resto.
+const tilt = (id) => ([...String(id)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7) % 11) - 7;
+function stamp(l, r, open) {
+  const ref = open && r.proofs.find((p) => p.source === l)?.ref;
+  const node = el('span', { className: 'stamp', c: l }, el('span', {}, KINDS[l].stamp[0]), el('span', {}, KINDS[l].stamp[1]), ref ? el('small', {}, ref) : null);
+  node.style.setProperty('--r', `${tilt(r.id)}deg`);
+  return node;
+}
+let pressed = null; // le resto qu'on vient d'ouvrir : son tampon s'imprime une seule fois
 function row(r, inCard = false) {
   const open = r.id === openId;
   const mainKind = mainKindOf(r);
   const marks = r.labels.length
-    ? r.labels.map((l) => el('span', { className: 'stamp', c: l }, el('span', {}, KINDS[l].stamp[0]), el('span', {}, KINDS[l].stamp[1])))
+    ? r.labels.map((l) => stamp(l, r, open))
     : mainKind === 'supplied'
       ? [el('span', { className: 'tag', c: 'supplied' }, el('span', {}, 'Viande'), el('b', {}, certNames(r)))]
-      : [el('span', { className: 'plain', c: mainKind }, mainKind === 'mine' ? 'Ajouté par toi' : KINDS[mainKind].name)];
+      : [el('span', { className: 'plain', c: mainKind }, dot(mainKind), mainKind === 'mine' ? 'Ajouté par toi' : KINDS[mainKind].name)];
   const where = [r.address, [r.zip, r.city].filter(Boolean).join(' ')].filter(Boolean).join(', ') || r.cuisine || 'Adresse non renseignée';
   // Plusieurs adresses du même nom : la ville les distingue d'un coup d'œil.
   const title = found && r.city && !words(r.name).join(' ').includes(words(r.city).join(' ')) ? `${r.name}, ${r.city}` : r.name;
-  const li = el(inCard ? 'div' : 'li', { className: open ? 'resto open' : 'resto', ...(inCard ? {} : { id: `r-${r.id}` }) },
+  const li = el(inCard ? 'div' : 'li', { className: `resto${open ? ' open' : ''}${open && pressed === r.id ? ' press' : ''}`, ...(inCard ? {} : { id: `r-${r.id}`, onmouseenter: () => highlight(r), onmouseleave: () => highlight(restos.find((x) => x.id === openId)) }) },
     el('button', { type: 'button', 'aria-expanded': String(open), onclick: () => toggle(r.id) },
-      el('span', {}, el('span', { className: 'name' }, title), el('span', { className: 'where' }, `${km(r.distance)}, ${r.guessed ? 'vers ' : ''}${where}`)),
+      el('span', {}, el('span', { className: 'name' }, title), el('span', { className: 'where' }, el('b', {}, km(r.distance)), ` ${r.guessed ? 'vers ' : ''}${where}`)),
       el('span', { className: 'marks' }, ...marks)));
   if (r.withdrawn) li.querySelector('.where').after(el('span', { className: 'alert' }, 'Agrément Achahada retiré'));
   if (open) li.append(detail(r, inCard));
@@ -429,27 +466,31 @@ const OSM_TEXT = {
   limited: 'Quelques plats halal selon OpenStreetMap', name: 'Le mot « halal » est dans son nom',
   unknown: 'Personne n’a précisé s’il est halal. À demander sur place',
 };
+const proof = (kind, text, ...extra) => el('li', {}, dot(kind), el('div', {}, el('p', {}, text), ...extra));
+const links = (...items) => el('div', { className: 'links' }, ...items);
+const explain = (k, label) => el('button', { type: 'button', className: 'link', onclick: () => openAbout(k) }, label);
 function proofLine(p) {
   if (LABELS.includes(p.source)) {
-    return el('li', { c: p.source }, `Présent sur la liste officielle ${KINDS[p.source].name}${p.ref ? `, agrément ${p.ref}` : ''}. `, link(p.link, 'Voir la liste'));
+    return proof(p.source, el('span', {}, `Sur la liste officielle ${KINDS[p.source].name}`, p.ref ? el('span', {}, ', agrément ', el('span', { className: 'ref' }, p.ref)) : null, '.'),
+      links(link(p.link, 'Voir la liste'), explain(p.source, 'Ce que ce label vérifie')));
   }
   if (p.source === 'mine') {
-    return el('li', { c: 'mine' }, `${MY_CERTS[p.cert] || 'Ajouté par toi'}, noté le ${frDate(p.updated)}. ${p.note || ''} `,
-      el('button', { type: 'button', className: 'link', onclick: () => removeMine(p) }, 'Supprimer'));
+    return proof('mine', `${MY_CERTS[p.cert] || 'Ajouté par toi'}, noté le ${frDate(p.updated)}. ${p.note || ''}`,
+      links(el('button', { type: 'button', className: 'link', onclick: () => removeMine(p) }, 'Supprimer')));
   }
   if (p.source === 'supplied') {
     const names = p.certs.map((c) => c.name).join(' et ');
-    if (p.via) return el('li', { c: 'supplied' }, `Viande ${names} selon ${p.via}, vérifiée le ${frDate(p.checked)}. Le resto lui-même n’est pas forcément agréé.`);
-    return el('li', { c: 'supplied' }, `Annonce de la viande ${names} sur son site, lu le ${frDate(p.checked)}. Le resto lui-même n’est pas forcément agréé.`,
-      ...p.certs.map((c) => el('blockquote', {}, `« …${c.quote}… » `, link(c.url, 'Voir la page'))));
+    if (p.via) return proof('supplied', `Viande ${names} selon ${p.via}, vérifiée le ${frDate(p.checked)}. Le resto lui-même n’est pas forcément agréé.`, links(explain('supplied', 'Quelle différence ?')));
+    return proof('supplied', `Annonce de la viande ${names} sur son site, lu le ${frDate(p.checked)}. Le resto lui-même n’est pas forcément agréé.`,
+      ...p.certs.map((c) => el('blockquote', {}, `« …${c.quote}… » `, link(c.url, 'Voir la page'))), links(explain('supplied', 'Quelle différence ?')));
   }
   if (p.source === 'overture') {
-    return el('li', { c: p.confidence < 0.5 ? 'unknown' : 'declared' },
-      `Classé restaurant halal dans Overture Maps${p.updated ? `, fiche du ${frDate(p.updated)}` : ''}${p.confidence < 0.5 ? '. Fiche peu sûre : vérifie qu’il existe encore' : ''}. `,
-      /^https?:/.test(p.site || '') ? link(p.site, 'Voir son site') : null);
+    return proof(p.confidence < 0.5 ? 'unknown' : 'declared',
+      `Classé restaurant halal dans Overture Maps${p.updated ? `, fiche du ${frDate(p.updated)}` : ''}${p.confidence < 0.5 ? '. Fiche peu sûre : vérifie qu’il existe encore' : ''}.`,
+      /^https?:/.test(p.site || '') ? links(link(p.site, 'Voir son site')) : null);
   }
-  return el('li', { c: p.halal === 'unknown' ? 'unknown' : 'declared' },
-    `${OSM_TEXT[p.halal] || OSM_TEXT.yes}${p.updated ? `, fiche modifiée le ${frDate(p.updated)}` : ''}. `, link(p.link, 'Voir la fiche'));
+  return proof(p.halal === 'unknown' ? 'unknown' : 'declared',
+    `${OSM_TEXT[p.halal] || OSM_TEXT.yes}${p.updated ? `, fiche modifiée le ${frDate(p.updated)}` : ''}.`, links(link(p.link, 'Voir la fiche')));
 }
 function detail(r, inCard = false) {
   const place = encodeURIComponent([r.name, r.address, r.city].filter(Boolean).join(' '));
@@ -458,22 +499,25 @@ function detail(r, inCard = false) {
     r.sameDoor ? el('p', { className: 'warn' }, `Même adresse que ${r.sameDoor}, qui est certifié. C’est peut-être son ancien nom.`) : null,
     el('ul', {}, ...r.proofs.map(proofLine)),
     el('div', { className: 'go' },
-      link(`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`, 'Itinéraire'),
-      link(`https://www.google.com/maps/search/?api=1&query=${place}`, 'Avis et horaires'),
-      r.phone ? el('a', { href: `tel:${r.phone.replace(/[^\d+]/g, '')}` }, r.phone) : null,
-      found ? el('button', { type: 'button', onclick: () => around(r) }, 'Voir les restos autour') : null,
-      inCard ? el('button', { type: 'button', onclick: () => toggle(r.id) }, 'Fermer') : el('a', { href: '#carte', className: 'tomap' }, 'Voir sur la carte')));
+      go(`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`, 'route', 'Itinéraire', true),
+      go(`https://www.google.com/maps/search/?api=1&query=${place}`, 'star', 'Avis et horaires'),
+      r.phone ? el('a', { className: 'btn', href: `tel:${r.phone.replace(/[^\d+]/g, '')}` }, icon('phone'), r.phone) : null,
+      found ? el('button', { type: 'button', className: 'btn', onclick: () => around(r) }, icon('around'), 'Restos autour') : null,
+      inCard ? el('button', { type: 'button', className: 'btn square', 'aria-label': 'Fermer la fiche', onclick: () => toggle(r.id) }, icon('close')) : el('a', { href: '#carte', className: 'btn tomap' }, icon('map'), 'Sur la carte')));
 }
+const go = (href, sign, label, main = false) => el('a', { className: main ? 'btn main' : 'btn', href, target: '_blank', rel: 'noopener' }, icon(sign), label);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function toggle(id, fromMap = false) {
   openId = openId === id && !fromMap ? null : id;
+  pressed = openId;
   render();
+  pressed = null;
   const r = restos.find((x) => x.id === openId);
   if (!r) return;
   checkOfficial(r);
   if (mobile.matches) {
     // La fiche couvre le bas de la carte : on garde le point visible au-dessus.
-    if (fromMap) map.panInside([r.lat, r.lng], { paddingTopLeft: [30, 60], paddingBottomRight: [30, $('card').offsetHeight + 110], animate: false });
+    if (fromMap) map.panInside([r.lat, r.lng], { paddingTopLeft: [30, 60], paddingBottomRight: [30, $('card').offsetHeight + 40], animate: false });
   } else if (fromMap) $(`r-${id}`)?.scrollIntoView({ block: 'center' });
   else map.setView([r.lat, r.lng], Math.max(map.getZoom(), 15), { animate: !calm.matches });
 }
@@ -481,7 +525,7 @@ function toggle(id, fromMap = false) {
 // ---------- commandes ----------
 for (const [k, v] of Object.entries(KINDS)) {
   const box = el('input', { type: 'checkbox', id: `c-${k}`, checked: v.on, onchange: (e) => setFilter(k, e.target.checked) });
-  $('filters').append(el('label', { c: k, id: `f-${k}`, hidden: true }, box, v.name, el('b', { id: `n-${k}` }, '0')));
+  $('filters').append(el('label', { c: k, id: `f-${k}`, hidden: true }, box, v.name, ' ', el('b', { id: `n-${k}` }, '0')));
 }
 function say(message, bad = true) { $('message').textContent = message; $('message').classList.toggle('bad', bad); }
 
@@ -553,6 +597,15 @@ function openAdd(name = '') {
   if (name) $('add-form').elements.name.value = name;
   $('add').showModal();
 }
+// L'aide s'ouvre sur le label demandé depuis une fiche.
+function openAbout(k) {
+  for (const li of $('about').querySelectorAll('.labels li')) li.classList.toggle('lit', li.id === `about-${k}`);
+  $('about').showModal();
+  if (k) $(`about-${k}`)?.scrollIntoView({ block: 'nearest' }); else $('about').scrollTop = 0;
+}
+$('about-open').addEventListener('click', () => openAbout());
+$('about-close').addEventListener('click', () => $('about').close());
+$('about').addEventListener('click', (e) => { if (e.target === $('about')) $('about').close(); }); // clic à côté
 $('add-open').addEventListener('click', () => openAdd());
 $('back').addEventListener('click', backToZone);
 $('add-cancel').addEventListener('click', () => $('add').close());

@@ -52,3 +52,7 @@ python outils/maj-overture.py  # Overture Maps, demande le module duckdb
 ```
 node --test
 ```
+
+## Police
+
+Archivo, sous licence libre SIL OFL (texte dans `public/lib/archivo-OFL.txt`), est hébergée dans l’appli : rien n’est demandé à Google.

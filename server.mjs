@@ -216,7 +216,7 @@ async function addMine(body) {
 // ---------- HTTP ----------
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
 const SOURCES = { avs, argml, achahada, assalam, supplied, osm, overture, withdrawn, mine: async (p) => ({ items: near(await readMine(), p.lat, p.lng, p.radius) }) };
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const TYPES = { '.woff2': 'font/woff2', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 // Un resto cherché par son nom, partout en France. Achahada et la Mosquée de Lyon ne le permettent pas :
 // la page va lire leurs listes autour des adresses trouvées.

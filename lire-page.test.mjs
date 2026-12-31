@@ -4,7 +4,7 @@ import http from 'node:http';
 import dns from 'node:dns';
 import zlib from 'node:zlib';
 import { readPage, isPublic, isWebSite, matchesRule, dropBlocks } from './outils/lire-page.mjs';
-import { toText } from './outils/maj-viande.mjs';
+import { toText, usefulLinks } from './outils/maj-viande.mjs';
 import { text } from './osm.mjs';
 
 const quick = (job) => { const t = performance.now(); job(); assert.ok(performance.now() - t < 1500, 'trop lent'); };
@@ -47,4 +47,15 @@ test('une page piégée ne bloque pas la lecture', () => {
 });
 test('un code de caractère impossible ne fait rien planter', () => {
   assert.equal(text('Chez &#9999999999; Ali &#233;'), 'Chez Ali é');
+});
+test('des milliers de liens et de règles ne bloquent pas la lecture', () => {
+  const base = new URL('https://a.fr/');
+  const page = '<a href="/faq">FAQ</a><a href="/prive/halal">x</a><a href="/halal">Halal</a><a href="/halal">Halal</a><a href="https://b.fr/halal">y</a>';
+  assert.deepEqual(usefulLinks(page, base, (p) => !p.startsWith('/prive')), ['https://a.fr/halal', 'https://a.fr/faq']);
+  const rules = Array.from({ length: 1000 }, () => `/${'*a'.repeat(249)}*b`);
+  let trap = '';
+  for (let i = 0; trap.length < 3_000_000; i++) trap += `<a href="/halal${i}${i % 50 ? '' : 'a'.repeat(1900)}">`;
+  let asked = 0;
+  quick(() => usefulLinks(trap, base, (p) => { asked++; return !rules.concat('/halal').some((r) => matchesRule(r, p)); }));
+  assert.equal(asked, 200);
 });

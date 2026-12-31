@@ -78,6 +78,26 @@ async function allowedBy(origin) {
   return (p) => !rules.some((r) => matchesRule(r, p.slice(0, 2000)));
 }
 
+// Au plus deux pages du même site qui peuvent parler du label, les plus prometteuses d'abord.
+// robots.txt n'est consulté que pour 200 adresses au plus : une page piégée peut contenir des milliers de liens.
+export function usefulLinks(html, base, allowed) {
+  const found = new Map();
+  for (const { tag, after } of tagsOf(html, 'a')) {
+    const href = attribute(tag, 'href').split('#')[0];
+    if (!href || !/halal|certif|engagement|qualit|viande|propos|histoire|concept|faq/i.test(`${href} ${after.replace(/<[^<>]*>/g, '')}`)) continue;
+    let u;
+    try { u = new URL(href, base); } catch { continue; }
+    if (u.origin === base.origin && u.pathname !== base.pathname && !/\.(pdf|jpe?g|png|webp)$/i.test(u.pathname)) found.set(u.href, u);
+  }
+  const best = (u) => /halal|certif/i.test(u.href);
+  const out = [];
+  for (const u of [...found.values()].sort((a, b) => best(b) - best(a)).slice(0, 200)) {
+    if (allowed(u.pathname)) out.push(u.href);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+
 export async function inspect(site, robots) {
   const start = new URL(site);
   if (!robots.has(start.origin)) robots.set(start.origin, await allowedBy(start.origin));
@@ -86,15 +106,8 @@ export async function inspect(site, robots) {
   const home = await readPage(start.href);
   const base = new URL(home.url);
   if (SKIP.test(base.hostname)) return { status: 'plateforme' };
-  const links = [...tagsOf(home.body, 'a')]
-    .map(({ tag, after }) => [attribute(tag, 'href').split('#')[0], after.replace(/<[^<>]*>/g, '')])
-    .filter(([href, label]) => href && /halal|certif|engagement|qualit|viande|propos|histoire|concept|faq/i.test(`${href} ${label}`))
-    .flatMap(([href]) => { try { return [new URL(href, base)]; } catch { return []; } })
-    .filter((u) => u.origin === base.origin && u.pathname !== base.pathname && !/\.(pdf|jpe?g|png|webp)$/i.test(u.pathname) && allowed(u.pathname))
-    .map((u) => u.href);
-  links.sort((a, b) => /halal|certif/i.test(b) - /halal|certif/i.test(a));
   const pages = [home];
-  for (const u of [...new Set(links)].slice(0, 2)) { try { pages.push(await readPage(u)); } catch { /* page absente */ } }
+  for (const u of usefulLinks(home.body, base, allowed)) { try { pages.push(await readPage(u)); } catch { /* page absente */ } }
   const certs = new Map();
   for (const p of pages) for (const c of findCerts(toText(p.body))) if (!certs.has(c.name)) certs.set(c.name, { ...c, url: p.url });
   return { status: certs.size ? 'trouvé' : 'rien', certs: [...certs.values()] };

@@ -11,10 +11,15 @@ import { ABROAD, tidy } from '../pays.mjs';
 import { readPage, isWebSite, allowedBy } from './lire-page.mjs';
 import { SKIP, toText, usefulLinks } from './maj-viande.mjs';
 
-const PARALLEL = 48, MAX_PER_HOST = 40, MAX_QUOTES = 4;
+const PARALLEL = 48, MAX_PER_HOST = 300, MAX_QUOTES = 4;
 // En néerlandais et en allemand, les mots se collent : « halalvlees », « Halalfleisch ».
 const HALAL = /(?<![\p{L}\d_/.-])hall?al(?:(?![\p{L}_])|(?=vlees|kip|gerecht|product|ingredi|slager|keuken|snack|fleisch|menu))/giu;
 const PORK = /(?<!\p{L})(?:porc|pork|lardons?|jambon|bacon|varkens?\p{L}*|spek|hesp|ham)(?!\p{L})/giu;
+
+// Organismes à voir avant d'ajouter un resto : un label retenu va dans viande-certifiee.json, un organisme écarté
+// (Mosquée de Paris, Mosquée d'Évry, HQC, Halal Expertise…) fait rejeter la fiche. Un certificat en image n'est pas lu.
+const BODIES = /(?<!\p{L})(?:A\.?V\.?S|a[cs]?chahada|ARGML|SFCVH|ACMIF|HQC|EIHC|HFCE|HMC|mosqu[ée]e (?:de |d['’])\p{L}+|halal (?:quality|correct|expertise|services|control)|euro ?halal|contr[ôo]le halal|al[ -]?hikma|al[ -]?takwa|alajna)(?!\p{L})/giu;
+export const bodies = (content) => [...new Set((content.match(BODIES) || []).map((w) => w.toLowerCase()))];
 
 // Les phrases qui contiennent le mot, avec ce qu'il y a autour
 export function mentions(content) {
@@ -41,7 +46,7 @@ async function read(site, robots) {
   const contents = pages.map((p) => ({ url: p.url, content: toText(p.body) }));
   const quotes = contents.flatMap(({ url, content }) => mentions(content).map((quote) => ({ url, quote })));
   if (!quotes.length) return null;
-  return { quotes: [...new Map(quotes.map((q) => [q.quote, q])).values()].slice(0, MAX_QUOTES), pork: [...new Set(contents.flatMap(({ content }) => content.match(PORK) || []).map((w) => w.toLowerCase()))].slice(0, 5) };
+  return { quotes: [...new Map(quotes.map((q) => [q.quote, q])).values()].slice(0, MAX_QUOTES), bodies: [...new Set(contents.flatMap(({ content }) => bodies(content)))], pork: [...new Set(contents.flatMap(({ content }) => content.match(PORK) || []).map((w) => w.toLowerCase()))].slice(0, 5) };
 }
 
 async function main() {
@@ -74,6 +79,7 @@ async function main() {
   }
   const queue = [...hosts].filter(([h]) => !already.has(h)).sort((a, b) => b[1].size - a[1].size);
   console.log(elements.length, 'fiches,', hosts.size, 'sites,', queue.length, 'à lire');
+  for (const [h, pages] of queue) if (pages.size > MAX_PER_HOST) console.log(`${h} : ${MAX_PER_HOST} pages lues sur ${pages.size}`);
   let failed = 0, done = 0;
   const save = () => writeFile(file, JSON.stringify({ read: [...already], found }, null, 1));
   await Promise.all(Array.from({ length: PARALLEL }, async () => {

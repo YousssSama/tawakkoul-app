@@ -232,6 +232,25 @@
    "checked": "2026-12-31"
   },
   {
+   "id": "main-Le Wok Saint-Germain",
+   "name": "Le Wok Saint-Germain",
+   "address": "45 Rue Dauphine",
+   "zip": "75006",
+   "city": "Paris",
+   "lat": 48.854311,
+   "lng": 2.339084,
+   "phone": "",
+   "site": "https://www.lewoksaintgermain.com/",
+   "certs": [
+    {
+     "name": "AVS",
+     "quote": "Viandes certifiées halal · Liste des allergènes disponible sur demande Établissement certifié AVS Viande bovine d’origine France Découvrez le lieu Deux ambiances, un seul voyage Choisissez votre",
+     "url": "https://www.lewoksaintgermain.com/"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
    "id": "overture-5cbb2bd3-b6e2-4db1-a5b3-b53db7f901b8",
    "name": "Magnifiko.officiel",
    "address": "63 Boulevard Paul Vaillant-Couturier",

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mentions } from './outils/chercher-annonces.mjs';
+import { bodies, mentions } from './outils/chercher-annonces.mjs';
 import { distanceKm } from './public/merge.js';
 
 test('le mot halal est repéré dans un texte, pas dans une adresse ou un code', () => {
@@ -23,4 +23,9 @@ test('une correction vise une fiche réelle et cite le site du resto', () => {
     // Une annonce au même endroit remettrait le resto en « déclaré ».
     assert.ok(!read('annonces.json').some((r) => distanceKm(r, known.get(c.id)) < 0.1 && r.name === known.get(c.id).name), c.id);
   }
+});
+test('un organisme nommé sur la page est signalé, même écarté', () => {
+  assert.deepEqual(bodies("poulet certifié par la Mosquée d'Évry-Courcouronnes et HQC"), ["mosquée d'évry", 'hqc']);
+  assert.deepEqual(bodies('sous le contrôle de la SFCVH'), ['sfcvh']);
+  assert.deepEqual(bodies('viandes halal, sans porc'), []);
 });

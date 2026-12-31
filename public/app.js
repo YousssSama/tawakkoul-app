@@ -514,7 +514,7 @@ function proofLine(p) {
       ...p.certs.map((c) => el('blockquote', {}, `« …${c.quote}… » `, link(c.url, 'Voir la page'))), links(explain('supplied', 'Quelle différence ?')));
   }
   if (p.source === 'announced') {
-    const said = /[cz]ertifi/i.test(p.quote) ? 'Se dit certifié halal' : 'Se dit halal';
+    const said = /[cz]ertifi/i.test(p.quote) && !/pas certifi/i.test(p.quote) ? 'Se dit certifié halal' : 'Se dit halal';
     return proof('declared', `${said} sur son site, lu le ${frDate(p.checked)}, sans nommer d’organisme. Demande à voir le certificat.`,
       el('blockquote', {}, `« ${p.quote} » `, link(p.url, 'Voir la page')));
   }

@@ -11,7 +11,7 @@ export const text = (v) =>
   String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/&#(\d+);/g, (_, n) => (Number(n) < 0x110000 ? String.fromCodePoint(Number(n)) : ' '))
     .replace(/&(\w+);/g, (m, n) => ENTITIES[n] ?? m).replace(/\s+/g, ' ').trim();
 
-async function overpass(query, timeout) {
+export async function overpass(query, timeout) {
   let data, lastError;
   for (const url of SERVERS) {
     try {

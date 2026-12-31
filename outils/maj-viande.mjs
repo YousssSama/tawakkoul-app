@@ -71,7 +71,7 @@ export function usefulLinks(html, base, allowed) {
   const found = new Map();
   for (const { tag, after } of tagsOf(html, 'a')) {
     const href = attribute(tag, 'href').split('#')[0];
-    if (!href || !/halal|certif|engagement|qualit|viande|propos|histoire|concept|faq/i.test(`${href} ${after.replace(/<[^<>]*>/g, '')}`)) continue;
+    if (!href || !/halal|certif|engagement|qualit|kwaliteit|viande|vlees|propos|over[ -]ons|histoire|concept|faq/i.test(`${href} ${after.replace(/<[^<>]*>/g, '')}`)) continue;
     let u;
     try { u = new URL(href, base); } catch { continue; }
     if (u.origin === base.origin && u.pathname !== base.pathname && !/\.(pdf|jpe?g|png|webp)$/i.test(u.pathname)) found.set(u.href, u);

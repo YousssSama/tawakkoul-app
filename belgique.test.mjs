@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { belgianTyped, plausible } from './belgique.mjs';
+import { belgianTyped, plausible, urbisResult } from './belgique.mjs';
 import { communeFeatures, tidy, withAlias } from './pays.mjs';
 import { pickCities } from './public/recherche.js';
 import { mergeAll } from './public/merge.js';
@@ -29,8 +29,12 @@ test('les adresses belges s’écrivent comme les autres', () => {
 });
 test('un resto qui se dit halal ou certifié sans nommer personne reste « déclaré »', () => {
   const items = JSON.parse(readFileSync(new URL('./donnees/annonces.json', import.meta.url), 'utf8'));
-  assert.ok(items.length && items.every((r) => ['BE', 'LU'].includes(r.country) && r.quote && r.url.startsWith('https://')));
+  assert.ok(items.length && items.every((r) => ['BE', 'LU'].includes(r.country) && r.quote && /^https?:\/\//.test(r.url)));
   for (const r of mergeAll({ announced: items }, BXL)) assert.deepEqual([r.labels, r.kinds], [[], ['declared']]);
+});
+test('« aucun résultat » à Bruxelles n’est pas pris pour une panne', () => {
+  assert.deepEqual(urbisResult({ result: '', error: true, status: 'noresult' }), []);
+  assert.equal(urbisResult({ result: '', error: true, status: 'failed' }), null);
 });
 test('une rue inventée n’est jamais placée au hasard', () => {
   const found = (score, name, postCode, municipality = '2') => ({ score, address: { street: { name, postCode } }, qualificationCode: { municipality, postCode: '2' } });

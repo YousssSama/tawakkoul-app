@@ -118,7 +118,9 @@ export function plausible(q, { score, address: { street }, qualificationCode: fo
   return here && score >= 60 && (score >= 90 || words(street.name).some((w) => w.length > 3 && !COMMON.has(w) && typed.includes(w)));
 }
 const URBIS = 'https://geoservices.irisnet.be/localization/Rest/Localize/';
-const ask = async (path, params, options) => JSON.parse(await request(`${URBIS}${path}?${new URLSearchParams(params)}`, options)).result;
+// Sans résultat, UrbIS répond « noresult » avec un texte vide : ce n'est pas une panne.
+export const urbisResult = ({ result, status }) => result || (status === 'noresult' ? [] : null);
+const ask = async (path, params, options) => urbisResult(JSON.parse(await request(`${URBIS}${path}?${new URLSearchParams(params)}`, options)));
 async function urbisAddress(q, limit = 5) {
   const lists = await Promise.all(['fr', 'nl'].map((language) => ask('getaddresses', { language, address: q, spatialReference: 4326 }).catch(() => null)));
   if (!lists.some(Boolean)) throw new Error('UrbIS ne répond pas');

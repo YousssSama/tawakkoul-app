@@ -51,6 +51,7 @@ Une catégorie sans resto dans la zone n'est pas affichée. « Déclaré halal �
 - **OpenStreetMap** (`donnees/osm.json`) : © les contributeurs d'OpenStreetMap, licence [ODbL](https://www.openstreetmap.org/copyright).
 - **Overture Maps** (`donnees/overture-halal.json`) : [Overture Maps Foundation](https://docs.overturemaps.org/attribution/).
 - **Sites des restos** (`donnees/viande-certifiee.json`) : la phrase qui cite le label, avec le lien.
+- **Corrections** (`donnees/corrections.json`) : restos notés halal sur OpenStreetMap alors que leur propre site dit que ce n’est vrai que d’une partie de la carte. Ils passent en « À vérifier », avec la phrase du site.
 - **Annonces sans organisme** (`donnees/annonces.json`) : restos qui se disent halal ou certifiés sur leur site, sans nommer par qui. Trouvés avec `outils/chercher-annonces.mjs`, relus un par un, classés « Déclaré halal ». Un resto qui a seulement « des options halal », ou qui sert du porc, n’y entre pas.
 - **Adresses** : Géoplateforme (IGN) pour la France, UrbIS (Paradigm) pour Bruxelles, BeSt Address et Geolocation (Flandre) pour le reste de la Belgique, [geoportail.lu](https://www.geoportail.lu/) pour le Luxembourg.
 - **Communes voisines** (`donnees/communes-belges.json`, `donnees/communes-luxembourg.json`) : [GeoNames](https://www.geonames.org/) (CC BY 4.0) et OpenStreetMap.
@@ -62,10 +63,11 @@ Une certification peut changer : vérifier sur place ou auprès de l'organisme.
 ```
 node outils/maj-osm.mjs        # OpenStreetMap, aussi fait tout seul chaque semaine
 node outils/maj-viande.mjs     # relit les sites des restos
+node outils/maj-viande.mjs --enseigne=quick.fr   # une seule enseigne
 python outils/maj-overture.py  # Overture Maps, demande le module duckdb
 ```
 
-`node outils/chercher-annonces.mjs --pays=BE` (ou `LU`, `FR`) lit les sites des restos et sort ceux qui contiennent le mot « halal », à relire avant de compléter `donnees/annonces.json`.
+`node outils/chercher-annonces.mjs --pays=BE` (ou `LU`, ou `FR --region=GES` pour une région française) lit les sites des restos et sort ceux qui contiennent le mot « halal », à relire avant de compléter `donnees/annonces.json`.
 
 Pour ne relire qu’un pays voisin, ajouter `--pays=BE` ou `--pays=LU` à l’une de ces commandes.
 

@@ -1592,6 +1592,2243 @@
    "guessed": true
   },
   {
+   "id": "osm-node-12228340277",
+   "name": "Quick",
+   "address": "204 Avenue Paul Raoult",
+   "zip": "78130",
+   "city": "Les Mureaux",
+   "lat": 48.9805628,
+   "lng": 1.9122001,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/les-mureaux",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/les-mureaux"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-12339297228",
+   "name": "Quick",
+   "address": "8 Place de l'Hôtel de Ville",
+   "zip": "16000",
+   "city": "Angoulême",
+   "lat": 45.6490203,
+   "lng": 0.1565137,
+   "phone": "+33 5 35 96 00 02",
+   "site": "https://www.quick.fr/restaurants/angouleme-cv",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:00 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/angouleme-cv"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-node-12501364594",
+   "name": "Quick",
+   "address": "19bis Boulevard Jean Monnet",
+   "zip": "94360",
+   "city": "Bry-sur-Marne",
+   "lat": 48.8293589,
+   "lng": 2.5306435,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/bry-sur-marne",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:00 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/bry-sur-marne"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-12531387646",
+   "name": "Quick",
+   "address": "",
+   "zip": "91940",
+   "city": "Les Ulis",
+   "lat": 48.6760343,
+   "lng": 2.1731319,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/les-ulis",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 09:00 - 23:00 Mardi 09:00 -",
+     "url": "https://www.quick.fr/restaurants/les-ulis"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-12558655892",
+   "name": "Quick",
+   "address": "121 Avenue Theodore Braun",
+   "zip": "69400",
+   "city": "Villefranche-sur-Saône",
+   "lat": 45.98255,
+   "lng": 4.7425891,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/villefranche-sur-saone",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/villefranche-sur-saone"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-12626193586",
+   "name": "Quick",
+   "address": "4 Avenue du Général Leclerc",
+   "zip": "92100",
+   "city": "Boulogne-Billancourt",
+   "lat": 48.8335568,
+   "lng": 2.2426525,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/boulogne-marcel-sembat",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:30 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/boulogne-marcel-sembat"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-12635756086",
+   "name": "Quick",
+   "address": "",
+   "zip": "59330",
+   "city": "Hautmont",
+   "lat": 50.2548683,
+   "lng": 3.9269122,
+   "phone": "+33 3 67 64 00 03",
+   "site": "https://www.quick.fr/restaurants/maubeuge-hautmont",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/maubeuge-hautmont"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-12645451146",
+   "name": "Quick",
+   "address": "Avenue du Plan de Campagne",
+   "zip": "13480",
+   "city": "Cabriès",
+   "lat": 43.4181875,
+   "lng": 5.3612521,
+   "phone": "+33 4 84 72 01 53",
+   "site": "https://www.quick.fr/restaurants/cabries-plan-de-campagne",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 09:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/cabries-plan-de-campagne"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-node-12745103934",
+   "name": "Quick",
+   "address": "1629 Avenue du Languedoc",
+   "zip": "66000",
+   "city": "Perpignan",
+   "lat": 42.7355366,
+   "lng": 2.8898737,
+   "phone": "+33484720227",
+   "site": "https://www.quick.fr/restaurants/perpignan-polygone",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/perpignan-polygone"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13020630222",
+   "name": "Quick",
+   "address": "268-270 Rue Sainte-Catherine",
+   "zip": "33000",
+   "city": "Bordeaux",
+   "lat": 44.831876,
+   "lng": -0.5727717,
+   "phone": "+33 5 40 88 00 39",
+   "site": "https://www.quick.fr/restaurants/bordeaux-ste-catherine",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:00 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/bordeaux-ste-catherine"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-node-13049825701",
+   "name": "Quick",
+   "address": "120 Avenue Franklin Roosevelt",
+   "zip": "83000",
+   "city": "Toulon",
+   "lat": 43.1206973,
+   "lng": 5.9389488,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/toulon-mayol",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 09:00 - 22:30 Mardi 09:00 -",
+     "url": "https://www.quick.fr/restaurants/toulon-mayol"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13103778985",
+   "name": "Quick",
+   "address": "2 Rue Alexandre Pourcel",
+   "zip": "42100",
+   "city": "Saint-Étienne",
+   "lat": 45.4232307,
+   "lng": 4.3929072,
+   "phone": "+33 4 84 72 09 82",
+   "site": "https://www.quick.fr/restaurants/saint-etienne-centre-2",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 22:00 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/saint-etienne-centre-2"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13131866072",
+   "name": "Quick",
+   "address": "6 Rue Jacques Giraud",
+   "zip": "26200",
+   "city": "Montélimar",
+   "lat": 44.5244295,
+   "lng": 4.7444629,
+   "phone": "+33 4 84 72 08 21",
+   "site": "https://www.quick.fr/restaurants/montelimar",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/montelimar"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-node-13252418214",
+   "name": "Quick",
+   "address": "Allée Ulysse",
+   "zip": "34000",
+   "city": "Montpellier",
+   "lat": 43.6032636,
+   "lng": 3.9176332,
+   "phone": "+33 4 22 24 00 22",
+   "site": "https://www.quick.fr/restaurants/montpellier-odysseum",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 10:00 - 23:00 Mardi 10:00 -",
+     "url": "https://www.quick.fr/restaurants/montpellier-odysseum"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-node-13387556865",
+   "name": "Quick",
+   "address": "1 Avenue du Général de Gaulle",
+   "zip": "94000",
+   "city": "Créteil",
+   "lat": 48.7795737,
+   "lng": 2.4565975,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/creteil-soleil",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:00 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/creteil-soleil"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13391087127",
+   "name": "Quick",
+   "address": "8t Voie",
+   "zip": "59320",
+   "city": "Ennetières-en-Weppes",
+   "lat": 50.6375496,
+   "lng": 2.9683689,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/lomme",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/lomme"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13397927936",
+   "name": "Quick",
+   "address": "1 Parvis de Rotterdam",
+   "zip": "59777",
+   "city": "Lille",
+   "lat": 50.6379449,
+   "lng": 3.0755542,
+   "phone": "+33 3 74 91 00 56",
+   "site": "https://www.quick.fr/restaurants/euralille",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 22:30 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/euralille"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13609355790",
+   "name": "Quick",
+   "address": "",
+   "zip": "67550",
+   "city": "Vendenheim",
+   "lat": 48.6570417,
+   "lng": 7.7214128,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/lampertheim-vendenheim",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Horaires En salle Drive Lundi 11:00 - 22:30 Mardi 11:00 - 22:30",
+     "url": "https://www.quick.fr/restaurants/lampertheim-vendenheim"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13701604043",
+   "name": "Quick",
+   "address": "137 Avenue de Châteaudun",
+   "zip": "41000",
+   "city": "Blois",
+   "lat": 47.6078192,
+   "lng": 1.328529,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/blois",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 00:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/blois"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-node-13713024722",
+   "name": "Quick",
+   "address": "100 Chemin de Salvaza",
+   "zip": "11000",
+   "city": "Carcassonne",
+   "lat": 43.201514,
+   "lng": 2.3149978,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/carcassonne",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/carcassonne"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-13811634662",
+   "name": "Quick",
+   "address": "2 Rue de Paris",
+   "zip": "93800",
+   "city": "Épinay-sur-Seine",
+   "lat": 48.9528179,
+   "lng": 2.3151764,
+   "phone": "+33 1 83 10 00 50",
+   "site": "https://www.quick.fr/restaurants/epinay-sur-seine",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:00 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/epinay-sur-seine"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-14025406068",
+   "name": "Quick",
+   "address": "2 Rue Louis Aragon",
+   "zip": "25000",
+   "city": "Besançon",
+   "lat": 47.2174676,
+   "lng": 5.9444726,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/besancon-chateaufarine",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Horaires En salle Drive Lundi 11:00 - 22:00 Mardi 11:00 - 22:00",
+     "url": "https://www.quick.fr/restaurants/besancon-chateaufarine"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-14032022140",
+   "name": "Quick",
+   "address": "2 Centre Commercial Velizy 2",
+   "zip": "78140",
+   "city": "Vélizy-Villacoublay",
+   "lat": 48.781892,
+   "lng": 2.2216627,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/velizy",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 10:00 - 00:00 Mardi 10:00 -",
+     "url": "https://www.quick.fr/restaurants/velizy"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-node-14140957145",
+   "name": "Quick",
+   "address": "1 Rue de Clignancourt",
+   "zip": "75018",
+   "city": "Paris",
+   "lat": 48.8836826,
+   "lng": 2.3468606,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/paris-barbes",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 10:00 - 02:00 Mardi 10:00 -",
+     "url": "https://www.quick.fr/restaurants/paris-barbes"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-42254755",
+   "name": "Quick",
+   "address": "39 Avenue Jacques Coeur",
+   "zip": "86000",
+   "city": "Poitiers",
+   "lat": 46.571569,
+   "lng": 0.3696478,
+   "phone": "+33 5 49 47 01 89",
+   "site": "https://www.quick.fr/restaurants/poitiers-drive",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 01:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/poitiers-drive"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-42576696",
+   "name": "Quick",
+   "address": "179 Rue de Gouesnou",
+   "zip": "29200",
+   "city": "Brest",
+   "lat": 48.417625,
+   "lng": -4.4674766,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/brest",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 09:00 - 00:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/brest"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-45364101",
+   "name": "Quick",
+   "address": "45 Rue Christian Martinez",
+   "zip": "30900",
+   "city": "Nîmes",
+   "lat": 43.8187809,
+   "lng": 4.3531595,
+   "phone": "+33970002239",
+   "site": "https://www.quick.fr/restaurants/nimes-capouchine",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/nimes-capouchine"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-52134430",
+   "name": "Quick",
+   "address": "",
+   "zip": "67118",
+   "city": "Geispolsheim",
+   "lat": 48.531842,
+   "lng": 7.6923623,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/geispolsheim",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/geispolsheim"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-61070818",
+   "name": "Quick",
+   "address": "24 Rue Louis Vinay",
+   "zip": "26100",
+   "city": "Romans-sur-Isère",
+   "lat": 45.0500472,
+   "lng": 5.0777233,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/romans-sur-isere",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/romans-sur-isere"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-61985706",
+   "name": "Quick",
+   "address": "",
+   "zip": "69130",
+   "city": "Écully",
+   "lat": 45.7860336,
+   "lng": 4.7837324,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/ecully",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/ecully"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-62837096",
+   "name": "Quick",
+   "address": "2 Rue des Chazots",
+   "zip": "63170",
+   "city": "Aubière",
+   "lat": 45.7521759,
+   "lng": 3.1327901,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/aubiere",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/aubiere"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-62880405",
+   "name": "Quick",
+   "address": "129 boulevard Lucien Favre",
+   "zip": "64000",
+   "city": "Pau",
+   "lat": 43.3186224,
+   "lng": -0.3616993,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/pau-faculte",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/pau-faculte"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-63282091",
+   "name": "Quick",
+   "address": "38 Boulevard Jules Janin",
+   "zip": "42000",
+   "city": "Saint-Étienne",
+   "lat": 45.4485614,
+   "lng": 4.3931703,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/saint-etienne-expo",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/saint-etienne-expo"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-63589736",
+   "name": "Quick",
+   "address": "24bis Boulevard Georges Michel",
+   "zip": "91100",
+   "city": "Corbeil-Essonnes",
+   "lat": 48.6056806,
+   "lng": 2.4677377,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/corbeil",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/corbeil"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-64022742",
+   "name": "Quick",
+   "address": "1 Chemin de Font Graissan",
+   "zip": "06250",
+   "city": "Mougins",
+   "lat": 43.5839037,
+   "lng": 7.0098266,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/mougins",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/mougins"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-64602886",
+   "name": "Quick",
+   "address": "16 Rue du Pré-Doulet",
+   "zip": "18000",
+   "city": "Bourges",
+   "lat": 47.0841238,
+   "lng": 2.3824687,
+   "phone": "+33 2 48 70 42 94",
+   "site": "https://www.quick.fr/restaurants/bourges",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/bourges"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-65117749",
+   "name": "Quick",
+   "address": "132 Avenue Georges Durand",
+   "zip": "72100",
+   "city": "Le Mans",
+   "lat": 47.9778951,
+   "lng": 0.2130485,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/le-mans-sud",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 09:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/le-mans-sud"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-65170099",
+   "name": "Quick",
+   "address": "Rue Gambetta",
+   "zip": "59390",
+   "city": "Lys-lez-Lannoy",
+   "lat": 50.6824487,
+   "lng": 3.2150993,
+   "phone": "+33 3 20 82 80 81",
+   "site": "https://www.quick.fr/restaurants/lys-lez-lannoy",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/lys-lez-lannoy"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-67799072",
+   "name": "Quick",
+   "address": "232 Avenue de la Marne",
+   "zip": "33700",
+   "city": "Mérignac",
+   "lat": 44.8323084,
+   "lng": -0.6422786,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/merignac",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/merignac"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-70668249",
+   "name": "Quick",
+   "address": "Avenue du Bel Air",
+   "zip": "91300",
+   "city": "Massy",
+   "lat": 48.7306188,
+   "lng": 2.302168,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/massy",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 10:00 - 00:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/massy"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-71309008",
+   "name": "Quick",
+   "address": "",
+   "zip": "79000",
+   "city": "Niort",
+   "lat": 46.3388466,
+   "lng": -0.406374,
+   "phone": "+33 5 49 24 10 35",
+   "site": "https://www.quick.fr/restaurants/niort-mendes-france",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/niort-mendes-france"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-73135159",
+   "name": "Quick",
+   "address": "111 Avenue Robert Schumann",
+   "zip": "10000",
+   "city": "Troyes",
+   "lat": 48.3059345,
+   "lng": 4.0928648,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/troyes-drive",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/troyes-drive"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-77542936",
+   "name": "Quick",
+   "address": "310 Boulevard Gambetta",
+   "zip": "59200",
+   "city": "Tourcoing",
+   "lat": 50.7055674,
+   "lng": 3.1596196,
+   "phone": "+33 3 20 26 38 10",
+   "site": "https://www.quick.fr/restaurants/tourcoing",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/tourcoing"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-78528824",
+   "name": "Quick",
+   "address": "1 Rue de la Haute Quinte",
+   "zip": "94000",
+   "city": "Créteil",
+   "lat": 48.773139,
+   "lng": 2.4402385,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/creteil-pompadour",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 09:00 - 01:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/creteil-pompadour"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-80229042",
+   "name": "Quick",
+   "address": "6 Avenue de la Brèche",
+   "zip": "94000",
+   "city": "Créteil",
+   "lat": 48.7828059,
+   "lng": 2.4550994,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/creteil-prefecture",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/creteil-prefecture"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-80463673",
+   "name": "Quick",
+   "address": "106 Avenue du 8 Mai 1945",
+   "zip": "91150",
+   "city": "Étampes",
+   "lat": 48.4412957,
+   "lng": 2.137574,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/etampes",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/etampes"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-80659780",
+   "name": "Quick",
+   "address": "1 Avenue de l'Europe",
+   "zip": "60100",
+   "city": "Creil",
+   "lat": 49.2697867,
+   "lng": 2.4830553,
+   "phone": "+33 3 44 55 23 84",
+   "site": "https://www.quick.fr/restaurants/creil-nogent-sur-oise",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/creil-nogent-sur-oise"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-81169689",
+   "name": "Quick",
+   "address": "Route de Steenwerck",
+   "zip": "59270",
+   "city": "Bailleul",
+   "lat": 50.7248356,
+   "lng": 2.7468289,
+   "phone": "+33 3 28 48 44 93",
+   "site": "https://www.quick.fr/restaurants/bailleul",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 21:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/bailleul"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-81694098",
+   "name": "Quick",
+   "address": "793 Avenue d'Espagne",
+   "zip": "66000",
+   "city": "Perpignan",
+   "lat": 42.6814699,
+   "lng": 2.8946908,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/perpignan-drive",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/perpignan-drive"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-81718185",
+   "name": "Quick",
+   "address": "92 Rue Georges Potié",
+   "zip": "59120",
+   "city": "Loos",
+   "lat": 50.6130679,
+   "lng": 3.0030317,
+   "phone": "+33 3 20 44 95 40",
+   "site": "https://www.quick.fr/restaurants/lille-loos",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/lille-loos"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-83765229",
+   "name": "Quick",
+   "address": "50 Chemin de la Croix de Noves",
+   "zip": "84000",
+   "city": "Avignon",
+   "lat": 43.9278197,
+   "lng": 4.8390173,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/avignon-cap-sud",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Horaires En salle Drive Lundi 11:00 - 23:00 Mardi 11:00 - 23:00",
+     "url": "https://www.quick.fr/restaurants/avignon-cap-sud"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-86585002",
+   "name": "Quick",
+   "address": "68 Rue du Commerce",
+   "zip": "51350",
+   "city": "Cormontreuil",
+   "lat": 49.2173461,
+   "lng": 4.0579393,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/reims-cormontreuil",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/reims-cormontreuil"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-86913786",
+   "name": "Quick",
+   "address": "ZAC des 2 Ormes Route de Berre",
+   "zip": "13090",
+   "city": "Aix-en-Provence",
+   "lat": 43.5345422,
+   "lng": 5.4107493,
+   "phone": "+33 4 42 29 74 58",
+   "site": "https://www.quick.fr/restaurants/aix-ouest",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 09:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/aix-ouest"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-88396594",
+   "name": "Quick",
+   "address": "Rue de la Révolution Française",
+   "zip": "60740",
+   "city": "Saint-Maximin",
+   "lat": 49.2352733,
+   "lng": 2.4629003,
+   "phone": "+33 3 44 25 24 09",
+   "site": "https://www.quick.fr/restaurants/creil",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/creil"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-95732731",
+   "name": "Quick",
+   "address": "1 Rue Boucicaut",
+   "zip": "44700",
+   "city": "Orvault",
+   "lat": 47.26244,
+   "lng": -1.5925996,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/nantes-orvault",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/nantes-orvault"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-105085899",
+   "name": "Quick",
+   "address": "Rue François Courtin",
+   "zip": "62800",
+   "city": "Liévin",
+   "lat": 50.4232428,
+   "lng": 2.7769854,
+   "phone": "+33 3 21 44 77 55",
+   "site": "https://www.quick.fr/restaurants/lievin",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/lievin"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-106048680",
+   "name": "Quick",
+   "address": "Rue de Clermont",
+   "zip": "60000",
+   "city": "Beauvais",
+   "lat": 49.431007,
+   "lng": 2.11814,
+   "phone": "+33 3 44 05 35 35",
+   "site": "https://www.quick.fr/restaurants/beauvais-manoury",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 00:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/beauvais-manoury"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-112043600",
+   "name": "Quick",
+   "address": "70 Rue du Pre des Aulnes",
+   "zip": "77340",
+   "city": "Pontault-Combault",
+   "lat": 48.8000045,
+   "lng": 2.6266416,
+   "phone": "+33 1 60296533",
+   "site": "https://www.quick.fr/restaurants/pontault-combault-les-arpents",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/pontault-combault-les-arpents"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-112060865",
+   "name": "Quick",
+   "address": "77 Avenue de la Victoire",
+   "zip": "77100",
+   "city": "Meaux",
+   "lat": 48.9571792,
+   "lng": 2.9162988,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/meaux-victoire",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 09:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/meaux-victoire"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-113070670",
+   "name": "Quick",
+   "address": "898c Avenue du Lys",
+   "zip": "77190",
+   "city": "Dammarie-les-Lys",
+   "lat": 48.5161305,
+   "lng": 2.624467,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/dammarie-les-lys",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 01:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/dammarie-les-lys"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-113225041",
+   "name": "Quick",
+   "address": "",
+   "zip": "77240",
+   "city": "Cesson",
+   "lat": 48.5852025,
+   "lng": 2.60205,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/melun-boissenart",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/melun-boissenart"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-115373113",
+   "name": "Quick",
+   "address": "Rue du Chêne à Champagne",
+   "zip": "91700",
+   "city": "Fleury-Mérogis",
+   "lat": 48.6427705,
+   "lng": 2.3628295,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/fleury-merogis",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/fleury-merogis"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-115501673",
+   "name": "Quick",
+   "address": "La Haie Devant Fraucourt",
+   "zip": "54180",
+   "city": "Houdemont",
+   "lat": 48.639419,
+   "lng": 6.1832295,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/nancy-houdemont",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 10:30 - 00:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/nancy-houdemont"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-119357329",
+   "name": "Quick",
+   "address": "18 Rue Aristide Boucicaut",
+   "zip": "14120",
+   "city": "Mondeville",
+   "lat": 49.164339,
+   "lng": -0.3028499,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/caen-mondeville",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/caen-mondeville"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-127857997",
+   "name": "Quick",
+   "address": "444 route du nord",
+   "zip": "82000",
+   "city": "Montauban",
+   "lat": 44.0379035,
+   "lng": 1.3858935,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/montauban",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/montauban"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-130822193",
+   "name": "Quick",
+   "address": "1788 Chemin des Sports",
+   "zip": "30100",
+   "city": "Alès",
+   "lat": 44.1063963,
+   "lng": 4.092806,
+   "phone": "+33 4 66 52 79 50",
+   "site": "https://www.quick.fr/restaurants/ales",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/ales"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-140525829",
+   "name": "Quick",
+   "address": "35 Avenue de Grèce",
+   "zip": "80090",
+   "city": "Amiens",
+   "lat": 49.867881,
+   "lng": 2.280556,
+   "phone": "+33 3 67 62 00 25",
+   "site": "https://www.quick.fr/restaurants/amiens",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/amiens"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-142390224",
+   "name": "Quick",
+   "address": "9 Rue de l'Aveyron",
+   "zip": "78200",
+   "city": "Buchelay",
+   "lat": 48.9894766,
+   "lng": 1.6790211,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/mantes-buchelay",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/mantes-buchelay"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-150447852",
+   "name": "Quick",
+   "address": "Rue Léonard de Vinci",
+   "zip": "60230",
+   "city": "Chambly",
+   "lat": 49.1534705,
+   "lng": 2.2527435,
+   "phone": "+33 1 83 29 00 35",
+   "site": "https://www.quick.fr/restaurants/chambly",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/chambly"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-156705891",
+   "name": "Quick",
+   "address": "19 Avenue Winston Churchill",
+   "zip": "51000",
+   "city": "Châlons-en-Champagne",
+   "lat": 48.9430005,
+   "lng": 4.389503,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/chalons-en-champagne",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/chalons-en-champagne"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-159862735",
+   "name": "Quick",
+   "address": "4 Avenue journet",
+   "zip": "13015",
+   "city": "Marseille",
+   "lat": 43.341177,
+   "lng": 5.360249,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/marseille-route-de-lyon",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/marseille-route-de-lyon"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-160165289",
+   "name": "Quick",
+   "address": "133 Avenue Gabriel Peri",
+   "zip": "38400",
+   "city": "Saint-Martin-d'Hères",
+   "lat": 45.184987,
+   "lng": 5.7672265,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/saint-martin-d-heres",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 10:30 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/saint-martin-d-heres"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-165535372",
+   "name": "Quick",
+   "address": "260 Avenue du 8 Mai 1945",
+   "zip": "86000",
+   "city": "Poitiers",
+   "lat": 46.54814,
+   "lng": 0.298599,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/poitiers-sud",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/poitiers-sud"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-165642022",
+   "name": "Quick",
+   "address": "",
+   "zip": "67120",
+   "city": "Dorlisheim",
+   "lat": 48.5219282,
+   "lng": 7.5010316,
+   "phone": "+33 3 88 19 91 86",
+   "site": "https://www.quick.fr/restaurants/dorlisheim",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/dorlisheim"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-167905423",
+   "name": "Quick",
+   "address": "24 Rue de la Gare",
+   "zip": "10600",
+   "city": "Barberey-Saint-Sulpice",
+   "lat": 48.3341228,
+   "lng": 4.0224648,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/troyes-barberey",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/troyes-barberey"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-178430612",
+   "name": "Quick",
+   "address": "238 Rue de Belfort",
+   "zip": "68200",
+   "city": "Mulhouse",
+   "lat": 47.7387855,
+   "lng": 7.2945815,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/mulhouse-dornach",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/mulhouse-dornach"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-182566356",
+   "name": "Quick",
+   "address": "2 Rue René Miet",
+   "zip": "28100",
+   "city": "Dreux",
+   "lat": 48.7469673,
+   "lng": 1.3453866,
+   "phone": "+33285910033",
+   "site": "https://www.quick.fr/restaurants/dreux",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/dreux"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-194661478",
+   "name": "Quick",
+   "address": "Rue de la Liberté",
+   "zip": "76360",
+   "city": "Barentin",
+   "lat": 49.5336452,
+   "lng": 0.9641294,
+   "phone": "+33 2 35 65 03 71",
+   "site": "https://www.quick.fr/restaurants/rouen-barentin",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Horaires En salle Drive Lundi 11:00 - 22:00 Mardi 11:00 - 22:00",
+     "url": "https://www.quick.fr/restaurants/rouen-barentin"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-210559349",
+   "name": "Quick",
+   "address": "",
+   "zip": "71100",
+   "city": "Chalon-sur-Saône",
+   "lat": 46.7957107,
+   "lng": 4.8361159,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/chalon-sur-saone",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/chalon-sur-saone"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-220026886",
+   "name": "Quick",
+   "address": "90 Rue Pierre Simon de Laplace",
+   "zip": "59494",
+   "city": "Petite-Forêt",
+   "lat": 50.3816995,
+   "lng": 3.4759825,
+   "phone": "+33 3 74 90 00 01",
+   "site": "https://www.quick.fr/restaurants/valenciennes-petite-foret",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/valenciennes-petite-foret"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-244339692",
+   "name": "Quick",
+   "address": "8 Allée de Fraixinet",
+   "zip": "31120",
+   "city": "Roques",
+   "lat": 43.5113528,
+   "lng": 1.3669286,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/roques-sur-garonne",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/roques-sur-garonne"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-246934604",
+   "name": "Quick",
+   "address": "1a Allée des Fleurs",
+   "zip": "01100",
+   "city": "Oyonnax",
+   "lat": 46.283666,
+   "lng": 5.6601615,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/oyonnax-arbent",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/oyonnax-arbent"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-263891575",
+   "name": "Quick",
+   "address": "",
+   "zip": "94320",
+   "city": "Thiais",
+   "lat": 48.7555551,
+   "lng": 2.3724082,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/belle-epine",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:30 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/belle-epine"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-269281682",
+   "name": "Quick",
+   "address": "",
+   "zip": "95140",
+   "city": "Garges-lès-Gonesse",
+   "lat": 48.9720705,
+   "lng": 2.4204135,
+   "phone": "+33 1 39 93 71 68",
+   "site": "https://www.quick.fr/restaurants/garges-les-gonesses",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/garges-les-gonesses"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-286718338",
+   "name": "Quick",
+   "address": "",
+   "zip": "47550",
+   "city": "Boé",
+   "lat": 44.1775155,
+   "lng": 0.6312368,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/agen",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/agen"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-316642593",
+   "name": "Quick",
+   "address": "323 Avenue André Maginot",
+   "zip": "37100",
+   "city": "Tours",
+   "lat": 47.4304921,
+   "lng": 0.7068226,
+   "phone": "+33 2 85 83 00 30",
+   "site": "https://www.quick.fr/restaurants/tours-nord",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/tours-nord"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-336303319",
+   "name": "Quick",
+   "address": "Chemin de Hayet",
+   "zip": "64100",
+   "city": "Bayonne",
+   "lat": 43.4915326,
+   "lng": -1.4518932,
+   "phone": "+33 5 35 96 00 14",
+   "site": "https://www.quick.fr/restaurants/bayonne",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/bayonne"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-352329626",
+   "name": "Quick",
+   "address": "1b Rue Gustave Courbet",
+   "zip": "19100",
+   "city": "Brive-la-Gaillarde",
+   "lat": 45.149762,
+   "lng": 1.4932009,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/brive-beauregard",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/brive-beauregard"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-401412544",
+   "name": "Quick",
+   "address": "Place du Bicentenaire",
+   "zip": "34000",
+   "city": "Montpellier",
+   "lat": 43.6038162,
+   "lng": 3.8795777,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/montpellier-gare-saint-roch",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 10:00 - 22:00 Mardi 10:00 -",
+     "url": "https://www.quick.fr/restaurants/montpellier-gare-saint-roch"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-402366262",
+   "name": "Quick",
+   "address": "155 Rue Paul Laurent",
+   "zip": "30900",
+   "city": "Nîmes",
+   "lat": 43.810529,
+   "lng": 4.3648306,
+   "phone": "+33 4 66 76 11 06",
+   "site": "https://www.quick.fr/restaurants/nimes-costieres",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/nimes-costieres"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-486449159",
+   "name": "Quick",
+   "address": "12 Rue des Chalands",
+   "zip": "21800",
+   "city": "Quetigny",
+   "lat": 47.3109338,
+   "lng": 5.1003943,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/dijon-quetigny",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/dijon-quetigny"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-598563051",
+   "name": "Quick",
+   "address": "Rue de Beaumont",
+   "zip": "",
+   "city": "",
+   "lat": 50.4072839,
+   "lng": 2.9808072,
+   "phone": "+33 3 67 62 00 50",
+   "site": "https://www.quick.fr/restaurants/noyelles-godault",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:45 Mardi",
+     "url": "https://www.quick.fr/restaurants/noyelles-godault"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-733269467",
+   "name": "Quick",
+   "address": "12 Rue Paul Vaillant Couturier",
+   "zip": "76120",
+   "city": "Le Grand-Quevilly",
+   "lat": 49.4196784,
+   "lng": 1.0440983,
+   "phone": "+33 2 85 87 00 15",
+   "site": "https://www.quick.fr/restaurants/grand-quevilly",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/grand-quevilly"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-788184982",
+   "name": "Quick",
+   "address": "Allée Colonel Arnaud Beltrame",
+   "zip": "13200",
+   "city": "Arles",
+   "lat": 43.705575,
+   "lng": 4.6435653,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/arles",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 09:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/arles"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-954747872",
+   "name": "Quick",
+   "address": "Route Nationale",
+   "zip": "59169",
+   "city": "Férin",
+   "lat": 50.339646,
+   "lng": 3.0953957,
+   "phone": "+33 3 27 93 10 76",
+   "site": "https://www.quick.fr/restaurants/douai-ferin",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/douai-ferin"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-997900867",
+   "name": "Quick",
+   "address": "12 Cour de la Gare",
+   "zip": "21000",
+   "city": "Dijon",
+   "lat": 47.3229061,
+   "lng": 5.0285572,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/dijon-gare",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 10:00 - 23:00 Mardi 10:00 -",
+     "url": "https://www.quick.fr/restaurants/dijon-gare"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1001836607",
+   "name": "Quick",
+   "address": "Avenue de Melun",
+   "zip": "94190",
+   "city": "Villeneuve-Saint-Georges",
+   "lat": 48.724258,
+   "lng": 2.444431,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/villeneuve-saint-georges",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 10:00 - 02:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/villeneuve-saint-georges"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1072616302",
+   "name": "Quick",
+   "address": "",
+   "zip": "69003",
+   "city": "Lyon",
+   "lat": 45.7613511,
+   "lng": 4.8569056,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/lyon-part-dieu",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 10:30 - 22:30 Mardi 10:30 -",
+     "url": "https://www.quick.fr/restaurants/lyon-part-dieu"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1151501814",
+   "name": "Quick",
+   "address": "17 Rue Gaëtan Rondeau",
+   "zip": "44200",
+   "city": "Nantes",
+   "lat": 47.2052398,
+   "lng": -1.537116,
+   "phone": "+33 2 85 80 00 34",
+   "site": "https://www.quick.fr/restaurants/nantes-beaulieu",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 23:00 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/nantes-beaulieu"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1224800210",
+   "name": "Quick",
+   "address": "",
+   "zip": "72000",
+   "city": "Le Mans",
+   "lat": 48.0282848,
+   "lng": 0.1814262,
+   "phone": "+33 2 46 53 00 33",
+   "site": "https://www.quick.fr/restaurants/le-mans-nord",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/le-mans-nord"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1232126979",
+   "name": "Quick",
+   "address": "7 Rue de la Résidence",
+   "zip": "74200",
+   "city": "Margencel",
+   "lat": 46.3432674,
+   "lng": 6.4144808,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/margencel-thonon",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 00:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/margencel-thonon"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-1279383529",
+   "name": "Quick",
+   "address": "74 Avenue Haussmann",
+   "zip": "89000",
+   "city": "Auxerre",
+   "lat": 47.8141768,
+   "lng": 3.5734302,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/auxerre",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/auxerre"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1316312670",
+   "name": "Quick",
+   "address": "17 Rue Jean-Baptiste Colbert",
+   "zip": "14000",
+   "city": "Caen",
+   "lat": 49.2086297,
+   "lng": -0.3674145,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/caen-cote-de-nacre",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/caen-cote-de-nacre"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-1317466427",
+   "name": "Quick",
+   "address": "72 Rue de Salins",
+   "zip": "25300",
+   "city": "Pontarlier",
+   "lat": 46.9104718,
+   "lng": 6.333453,
+   "phone": "+33 3 74 86 00 49",
+   "site": "https://www.quick.fr/restaurants/pontarlier",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/pontarlier"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1332856864",
+   "name": "Quick",
+   "address": "",
+   "zip": "57140",
+   "city": "Woippy",
+   "lat": 49.14967,
+   "lng": 6.1775043,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/woippy",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 10:30 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/woippy"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1342670662",
+   "name": "Quick",
+   "address": "57 Quai Wilson",
+   "zip": "59430",
+   "city": "Dunkerque",
+   "lat": 51.0261295,
+   "lng": 2.3537986,
+   "phone": "+33 3 74 92 01 09",
+   "site": "https://www.quick.fr/restaurants/dunkerque-saint-pol",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:30 Mardi",
+     "url": "https://www.quick.fr/restaurants/dunkerque-saint-pol"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-1380363103",
+   "name": "Quick",
+   "address": "25-27 Boucle du Ferronnier",
+   "zip": "57100",
+   "city": "Thionville",
+   "lat": 49.3579746,
+   "lng": 6.1320465,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/thionville",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 01:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/thionville"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-1388965604",
+   "name": "Quick",
+   "address": "Rue des Marlettes",
+   "zip": "02100",
+   "city": "Fayet",
+   "lat": 49.8563566,
+   "lng": 3.2549219,
+   "phone": "+33 3 74 87 01 09",
+   "site": "https://www.quick.fr/restaurants/saint-quentin",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/saint-quentin"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-1448604273",
+   "name": "Quick",
+   "address": "9 Rue André Bourvil",
+   "zip": "33140",
+   "city": "Villenave-d'Ornon",
+   "lat": 44.7903641,
+   "lng": -0.5296841,
+   "phone": "+33 5 35 74 00 45",
+   "site": "https://www.quick.fr/restaurants/bordeaux-rives-d-arcins",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/bordeaux-rives-d-arcins"
+    }
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "osm-way-1467352657",
+   "name": "Quick",
+   "address": "100 Centre Commercial Saint-Sever",
+   "zip": "76100",
+   "city": "Rouen",
+   "lat": 49.4309383,
+   "lng": 1.0850439,
+   "phone": "+33 2 35 73 97 93",
+   "site": "https://www.quick.fr/restaurants/rouen-saint-sever",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Lundi 11:00 - 22:30 Mardi 11:00 -",
+     "url": "https://www.quick.fr/restaurants/rouen-saint-sever"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1480005166",
+   "name": "Quick",
+   "address": "148 Avenue du Grand Sud",
+   "zip": "37170",
+   "city": "Chambray-lès-Tours",
+   "lat": 47.3354942,
+   "lng": 0.7040612,
+   "phone": "+33 2 46 39 00 34",
+   "site": "https://www.quick.fr/restaurants/chambray-les-tours",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/chambray-les-tours"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1499122105",
+   "name": "Quick",
+   "address": "2ter Chemin de Bastillac",
+   "zip": "65000",
+   "city": "Tarbes",
+   "lat": 43.2243297,
+   "lng": 0.0447374,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/tarbes",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 22:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/tarbes"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1538994129",
+   "name": "Quick",
+   "address": "12 Route de Montbéliard",
+   "zip": "90400",
+   "city": "Botans",
+   "lat": 47.5965023,
+   "lng": 6.8593922,
+   "phone": "",
+   "site": "https://www.quick.fr/restaurants/belfort",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Livraison Horaires En salle Drive Lundi 11:00 - 23:00 Mardi",
+     "url": "https://www.quick.fr/restaurants/belfort"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
+   "id": "osm-way-1564563513",
+   "name": "Quick",
+   "address": "",
+   "zip": "59400",
+   "city": "Cambrai",
+   "lat": 50.1465767,
+   "lng": 3.220204,
+   "phone": "+33 3 67 64 00 34",
+   "site": "https://www.quick.fr/restaurants/cambrai",
+   "certs": [
+    {
+     "name": "Mosquée de Lyon",
+     "quote": "les viandes proposées sont contrôlées et certifiées HALAL par l'Association Rituelle de la Grande Mosquée de Lyon (ARGML) Click & collect Commander Horaires En salle Drive Lundi 11:00 - 22:30 Mardi 11:00 - 22:30",
+     "url": "https://www.quick.fr/restaurants/cambrai"
+    }
+   ],
+   "checked": "2026-12-31",
+   "guessed": true
+  },
+  {
    "id": "overture-dc120dda-cb28-469c-b823-077d5cd729d2",
    "name": "Rotisserie Poulet Braisé",
    "address": "156 rue Félix Pyat",

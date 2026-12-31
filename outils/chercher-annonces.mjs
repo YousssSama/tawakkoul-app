@@ -1,6 +1,7 @@
 // Cherche les restos qui se disent halal sur leur propre site, et sort une liste à relire. N'ajoute rien à la carte :
 // un avis de client ou « nous ne sommes pas halal » contiennent aussi le mot. Les fiches retenues vont dans donnees/annonces.json.
 // Usage : node outils/chercher-annonces.mjs --pays=BE [fichier de sortie]     pays : FR, BE ou LU
+//         node outils/chercher-annonces.mjs --pays=FR --region=GES       une seule région, par son code ISO (GES : Grand Est, IDF : Île-de-France…)
 // Compter une dizaine de minutes pour la Belgique. Relancer la même commande reprend là où elle s'est arrêtée.
 import { readFile, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -46,11 +47,15 @@ async function read(site, robots) {
 async function main() {
   const country = process.argv.find((a) => a.startsWith('--pays='))?.slice(7);
   if (country !== 'FR' && !ABROAD[country]) throw new Error(`Indique le pays : --pays=FR, ${Object.keys(ABROAD).map((c) => `--pays=${c}`).join(' ou ')}`);
-  const file = process.argv.slice(2).find((a) => !a.startsWith('--')) || fileURLToPath(new URL(`../donnees/annonces-a-relire-${country}.tmp`, import.meta.url));
+  const region = process.argv.find((a) => a.startsWith('--region='))?.slice(9);
+  if (region && !/^[A-Z0-9]{2,3}$/.test(region)) throw new Error('Code de région attendu, par exemple --region=GES');
+  const place = region ? `${country}-${region}` : country;
+  const file = process.argv.slice(2).find((a) => !a.startsWith('--')) || fileURLToPath(new URL(`../donnees/annonces-a-relire-${place}.tmp`, import.meta.url));
   const saved = await readFile(file, 'utf8').then(JSON.parse).catch((e) => { if (e.code === 'ENOENT') return { read: [], found: [] }; throw e; });
   const already = new Set(saved.read), found = saved.found;
-  const { elements } = await overpass(`[out:json][timeout:120];area["ISO3166-1"="${country}"][admin_level=2]->.f;
+  const { elements } = await overpass(`[out:json][timeout:120];${region ? `area["ISO3166-2"="${place}"]` : `area["ISO3166-1"="${country}"][admin_level=2]`}->.f;
     nwr(area.f)["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]["diet:halal"!="no"][~"^(website|contact:website|url)$"~"."];out center tags;`, 120);
+  if (!elements.length) throw new Error(`Aucun resto trouvé pour ${place} : vérifie le code`);
   const hosts = new Map();
   for (const { tags: t, ...e } of elements) {
     const site = siteOf(t.website || t['contact:website'] || t.url);

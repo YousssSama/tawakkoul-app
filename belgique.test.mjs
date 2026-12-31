@@ -29,7 +29,7 @@ test('les adresses belges s’écrivent comme les autres', () => {
 });
 test('un resto qui se dit halal ou certifié sans nommer personne reste « déclaré »', () => {
   const items = JSON.parse(readFileSync(new URL('./donnees/annonces.json', import.meta.url), 'utf8'));
-  assert.ok(items.length && items.every((r) => ['BE', 'LU'].includes(r.country) && r.quote && /^https?:\/\//.test(r.url)));
+  assert.ok(items.length && items.every((r) => [undefined, 'BE', 'LU'].includes(r.country) && r.quote && /^https?:\/\//.test(r.url)));
   for (const r of mergeAll({ announced: items }, BXL)) assert.deepEqual([r.labels, r.kinds], [[], ['declared']]);
 });
 test('« aucun résultat » à Bruxelles n’est pas pris pour une panne', () => {

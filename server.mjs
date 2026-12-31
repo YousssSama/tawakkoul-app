@@ -99,10 +99,18 @@ function refreshFrance() {
     .finally(() => { setTimeout(() => { refreshing = null; }, 60 * MIN).unref(); });
   return refreshing;
 }
+// Restos notés halal sur OpenStreetMap alors que leur propre site dit que ce n'est vrai que d'une partie de la carte.
+async function corrected(items) {
+  const list = await cached('corrections', 5 * MIN, () => readFile(path.join(ROOT, 'donnees', 'corrections.json'), 'utf8').then(JSON.parse)
+    .catch((e) => { if (e.code === 'ENOENT') return []; throw e; }));
+  const byId = new Map(list.map((c) => [c.id, c]));
+  return items.map((r) => (byId.has(r.id) ? { ...r, halal: 'unknown', partly: byId.get(r.id) } : r));
+}
+
 async function osm({ lat, lng, radius }) {
   france ||= await readFile(OSM_FILE, 'utf8').then(JSON.parse).catch(() => null);
   if (!online && (!france || Date.now() - france.at > WEEK)) refreshFrance();
-  if (france) return { items: near(france.items, lat, lng, radius), updated: new Date(france.at).toISOString().slice(0, 10), fixed: online };
+  if (france) return { items: await corrected(near(france.items, lat, lng, radius)), updated: new Date(france.at).toISOString().slice(0, 10), fixed: online };
   // Tout premier lancement, sans fichier : on lit seulement la zone demandée.
   return { items: await cached(`osm:${lat.toFixed(3)},${lng.toFixed(3)},${radius}`, 60 * MIN, () => fetchOsm(`(around:${radius * 1000},${lat},${lng})`)) };
 }

@@ -523,6 +523,10 @@ function proofLine(p) {
       `Classé restaurant halal dans Overture Maps${p.updated ? `, fiche du ${frDate(p.updated)}` : ''}${p.confidence < 0.5 ? '. Fiche peu sûre : vérifie qu’il existe encore' : ''}.`,
       /^https?:/.test(p.site || '') ? links(link(p.site, 'Voir son site')) : null);
   }
+  if (p.partly) {
+    return proof('unknown', `Pas entièrement halal d’après son site, lu le ${frDate(p.partly.checked)}. Demande sur place ce qui l’est.`,
+      el('blockquote', {}, `« ${p.partly.quote} » `, link(p.partly.url, 'Voir la page')));
+  }
   return proof(p.halal === 'unknown' ? 'unknown' : 'declared',
     `${OSM_TEXT[p.halal] || OSM_TEXT.yes}${p.updated ? `, fiche modifiée le ${frDate(p.updated)}` : ''}.`, links(link(p.link, 'Voir la fiche')));
 }

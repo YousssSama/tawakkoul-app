@@ -3,6 +3,7 @@
 // on lit l'accueil et au plus deux pages utiles, on cherche le nom d'un certificateur et on garde la phrase exacte comme preuve.
 // Usage : node outils/maj-viande.mjs           toute la France, une quinzaine de minutes
 //         node outils/maj-viande.mjs --pays=BE    un seul voisin (BE ou LU), deux minutes au plus
+//         node outils/maj-viande.mjs --enseigne=quick.fr   une seule enseigne, dans toute la France
 //         node outils/maj-viande.mjs --sites   seulement donnees/sites-a-lire.json, quelques secondes
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -15,7 +16,7 @@ import { ABROAD, tidy } from '../pays.mjs';
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'donnees');
 const UA = 'carte-halal-locale/1.0';
 const PARALLEL = 40; // sites différents lus en même temps ; un même site est toujours lu page après page
-const MAX_PER_HOST = 60;
+const MAX_PER_HOST = 300; // Quick a plus de 60 restos : une limite trop basse en oublie
 // Plateformes et annuaires : la page ne parle pas au nom du resto, ou demande une connexion.
 export const SKIP = /(^|\.)(instagram|facebook|tiktok|snapchat|ubereats|deliveroo|just-eat|google|goo|g|tripadvisor|thefork|lafourchette|linktr|order|youtube|wa|bestofhalal|mon-resto-halal|grandest-halal|restaurantguru|pagesjaunes|twitter|x)\.[a-z.]+$/i;
 
@@ -137,13 +138,15 @@ async function restaurants(country) {
 
 async function main() {
   const onlySeeds = process.argv.includes('--sites'), only = process.argv.find((a) => a.startsWith('--pays='))?.slice(7);
+  const chain = process.argv.find((a) => a.startsWith('--enseigne='))?.slice(11);
+  const hostOf = (site) => { try { return new URL(/^https?:/i.test(site) ? site : `https://${site}`).hostname.replace(/^www\./, ''); } catch { return ''; } };
   if (only && !ABROAD[only]) throw new Error(`Pays inconnu : ${only}. Choix : ${Object.keys(ABROAD).join(', ')}`);
   const everywhere = async () => { const all = []; for (const c of [undefined, ...Object.keys(ABROAD)]) all.push(...(await restaurants(c))); return all; };
   const bySite = new Map();
-  for (const r of await (onlySeeds ? seeds() : only ? restaurants(only) : everywhere())) {
+  for (const r of await (onlySeeds ? seeds() : only || chain ? restaurants(only) : everywhere())) {
     try {
       const u = new URL(/^https?:/i.test(r.site) ? r.site : `https://${r.site}`);
-      if (!isWebSite(u) || SKIP.test(u.hostname)) continue;
+      if (!isWebSite(u) || SKIP.test(u.hostname) || (chain && hostOf(u.href) !== chain)) continue;
       u.hash = ''; u.search = '';
       if (!bySite.has(u.href)) bySite.set(u.href, []);
       bySite.get(u.href).push(r);
@@ -190,9 +193,10 @@ async function main() {
   console.log('second essai pour', retry.length, 'sites');
   queue.push(...retry);
   await readAll(true);
-  if (onlySeeds || only) {
+  if (chain && !out.length) throw new Error(`Rien trouvé pour ${chain} : le fichier n'est pas modifié`);
+  if (onlySeeds || only || chain) {
     const old = JSON.parse(await readFile(path.join(DATA, 'viande-certifiee.json'), 'utf8')).items;
-    out.push(...old.filter((r) => (onlySeeds ? !r.id.startsWith('main-') : r.id.startsWith('main-') || r.country !== only)));
+    out.push(...old.filter((r) => (chain ? r.id.startsWith('main-') || r.country !== only || hostOf(r.site) !== chain : onlySeeds ? !r.id.startsWith('main-') : r.id.startsWith('main-') || r.country !== only)));
   }
   await fillAddresses(out); // adresse retrouvée d'après la position quand la fiche n'en a pas
   out.sort((a, b) => a.name.localeCompare(b.name));

@@ -1,0 +1,11 @@
+[
+  {"name":"The Smoked Meat Bastille","address":"17 rue Sedaine 75011 Paris","site":"https://www.thesmokedmeat.fr/"},
+  {"name":"The Smoked Meat Convention","address":"8 rue Dombasle 75015 Paris","site":"https://www.thesmokedmeat.fr/"},
+  {"name":"Piccolo Magnifiko","address":"60 rue Jean-Baptiste Pigalle 75009 Paris","site":"https://www.magnifiko.fr/piccolo/certifications"},
+  {"name":"Oma Beaurepaire","address":"6 rue Beaurepaire 75010 Paris","site":"https://omabeaurepaire.com/"},
+  {"name":"Onyxia Créteil Soleil","address":"Centre commercial Créteil Soleil, 3e étage","zip":"94000","city":"Créteil","lat":48.779698,"lng":2.456172,"site":"https://onyxia-restaurant.fr/restaurant-creteil-soleil.html"},
+  {"name":"Onyxia Cergy 3 Fontaines","address":"Centre commercial Les 3 Fontaines","zip":"95000","city":"Cergy","lat":49.038447,"lng":2.081733,"site":"https://onyxia-restaurant.fr/restaurant-cergy-3-fontaines.html"},
+  {"name":"Onyxia O’Parinor","address":"Centre commercial O’Parinor, niveau 1","zip":"93600","city":"Aulnay-sous-Bois","lat":48.957183,"lng":2.47636,"site":"https://onyxia-restaurant.fr/restaurant-oparinor-aulnay.html"},
+  {"name":"Onyxia Rosny 2","address":"Centre commercial Rosny 2","zip":"93110","city":"Rosny-sous-Bois","lat":48.88323,"lng":2.477617,"site":"https://onyxia-restaurant.fr/restaurant-rosny-2.html"},
+  {"name":"Asian House Villeurbanne","address":"100 rue Anatole France 69100 Villeurbanne","site":"https://asian-house.fr/"}
+]

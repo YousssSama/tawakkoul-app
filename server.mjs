@@ -1,0 +1,265 @@
+// Serveur local de la carte des restos halal. Aucune dépendance : node server.mjs
+import http from 'node:http';
+import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
+import { distanceKm } from './public/merge.js';
+import { request, text, fetchOsm, fetchFrance } from './osm.mjs';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC = path.join(ROOT, 'public');
+const MINE = path.join(ROOT, 'donnees', 'mes-restos.json');
+const PORT = Number(process.env.PORT) || 4180;
+const MIN = 60_000;
+
+// ---------- outils ----------
+const cache = new Map();
+function cached(key, ttl, load) {
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < ttl) return hit.value;
+  if (cache.size > 200) cache.clear();
+  // On garde la promesse : deux recherches simultanées ne font qu'un appel. Un échec n'est pas gardé.
+  const value = load().catch((e) => { cache.delete(key); throw e; });
+  cache.set(key, { at: Date.now(), value });
+  return value;
+}
+
+const getJson = async (url, options) => JSON.parse(await request(url, options));
+
+const near = (list, lat, lng, radius) =>
+  list.filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lng) && distanceKm(r, { lat, lng }) <= radius);
+
+// ---------- sources ----------
+async function avs({ lat, lng, radius }) {
+  const all = await cached('avs', 60 * MIN, async () => {
+    const rows = await getJson('https://equinox.avs.fr/v1/common/partners?type=2');
+    // On ne garde que les infos du restaurant : le flux contient aussi des contacts personnels.
+    return rows
+      .filter((r) => r.active && r.displayInTheWebSite)
+      .map((r) => ({
+        id: `avs-${r.id}`, name: text(r.name), address: text(r.address), zip: text(r.zipCode), city: text(r.city),
+        lat: Number(r.latitude), lng: Number(r.longitude), ref: text(r.agreementNumber),
+        link: 'https://avs.fr/etablissements/',
+      }));
+  });
+  return { items: near(all, lat, lng, radius) };
+}
+
+// ARGML et Achahada : une seule requête, celle que fait leur propre carte publique.
+// Le résultat ne reste que quelques minutes en mémoire, rien n'est enregistré.
+function storeLocator({ key, base, max, link, filter }) {
+  return ({ lat, lng, radius }) =>
+    cached(`${key}:${lat.toFixed(3)},${lng.toFixed(3)},${radius}`, 10 * MIN, async () => {
+      const q = new URLSearchParams({ action: 'store_search', lat, lng, max_results: max, search_radius: radius });
+      if (filter) q.set('filter', filter);
+      // Ces cartes répondent 0 quand il n'y a aucun resto dans la zone (une panne donne une erreur HTTP).
+      const rows = (await getJson(`${base}/wp-admin/admin-ajax.php?${q}`)) || [];
+      if (!Array.isArray(rows)) throw new Error('réponse inattendue');
+      const items = rows.map((r) => ({
+        id: `${key}-${r.id}`, name: text(r.store), address: text([r.address, r.address2].filter(Boolean).join(', ')),
+        zip: text(r.zip), city: text(r.city), lat: Number(r.lat), lng: Number(r.lng), phone: text(r.phone), link,
+      }));
+      return { items: near(items, lat, lng, radius), capped: rows.length >= max };
+    });
+}
+const argml = storeLocator({
+  key: 'argml', base: 'https://argml.com', max: 25, link: 'https://argml.com/certifies/les-restaurants-certifies/',
+});
+const achahada = storeLocator({
+  key: 'achahada', base: 'https://achahada.com', max: 20, link: 'https://achahada.com/les-restaurants/', filter: '29',
+});
+
+// OpenStreetMap : toute la France est gardée dans un fichier local, relu en arrière-plan une fois par semaine.
+const OSM_FILE = path.join(ROOT, 'donnees', 'osm-france.json');
+const WEEK = 7 * 24 * 60 * MIN;
+let france = null, refreshing = null;
+function refreshFrance() {
+  refreshing ||= fetchFrance()
+    .then(async (items) => {
+      if (items.length < 1000) throw new Error('liste anormalement courte, ancienne liste gardée');
+      france = { at: Date.now(), items };
+      await writeSafe(OSM_FILE, JSON.stringify(france));
+      console.log('OpenStreetMap à jour :', items.length, 'restos');
+    })
+    .catch((e) => console.error('[osm] mise à jour impossible :', e.message))
+    .finally(() => { setTimeout(() => { refreshing = null; }, 60 * MIN).unref(); });
+  return refreshing;
+}
+async function osm({ lat, lng, radius }) {
+  france ||= await readFile(OSM_FILE, 'utf8').then(JSON.parse).catch(() => null);
+  if (!france || Date.now() - france.at > WEEK) refreshFrance();
+  if (france) return { items: near(france.items, lat, lng, radius) };
+  // Tout premier lancement, sans fichier : on lit seulement la zone demandée.
+  return { items: await cached(`osm:${lat.toFixed(3)},${lng.toFixed(3)},${radius}`, 60 * MIN, () => fetchOsm(`(around:${radius * 1000},${lat},${lng})`)) };
+}
+
+// Agréments retirés, publiés par Achahada. Liste nationale, lue en direct et gardée une journée en mémoire.
+async function withdrawn() {
+  const items = await cached('withdrawn', 24 * 60 * MIN, async () => {
+    const html = await request('https://achahada.com/resiliations/');
+    const list = [...html.matchAll(/<h5[^>]*>([\s\S]*?)<\/h5>\s*<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map(([, name, address]) => ({ name: text(name), address: text(address), zip: text(address).match(/\b\d{5}\b/g)?.at(-1) || '' }))
+      .filter((r) => r.name && r.zip)
+      .map((r) => ({ ...r, address: r.address.slice(0, r.address.lastIndexOf(r.zip)).trim() }));
+    if (!list.length) throw new Error('la page a changé, aucune fiche lue');
+    return list;
+  });
+  return { items };
+}
+
+// Mosquée Assalam de Tomblaine : label local de la métropole de Nancy. La page n'a pas de positions,
+// on les retrouve d'après l'adresse.
+const ASSALAM = 'https://mosqueetomblaine.fr/certification-halal/';
+const NAMES = {
+  maddak: 'Maddak', caketus: 'Caketus', pidelice: 'Pidélice', harlem: 'Harlem Smash', 'a lancienne': 'À L’Ancienne', omiam: 'Omiam',
+  osaka: 'Osaka', 'resto burger': 'Resto Burger', minko: 'Minko', 'da zietto': 'Da Zietto',
+};
+async function assalam({ lat, lng, radius }) {
+  // Label limité à la métropole de Nancy : inutile de lire la page ailleurs.
+  if (distanceKm({ lat, lng }, { lat: 48.6921, lng: 6.1844 }) > radius + 25) return { items: [] };
+  const all = await cached('assalam', 12 * 60 * MIN, async () => {
+    const html = await request(ASSALAM);
+    // Chaque fiche : une image dont le texte dit « restaurant X », puis l'adresse.
+    const cards = [...html.matchAll(/alt="restaurant ([^"]+)"[\s\S]*?<p[^>]*>([\s\S]*?\d{5}[\s\S]*?)<\/p>/gi)];
+    if (!cards.length) throw new Error('la page a changé, aucune fiche lue');
+    const items = await Promise.all(cards.map(async ([, alt, where], n) => {
+      const raw = text(alt).replace(/ nancy$/i, '').toLowerCase();
+      const address = text(where);
+      const [place] = await geocode(address, 1);
+      if (!place || place.score < 0.5) { console.error('[assalam] adresse introuvable :', address); return null; }
+      return {
+        id: `assalam-${n}`, name: NAMES[raw] || raw.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase()),
+        address: address.replace(/,?\s*\d{5}.*$/, ''), zip: place.zip, city: place.city, lat: place.lat, lng: place.lng, link: ASSALAM,
+      };
+    }));
+    return items.filter(Boolean);
+  });
+  return { items: near(all, lat, lng, radius) };
+}
+
+// Overture Maps (licence ouverte) : fichier local pour toute la France, mis à jour avec outils/maj-overture.py
+async function overture({ lat, lng, radius }) {
+  const all = await cached('overture', 24 * 60 * MIN, async () => {
+    const raw = await readFile(path.join(ROOT, 'donnees', 'overture-halal.json'), 'utf8')
+      .catch(() => { throw new HttpError(503, 'Le fichier Overture manque. Lance outils/maj-overture.py pour le créer.'); });
+    const { items } = JSON.parse(raw);
+    return items.map((r) => ({ ...r, id: `overture-${r.id}`, address: r.address || '', zip: r.zip || '', city: r.city || '' }));
+  });
+  return { items: near(all, lat, lng, radius) };
+}
+
+// Restos qui achètent de la viande certifiée sans être eux-mêmes agréés :
+// ce qu'ils annoncent sur leur site (outils/maj-viande.mjs) et les signalements relevés à la main.
+async function supplied({ lat, lng, radius }) {
+  const all = await cached('supplied', 5 * MIN, async () => {
+    const read = (f) => readFile(path.join(ROOT, 'donnees', f), 'utf8').then(JSON.parse);
+    const sites = await read('viande-certifiee.json').catch((e) => { if (e.code === 'ENOENT') return { items: [] }; throw e; });
+    const signals = await read('signalements.json').catch((e) => { if (e.code === 'ENOENT') return []; throw e; });
+    return [...signals, ...sites.items.map((r) => ({ ...r, id: `site-${r.id}` }))];
+  });
+  return { items: near(all, lat, lng, radius) };
+}
+
+// ---------- mes restos ----------
+async function readMine() {
+  try { return JSON.parse(await readFile(MINE, 'utf8')); }
+  catch (e) { if (e.code === 'ENOENT') return []; throw e; }
+}
+// Écrit à côté puis remplace : une coupure ne peut pas laisser un fichier à moitié écrit.
+async function writeSafe(file, content) {
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(`${file}.tmp`, content);
+  await rename(`${file}.tmp`, file);
+}
+const writeMine = (list) => writeSafe(MINE, JSON.stringify(list, null, 2));
+let queue = Promise.resolve();
+const locked = (job) => (queue = queue.catch(() => {}).then(job)); // une écriture à la fois
+
+const CERTS = ['avs', 'achahada', 'argml', 'assalam', 'viande', 'tawakkoul', 'autre', 'aucun'];
+async function geocode(q, limit = 5) {
+  const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, limit })}`);
+  return (data.features || []).map((f) => ({
+    label: f.properties.label, type: f.properties.type, score: f.properties.score,
+    zip: f.properties.postcode, city: f.properties.city, context: f.properties.context,
+    lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0],
+  }));
+}
+async function addMine(body) {
+  const clip = (v, n) => String(v ?? '').trim().slice(0, n);
+  const name = clip(body.name, 120), address = clip(body.address, 200);
+  if (!name || address.length < 3) throw new HttpError(400, 'Indique le nom et l’adresse du resto.');
+  if (!CERTS.includes(body.cert)) throw new HttpError(400, 'Choisis une certification dans la liste.');
+  const [place] = await geocode(address, 1);
+  if (!place || place.score < 0.5 || !['housenumber', 'street', 'locality'].includes(place.type)) {
+    throw new HttpError(400, 'Adresse introuvable. Ajoute le numéro, la rue et la ville.');
+  }
+  const item = {
+    id: `mine-${randomUUID()}`, name, address: place.label, zip: '', city: '', lat: place.lat, lng: place.lng,
+    cert: body.cert, note: clip(body.note, 500), updated: new Date().toISOString().slice(0, 10),
+  };
+  await locked(async () => writeMine([...(await readMine()), item]));
+  return item;
+}
+
+// ---------- HTTP ----------
+class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
+const SOURCES = { avs, argml, achahada, assalam, supplied, osm, overture, withdrawn, mine: async (p) => ({ items: near(await readMine(), p.lat, p.lng, p.radius) }) };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
+
+async function readBody(req) {
+  let raw = '';
+  for await (const chunk of req) { raw += chunk; if (raw.length > 20_000) throw new HttpError(413, 'Message trop long.'); }
+  try { return JSON.parse(raw); } catch { throw new HttpError(400, 'Message illisible.'); }
+}
+
+async function route(req, url) {
+  const p = url.pathname;
+  if (req.method !== 'GET') {
+    // Empêche un autre site ouvert dans le navigateur d'écrire dans tes données.
+    if (req.headers.origin !== `http://${req.headers.host}`) throw new HttpError(403, 'Origine refusée.');
+    if (p === '/api/mine' && req.method === 'POST') return addMine(await readBody(req));
+    if (p.startsWith('/api/mine/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(p.slice('/api/mine/'.length));
+      await locked(async () => writeMine((await readMine()).filter((r) => r.id !== id)));
+      return { ok: true };
+    }
+    throw new HttpError(405, 'Action inconnue.');
+  }
+  if (p === '/api/geocode') {
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 200);
+    return q.length < 3 ? [] : geocode(q);
+  }
+  if (p.startsWith('/api/source/')) {
+    const name = p.slice('/api/source/'.length);
+    if (!Object.hasOwn(SOURCES, name)) throw new HttpError(404, 'Source inconnue.');
+    const [lat, lng, radius] = ['lat', 'lng', 'radius'].map((k) => Number(url.searchParams.get(k) || NaN));
+    if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && radius >= 1 && radius <= 50)) throw new HttpError(400, 'Zone invalide.');
+    try { return await SOURCES[name]({ lat, lng, radius }); }
+    catch (e) {
+      console.error(`[${name}]`, e.message);
+      throw e instanceof HttpError ? e : new HttpError(502, 'Source injoignable.');
+    }
+  }
+  throw new HttpError(404, 'Page introuvable.');
+}
+
+http.createServer(async (req, res) => {
+  const json = (status, data) => {
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(data));
+  };
+  try {
+    if (![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) throw new HttpError(403, 'Hôte refusé.');
+    const url = new URL(req.url, `http://${req.headers.host}`);
+    if (url.pathname.startsWith('/api/')) return json(200, await route(req, url));
+    const file = path.normalize(path.join(PUBLIC, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname)));
+    if (!file.startsWith(PUBLIC + path.sep)) throw new HttpError(404, 'Page introuvable.');
+    const data = await readFile(file).catch(() => { throw new HttpError(404, 'Page introuvable.'); });
+    res.writeHead(200, { 'Content-Type': `${TYPES[path.extname(file)] || 'application/octet-stream'}; charset=utf-8`, 'Cache-Control': 'no-cache' });
+    res.end(data);
+  } catch (e) {
+    if (!e.status) console.error(e);
+    json(e.status || 500, { error: e.status ? e.message : 'Erreur du serveur.' });
+  }
+}).listen(PORT, '127.0.0.1', () => console.log(`Carte prête : http://localhost:${PORT}`));

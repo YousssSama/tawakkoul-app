@@ -1,0 +1,9 @@
+# Ajouts personnels
+donnees/mes-restos.json
+# Fichiers temporaires
+donnees/osm/
+*.tmp
+node_modules/
+__pycache__/
+.venv/
+.claude/

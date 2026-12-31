@@ -1,0 +1,14 @@
+[
+  {
+    "id": "signal-kai-sabai", "name": "Kaï Sabaï", "address": "14 Rue de la Folie-Méricourt", "zip": "75011", "city": "Paris",
+    "lat": 48.862038, "lng": 2.374196, "certs": [{ "name": "AVS" }, { "name": "Achahada" }], "checked": "2026-12-14", "via": "Tawakkoul"
+  },
+  {
+    "id": "signal-tasty-crousty-aubervilliers", "name": "Tasty Crousty", "address": "59 Avenue Jean Jaurès", "zip": "93300", "city": "Aubervilliers",
+    "lat": 48.904282, "lng": 2.392449, "certs": [{ "name": "Achahada" }, { "name": "HAC" }], "checked": "2025-06-01", "via": "Tawakkoul"
+  },
+  {
+    "id": "signal-la-squadra", "name": "La Squadra", "address": "111 Boulevard Bessières", "zip": "75017", "city": "Paris",
+    "lat": 48.895013, "lng": 2.315948, "certs": [{ "name": "Achahada" }], "checked": "2026-12-16", "via": "Tawakkoul"
+  }
+]

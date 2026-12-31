@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes restos halal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='10' fill='none' stroke='%234a2fa8' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%234a2fa8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="top">
+      <h1>Mes restos halal</h1>
+      <button type="button" id="add-open" class="btn">Ajouter un resto</button>
+    </header>
+
+    <form id="search" class="search" role="search">
+      <label class="sr" for="q">Ville ou adresse</label>
+      <input id="q" type="search" placeholder="Ville ou adresse" autocomplete="off" required minlength="3">
+      <label class="sr" for="radius">Rayon</label>
+      <select id="radius">
+        <option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option>
+        <option value="20">20 km</option><option value="50">50 km</option>
+      </select>
+      <button class="btn main">Chercher</button>
+      <button type="button" id="locate" class="link">Utiliser ma position</button>
+    </form>
+
+    <fieldset id="filters" class="filters"><legend class="sr">Afficher</legend></fieldset>
+
+    <p id="summary" class="summary" role="status"></p>
+    <ul id="notices" class="notices"></ul>
+    <ol id="list" class="list"></ol>
+
+    <details class="about">
+      <summary>Ce que garantit chaque label</summary>
+      <dl>
+        <dt>AVS</dt>
+        <dd>Refuse tout étourdissement des animaux, volailles comprises. <a href="https://avs.fr/en/about-avs/" target="_blank" rel="noopener">Voir leur page</a></dd>
+        <dt>Achahada</dt>
+        <dd>Refuse l’étourdissement des volailles, par électronarcose ou électrochoc. <a href="https://achahada.com/sacrifice/" target="_blank" rel="noopener">Voir leur page</a></dd>
+        <dt>Mosquée de Lyon (ARGML)</dt>
+        <dd>Accepte l’électronarcose des volailles si l’animal reste vivant. Sacrifice à la main. <a href="https://argml.com/certification-halal/viandes/electronarcose/" target="_blank" rel="noopener">Voir leur page</a></dd>
+        <dt>Assalam Tomblaine</dt>
+        <dd>Mosquée de Tomblaine, autour de Nancy seulement. Refuse tout étourdissement avant et après la saignée, et annonce un contrôle quotidien des restos. <a href="https://mosqueetomblaine.fr/certification-halal/" target="_blank" rel="noopener">Voir leur page</a></dd>
+        <dt>Viande certifiée</dt>
+        <dd>Le resto dit acheter de la viande certifiée, mais aucun organisme ne contrôle le resto lui-même. Ouvre la fiche pour lire sa phrase exacte.</dd>
+        <dt>Déclaré halal</dt>
+        <dd>Indiqué halal dans OpenStreetMap ou Overture Maps. Aucun certificat n’a été vérifié.</dd>
+        <dt>À vérifier</dt>
+        <dd>Kebabs, tacos et cuisines proches dont personne n’a précisé s’ils sont halal.</dd>
+      </dl>
+      <p>Un label peut être retiré à tout moment. Regarde le certificat affiché sur place.</p>
+    </details>
+  </main>
+
+  <div class="mapwrap">
+    <div id="map" aria-label="Carte des restos"></div>
+    <button type="button" id="here" class="btn main here" hidden>Chercher dans cette zone</button>
+  </div>
+
+  <dialog id="add">
+    <form id="add-form" method="dialog">
+      <h2>Ajouter un resto</h2>
+      <label>Nom <input name="name" required maxlength="120"></label>
+      <label>Adresse complète <input name="address" required maxlength="200" placeholder="12 rue Saint-Jean, 54000 Nancy"></label>
+      <label>Certification
+        <select name="cert" required>
+          <option value="">Choisir</option>
+          <option value="avs">Certificat AVS vu sur place</option>
+          <option value="achahada">Certificat Achahada vu sur place</option>
+          <option value="argml">Certificat Mosquée de Lyon vu sur place</option>
+          <option value="assalam">Certificat Assalam vu sur place</option>
+          <option value="viande">Dit acheter de la viande certifiée</option>
+          <option value="tawakkoul">Trouvé sur Tawakkoul</option>
+          <option value="autre">Autre certificat</option>
+          <option value="aucun">Pas de certificat</option>
+        </select>
+      </label>
+      <label>Note <textarea name="note" rows="3" maxlength="500" placeholder="Fournisseur, date du certificat, alcool…"></textarea></label>
+      <p id="add-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="add-cancel" class="btn">Annuler</button>
+        <button class="btn main">Ajouter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="lib/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

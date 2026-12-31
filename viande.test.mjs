@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { findCerts, toText } from './outils/maj-viande.mjs';
+
+const names = (html) => findCerts(toText(html)).map((c) => c.name);
+
+test('un certificateur nommé près de la viande est reconnu', () => {
+  assert.deepEqual(names('<p>Toutes nos viandes sont certifiées <b>AVS</b>.</p>'), ['AVS']);
+  assert.deepEqual(names('<p>Poulet halal Achahada et bœuf HMC</p>'), ['Achahada', 'HMC']);
+});
+test('le sigle AVS sans rapport avec la viande est ignoré', () => {
+  assert.deepEqual(names('<p>AVS Informatique a réalisé ce site internet.</p>'), []);
+});
+test('une phrase négative ne compte pas', () => {
+  assert.deepEqual(names('<p>Notre viande est halal mais non certifiée AVS.</p>'), []);
+});
+test('les commentaires et scripts de la page ne comptent pas', () => {
+  assert.deepEqual(names('<!-- viande halal AVS --><script>"viande AVS"</script><p>Bienvenue</p>'), []);
+});
+test('halal sans certificateur ne donne rien', () => {
+  assert.deepEqual(names('<p>Restaurant 100 % halal</p>'), []);
+});
+test('« certification AVS non trouvée » ne compte pas', () => {
+  assert.deepEqual(names('<p>Certification externe de la viande (AVS, Achahada…) Non trouvée</p>'), []);
+});
+test('les accents codés sont lus', () => {
+  assert.match(toText('<p>fra&icirc;che r&ocirc;tisserie go&ucirc;ts</p>'), /fraîche rôtisserie goûts/);
+});

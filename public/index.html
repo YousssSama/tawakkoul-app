@@ -3,38 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f1a3d">
   <title>Mes restos halal</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='10' fill='none' stroke='%234a2fa8' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%234a2fa8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="lib/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <noscript><p class="alone empty">Cette carte a besoin de JavaScript. Active-le dans ton navigateur, puis recharge la page.</p></noscript>
   <main class="panel">
     <header class="top">
       <h1>Mes restos halal</h1>
-      <button type="button" id="add-open" class="btn">Ajouter un resto</button>
+      <button type="button" id="add-open" class="btn" aria-label="Ajouter un resto">Ajouter<span class="wide"> un resto</span></button>
     </header>
 
     <form id="search" class="search" role="search">
-      <label class="sr" for="q">Ville ou adresse</label>
-      <input id="q" type="search" placeholder="Ville ou adresse" autocomplete="off" required minlength="3">
+      <label class="sr" for="q">Ville, adresse ou nom d’un resto</label>
+      <input id="q" type="search" placeholder="Ville, adresse ou resto" autocomplete="off" required minlength="2">
+      <button class="btn main">Chercher</button>
       <label class="sr" for="radius">Rayon</label>
       <select id="radius">
         <option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option>
         <option value="20">20 km</option><option value="50">50 km</option>
       </select>
-      <button class="btn main">Chercher</button>
       <button type="button" id="locate" class="link">Utiliser ma position</button>
     </form>
 
+    <p id="message" class="message" role="alert"></p>
+    <p id="others" class="others" hidden></p>
+
+    <button type="button" id="back" class="link back" hidden></button>
     <fieldset id="filters" class="filters"><legend class="sr">Afficher</legend></fieldset>
 
-    <p id="summary" class="summary" role="status"></p>
-    <ul id="notices" class="notices"></ul>
-    <ol id="list" class="list"></ol>
-
     <details class="about">
-      <summary>Ce que garantit chaque label</summary>
+      <summary>Comprendre les labels et les sources</summary>
       <dl>
         <dt>AVS</dt>
         <dd>Refuse tout étourdissement des animaux, volailles comprises. <a href="https://avs.fr/en/about-avs/" target="_blank" rel="noopener">Voir leur page</a></dd>
@@ -51,18 +53,29 @@
         <dt>À vérifier</dt>
         <dd>Kebabs, tacos et cuisines proches dont personne n’a précisé s’ils sont halal.</dd>
       </dl>
+      <p>Sur la carte, un rond plein est un resto certifié ou ajouté par toi. Un anneau épais achète de la viande certifiée. Un petit anneau n’a aucun certificat vérifié.</p>
       <p>Un label peut être retiré à tout moment. Regarde le certificat affiché sur place.</p>
+      <h2>D’où viennent les restos, et de quand</h2>
+      <dl id="origins"></dl>
     </details>
+
+    <p id="summary" class="summary" role="status"></p>
+    <ul id="notices" class="notices"></ul>
+    <section id="empty" class="empty" hidden></section>
+    <ol id="list" class="list"></ol>
   </main>
 
   <div class="mapwrap">
-    <div id="map" aria-label="Carte des restos"></div>
+    <div id="map" role="region" aria-label="Carte des restos"></div>
     <button type="button" id="here" class="btn main here" hidden>Chercher dans cette zone</button>
+    <section id="card" class="card" aria-label="Resto choisi sur la carte" hidden></section>
   </div>
 
-  <dialog id="add">
+  <a id="switch" class="btn main switch" href="#carte">Voir la carte</a>
+
+  <dialog id="add" aria-labelledby="add-title">
     <form id="add-form" method="dialog">
-      <h2>Ajouter un resto</h2>
+      <h2 id="add-title">Ajouter un resto</h2>
       <label>Nom <input name="name" required maxlength="120"></label>
       <label>Adresse complète <input name="address" required maxlength="200" placeholder="12 rue Saint-Jean, 54000 Nancy"></label>
       <label>Certification

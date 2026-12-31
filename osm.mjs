@@ -73,7 +73,12 @@ export async function fillAddresses(items) {
       const col = (line, name) => line[head.indexOf(name)] || '';
       for (const line of lines) {
         const r = part[Number(col(line, 'id'))];
-        if (!r || !col(line, 'result_name') || Number(col(line, 'result_distance')) > 80) continue;
+        const far = Number(col(line, 'result_distance'));
+        if (!r || !col(line, 'result_name') || far > 2000) continue;
+        if (far > 80) { // trop loin pour donner la rue : on garde seulement la ville
+          if (!r.address && !r.city) Object.assign(r, { zip: r.zip || col(line, 'result_postcode'), city: col(line, 'result_city'), guessed: true });
+          continue;
+        }
         if (!r.address) Object.assign(r, { address: col(line, 'result_name'), guessed: true });
         r.zip ||= col(line, 'result_postcode');
         r.city ||= col(line, 'result_city');

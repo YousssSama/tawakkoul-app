@@ -22,7 +22,14 @@ export function sameName(a, b) {
   const [small, big] = [nameKey(a), nameKey(b)].sort((x, y) => x.size - y.size);
   return small.size > 0 && [...small].every((w) => big.has(w));
 }
-export const samePlace = (a, b) => distanceKm(a, b) <= 0.2 && sameName(a, b);
+// Même numéro, même rue et un mot du nom en commun : « Magnifiko Picolo » et « Piccolo Magnifiko ».
+function sameDoorAndWord(a, b) {
+  const door = addressKey(a.address);
+  if (!door || door !== addressKey(b.address) || a.zip !== b.zip) return false;
+  const other = nameKey(b);
+  return [...nameKey(a)].some((w) => w.length > 3 && !GENERIC.has(w) && other.has(w));
+}
+export const samePlace = (a, b) => distanceKm(a, b) <= 0.2 && (sameName(a, b) || sameDoorAndWord(a, b));
 
 export const LABELS = ['avs', 'achahada', 'argml', 'assalam'];
 const ORDER = [...LABELS, 'mine', 'supplied', 'osm', 'overture'];
@@ -74,8 +81,11 @@ export function mergeAll(bySource, center, withdrawn = []) {
   }
   for (const o of out) {
     o.distance = distanceKm(o, center);
-    o.kinds = [...new Set(o.proofs.map(kindOf))];
     o.labels = LABELS.filter((l) => o.proofs.some((p) => p.source === l));
+    // Un resto ne compte que dans sa meilleure catégorie : un filtre ne promet jamais une section vide.
+    const all = new Set(o.proofs.map(kindOf));
+    const best = ['supplied', 'declared', 'unknown'].find((k) => all.has(k));
+    o.kinds = [...o.labels, ...(all.has('mine') ? ['mine'] : o.labels.length ? [] : [best])];
   }
   for (const o of out) {
     if (o.labels.length) continue;

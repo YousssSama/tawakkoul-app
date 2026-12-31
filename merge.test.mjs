@@ -12,7 +12,7 @@ test('un même resto vu par deux sources ne fait qu’une fiche', () => {
   const out = mergeAll({ argml: [at('QUICK NANCY', 0, { city: 'NANCY' })], osm: [at('Quick', 0.0005, { halal: 'only' })] }, at('c'));
   assert.equal(out.length, 1);
   assert.deepEqual(out[0].labels, ['argml']);
-  assert.deepEqual(out[0].kinds, ['argml', 'declared']);
+  assert.deepEqual(out[0].kinds, ['argml']); // certifié : ne compte pas aussi dans « Déclaré halal »
 });
 test('deux restos voisins aux noms différents restent séparés', () => {
   assert.equal(samePlace(at('Paris Fast Food'), at('Monaco Fast Food')), false);

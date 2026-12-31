@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { niceName, niceAddress, niceCity, addressKey } from './public/texte.js';
+import { pickCities } from './public/recherche.js';
 import { mergeAll, countKinds } from './public/merge.js';
 
 test('les adresses de la capture de Paris sont propres', () => {
@@ -42,4 +43,22 @@ test('un agrément retiré est signalé, sauf si le resto est certifié ou aille
   assert.equal(mergeAll({ osm: [at('Big Food', { ...spot, zip: '54000' })] }, at('c'), w)[0].withdrawn, false);
   assert.equal(mergeAll({ osm: [at('Big Food', { ...spot, address: '' })] }, at('c'), [{ ...w[0], address: 'Centre commercial' }])[0].withdrawn, false);
   assert.ok(!mergeAll({ avs: [at('Big Food', spot)] }, at('c'), w)[0].withdrawn);
+});
+test('une ville passe avant une rue du même nom, la plus peuplée d’abord', () => {
+  const f = (label, postcode, population) => ({ properties: { label, city: label, postcode, population, type: 'municipality', context: '' }, geometry: { coordinates: [2, 48] } });
+  const list = [f('Saint-Ouen', '41100', 3000), f('Saint-Ouen-sur-Seine', '93400', 51000), f('Valenciennes', '59300', 43000), f('Valence', '26000', 64000)];
+  assert.deepEqual(pickCities('saint ouen', list).map((p) => p.zip), ['93400', '41100']);
+  assert.deepEqual(pickCities('Valence', list).map((p) => p.zip), ['26000']);
+  assert.deepEqual(pickCities('rue des lilas', list), []);
+});
+test('un resto certifié ne compte pas aussi dans « Viande certifiée »', () => {
+  const quick = mergeAll({ argml: [at('Quick')], supplied: [at('Quick', { certs: [{ name: 'Mosquée de Lyon' }] })] }, at('c'));
+  assert.deepEqual(countKinds(quick), { argml: 1 });
+});
+test('une faute dans le nom ne crée pas de doublon à la même adresse', () => {
+  const spot = { address: '60 rue Jean-Baptiste Pigalle', zip: '75009', city: 'Paris' };
+  const osm = (name, more) => at(name, { ...spot, halal: 'yes', ...more });
+  assert.equal(mergeAll({ achahada: [at('Magnifiko Picolo', spot)], osm: [osm('Piccolo Magnifiko')] }, at('c')).length, 1);
+  assert.equal(mergeAll({ achahada: [at('Magnifiko Picolo', spot)], osm: [osm('Chez Ali')] }, at('c')).length, 2);
+  assert.equal(mergeAll({ achahada: [at('Magnifiko Picolo', spot)], osm: [osm('Piccolo Magnifiko', { address: '12 rue Pigalle' })] }, at('c')).length, 2);
 });

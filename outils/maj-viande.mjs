@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { readPage, isWebSite, matchesRule, dropBlocks, tagsOf, attribute } from './lire-page.mjs';
+import { fillAddresses } from '../osm.mjs';
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'donnees');
 const UA = 'carte-halal-locale/1.0';
@@ -204,6 +205,7 @@ async function main() {
     const old = JSON.parse(await readFile(path.join(DATA, 'viande-certifiee.json'), 'utf8')).items;
     out.push(...old.filter((r) => !r.id.startsWith('main-')));
   }
+  await fillAddresses(out); // adresse retrouvée d'après la position quand la fiche n'en a pas
   out.sort((a, b) => a.name.localeCompare(b.name));
   await writeFile(path.join(DATA, 'viande-certifiee.json'), JSON.stringify({ updated: today, items: out }, null, 1));
   console.log(out.length, 'restos avec un certificateur nommé', JSON.stringify(count));

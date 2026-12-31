@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { distanceKm } from './public/merge.js';
+import { pickCities, findRestos, closeNames } from './public/recherche.js';
 import { request, text, fetchOsm, fetchFrance } from './osm.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -89,7 +90,7 @@ function refreshFrance() {
 async function osm({ lat, lng, radius }) {
   france ||= await readFile(OSM_FILE, 'utf8').then(JSON.parse).catch(() => null);
   if (!france || Date.now() - france.at > WEEK) refreshFrance();
-  if (france) return { items: near(france.items, lat, lng, radius) };
+  if (france) return { items: near(france.items, lat, lng, radius), updated: new Date(france.at).toISOString().slice(0, 10) };
   // Tout premier lancement, sans fichier : on lit seulement la zone demandée.
   return { items: await cached(`osm:${lat.toFixed(3)},${lng.toFixed(3)},${radius}`, 60 * MIN, () => fetchOsm(`(around:${radius * 1000},${lat},${lng})`)) };
 }
@@ -143,10 +144,10 @@ async function overture({ lat, lng, radius }) {
   const all = await cached('overture', 24 * 60 * MIN, async () => {
     const raw = await readFile(path.join(ROOT, 'donnees', 'overture-halal.json'), 'utf8')
       .catch(() => { throw new HttpError(503, 'Le fichier Overture manque. Lance outils/maj-overture.py pour le créer.'); });
-    const { items } = JSON.parse(raw);
-    return items.map((r) => ({ ...r, id: `overture-${r.id}`, address: r.address || '', zip: r.zip || '', city: r.city || '' }));
+    const { items, release } = JSON.parse(raw);
+    return { updated: String(release || '').slice(0, 10), items: items.map((r) => ({ ...r, id: `overture-${r.id}`, address: r.address || '', zip: r.zip || '', city: r.city || '' })) };
   });
-  return { items: near(all, lat, lng, radius) };
+  return { items: near(all.items, lat, lng, radius), updated: all.updated };
 }
 
 // Restos qui achètent de la viande certifiée sans être eux-mêmes agréés :
@@ -156,9 +157,9 @@ async function supplied({ lat, lng, radius }) {
     const read = (f) => readFile(path.join(ROOT, 'donnees', f), 'utf8').then(JSON.parse);
     const sites = await read('viande-certifiee.json').catch((e) => { if (e.code === 'ENOENT') return { items: [] }; throw e; });
     const signals = await read('signalements.json').catch((e) => { if (e.code === 'ENOENT') return []; throw e; });
-    return [...signals, ...sites.items.map((r) => ({ ...r, id: `site-${r.id}` }))];
+    return { updated: sites.updated, items: [...signals, ...sites.items.map((r) => ({ ...r, id: `site-${r.id}` }))] };
   });
-  return { items: near(all, lat, lng, radius) };
+  return { items: near(all.items, lat, lng, radius), updated: all.updated };
 }
 
 // ---------- mes restos ----------
@@ -185,6 +186,16 @@ async function geocode(q, limit = 5) {
     lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0],
   }));
 }
+// Lieu tapé dans la recherche. Sans chiffre, on cherche d'abord une ville, la plus peuplée en tête :
+// sinon « Saint-Ouen » tombe sur une rue de la Manche.
+async function places(q) {
+  if (!/\d/.test(q)) {
+    const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, type: 'municipality', limit: 20 })}`);
+    const cities = pickCities(q, data.features || []);
+    if (cities.length) return cities;
+  }
+  return geocode(q);
+}
 async function addMine(body) {
   const clip = (v, n) => String(v ?? '').trim().slice(0, n);
   const name = clip(body.name, 120), address = clip(body.address, 200);
@@ -207,6 +218,34 @@ class HttpError extends Error { constructor(status, message) { super(message); t
 const SOURCES = { avs, argml, achahada, assalam, supplied, osm, overture, withdrawn, mine: async (p) => ({ items: near(await readMine(), p.lat, p.lng, p.radius) }) };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
+// Un resto cherché par son nom, partout en France. Achahada et la Mosquée de Lyon ne le permettent pas :
+// la page va lire leurs listes autour des adresses trouvées.
+const EVERYWHERE = { lat: 46.6, lng: 2.4, radius: 25_000 };
+async function searchByName(q, from) {
+  const names = ['avs', 'assalam', 'mine', 'supplied', 'osm', 'overture'];
+  const lists = {}, missing = [];
+  await Promise.all(names.map(async (s) => {
+    try { lists[s] = (await SOURCES[s](EVERYWHERE)).items; }
+    catch (e) { console.error(`[recherche, ${s}]`, e.message); missing.push(s); }
+  }));
+  if (missing.length === names.length) throw new HttpError(502, 'La recherche ne répond pas.');
+  const found = findRestos(q, lists, (r) => distanceKm(r, from));
+  return { ...found, missing, close: found.best ? [] : closeNames(q, Object.values(lists).flat()) };
+}
+
+// Page d'erreur pour un navigateur ; les appels de l'appli reçoivent toujours du JSON.
+const escape = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const ERRORS = {
+  404: ['Introuvable', 'Cette page n’existe pas', 'L’adresse est peut-être mal écrite, ou la page a changé de place. Tu peux chercher directement ce que tu voulais.'],
+  500: ['En panne', 'Quelque chose a cassé', 'L’erreur vient de l’appli, pas de toi. Recharge la page. Si ça continue, ferme la fenêtre noire du serveur et relance lancer.cmd.'],
+};
+async function errorPage(status) {
+  const [stamp, title, message] = ERRORS[status] || ERRORS[500];
+  const html = await readFile(path.join(ROOT, 'pages', 'erreur.html'), 'utf8');
+  const values = { stamp, title, message };
+  return html.replace(/\{\{(\w+)\}\}/g, (_, k) => escape(values[k] ?? ''));
+}
+
 async function readBody(req) {
   let raw = '';
   for await (const chunk of req) { raw += chunk; if (raw.length > 20_000) throw new HttpError(413, 'Message trop long.'); }
@@ -228,7 +267,13 @@ async function route(req, url) {
   }
   if (p === '/api/geocode') {
     const q = (url.searchParams.get('q') || '').trim().slice(0, 200);
-    return q.length < 3 ? [] : geocode(q);
+    return q.length < 3 ? [] : places(q);
+  }
+  if (p === '/api/search') {
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 100);
+    const [lat, lng] = ['lat', 'lng'].map((k) => Number(url.searchParams.get(k) || NaN));
+    if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw new HttpError(400, 'Zone invalide.');
+    return q.length < 2 ? { bySource: {}, best: 0, more: false, missing: [], close: [] } : searchByName(q, { lat, lng });
   }
   if (p.startsWith('/api/source/')) {
     const name = p.slice('/api/source/'.length);
@@ -253,13 +298,20 @@ http.createServer(async (req, res) => {
     if (![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) throw new HttpError(403, 'Hôte refusé.');
     const url = new URL(req.url, `http://${req.headers.host}`);
     if (url.pathname.startsWith('/api/')) return json(200, await route(req, url));
-    const file = path.normalize(path.join(PUBLIC, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname)));
+    let name;
+    try { name = decodeURIComponent(url.pathname); } catch { throw new HttpError(404, 'Page introuvable.'); }
+    const file = path.normalize(path.join(PUBLIC, name === '/' ? 'index.html' : name));
     if (!file.startsWith(PUBLIC + path.sep)) throw new HttpError(404, 'Page introuvable.');
     const data = await readFile(file).catch(() => { throw new HttpError(404, 'Page introuvable.'); });
     res.writeHead(200, { 'Content-Type': `${TYPES[path.extname(file)] || 'application/octet-stream'}; charset=utf-8`, 'Cache-Control': 'no-cache' });
     res.end(data);
   } catch (e) {
     if (!e.status) console.error(e);
+    const status = e.status || 500;
+    if ((status === 404 || status >= 500) && !req.url.startsWith('/api/') && /text\/html/.test(req.headers.accept || '')) {
+      const html = await errorPage(status).catch(() => null);
+      if (html) { res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(html); }
+    }
     json(e.status || 500, { error: e.status ? e.message : 'Erreur du serveur.' });
   }
 }).listen(PORT, '127.0.0.1', () => console.log(`Carte prête : http://localhost:${PORT}`));

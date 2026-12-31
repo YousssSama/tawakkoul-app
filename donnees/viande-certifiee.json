@@ -4,9 +4,9 @@
   {
    "id": "osm-node-7120309365",
    "name": "Asian House",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "2 Place des Nations Unies",
+   "zip": "69800",
+   "city": "Saint-Priest",
    "lat": 45.6941392,
    "lng": 4.9405338,
    "phone": "+33 4 78 40 75 42",
@@ -18,14 +18,15 @@
      "url": "https://asian-house.fr/"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-12176637908",
    "name": "Asian House",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "11 Cours Victor Hugo",
+   "zip": "42000",
+   "city": "Saint-Étienne",
    "lat": 45.4335857,
    "lng": 4.388212,
    "phone": "+33 4 81 64 04 75",
@@ -37,7 +38,8 @@
      "url": "https://asian-house.fr/"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "main-Asian House Villeurbanne",
@@ -61,9 +63,9 @@
   {
    "id": "osm-node-9613210839",
    "name": "Baba Cheese Naan",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "12 Place Saint Exupery",
+   "zip": "91700",
+   "city": "Sainte-Geneviève-des-Bois",
    "lat": 48.6382975,
    "lng": 2.3320574,
    "phone": "+33169512486",
@@ -75,7 +77,8 @@
      "url": "https://www.babacheesenaan.com/"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1488983407",
@@ -99,9 +102,9 @@
   {
    "id": "osm-node-13891524106",
    "name": "Big Smash",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "38 Avenue Bernard Maris",
+   "zip": "31400",
+   "city": "Toulouse",
    "lat": 43.571342,
    "lng": 1.4786679,
    "phone": "",
@@ -118,14 +121,15 @@
      "url": "https://www.bigsmash.fr/"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2869388464",
    "name": "Dragon Wok",
    "address": "108 Avenue de Flandre",
-   "zip": "",
-   "city": "",
+   "zip": "75019",
+   "city": "Paris",
    "lat": 48.8912644,
    "lng": 2.378434,
    "phone": "",
@@ -142,9 +146,9 @@
   {
    "id": "osm-node-4056051984",
    "name": "Greed",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "43 Rue Michelet",
+   "zip": "42000",
+   "city": "Saint-Étienne",
    "lat": 45.4317672,
    "lng": 4.3906122,
    "phone": "+33 4 77 25 36 09",
@@ -156,14 +160,15 @@
      "url": "https://greed-smashandchicken.netlify.app/"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-6765957596",
    "name": "Lart’isan Burger",
    "address": "154 Cours Tolstoï",
-   "zip": "",
-   "city": "",
+   "zip": "69100",
+   "city": "Villeurbanne",
    "lat": 45.7604081,
    "lng": 4.8864166,
    "phone": "+33 9 86 46 37 26",
@@ -180,9 +185,9 @@
   {
    "id": "osm-node-4978050743",
    "name": "Le Fils du Boucher",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "3bis Route de Montussan",
+   "zip": "33450",
+   "city": "Saint-Sulpice-et-Cameyrac",
    "lat": 44.9120528,
    "lng": -0.3951405,
    "phone": "",
@@ -199,7 +204,8 @@
      "url": "https://lefilsduboucher.fr/pages/nos-certifications"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "overture-4d5e3c00-04d8-4312-ac9c-3259aa54ebc5",
@@ -266,9 +272,9 @@
   {
    "id": "osm-node-14125851641",
    "name": "Noo Wok",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "96 Rue de la Fraternité",
+   "zip": "93170",
+   "city": "Bagnolet",
    "lat": 48.8585647,
    "lng": 2.4233343,
    "phone": "",
@@ -280,7 +286,8 @@
      "url": "https://noowok93.fr/"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "main-Oma Beaurepaire",
@@ -442,9 +449,9 @@
   {
    "id": "osm-node-286285856",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "11 Allée Louis Vincent",
+   "zip": "53000",
+   "city": "Laval",
    "lat": 48.0689355,
    "lng": -0.7934913,
    "phone": "",
@@ -456,14 +463,15 @@
      "url": "https://www.quick.fr/restaurants/laval"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-343427213",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "19 Avenue du Général Bonaparte",
+   "zip": "51100",
+   "city": "Reims",
    "lat": 49.2274905,
    "lng": 4.0132444,
    "phone": "",
@@ -475,7 +483,8 @@
      "url": "https://www.quick.fr/restaurants/reims-chateau-d-eau"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-428620763",
@@ -518,9 +527,9 @@
   {
    "id": "osm-node-549761395",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "Avenue Robert Schuman",
+   "zip": "78500",
+   "city": "Sartrouville",
    "lat": 48.948589,
    "lng": 2.1971304,
    "phone": "",
@@ -532,14 +541,15 @@
      "url": "https://www.quick.fr/restaurants/sartrouville"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-677981959",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "25 Boulevard de Sébastopol",
+   "zip": "75001",
+   "city": "Paris",
    "lat": 48.8602015,
    "lng": 2.3488661,
    "phone": "",
@@ -551,14 +561,15 @@
      "url": "https://www.quick.fr/restaurants/paris-sebastopol"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-759073715",
    "name": "Quick",
    "address": "",
-   "zip": "",
-   "city": "",
+   "zip": "59155",
+   "city": "Faches-Thumesnil",
    "lat": 50.580469,
    "lng": 3.0834155,
    "phone": "+33 3 74 87 01 08",
@@ -570,14 +581,15 @@
      "url": "https://www.quick.fr/restaurants/faches-thumesnil"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-760473010",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "255 ccal ROSNY 2",
+   "zip": "93110",
+   "city": "Rosny-sous-Bois",
    "lat": 48.8828599,
    "lng": 2.4775708,
    "phone": "",
@@ -589,14 +601,15 @@
      "url": "https://www.quick.fr/restaurants/rosny-cc"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-766098493",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "3 Boulevard de Cluny",
+   "zip": "43000",
+   "city": "Le Puy-en-Velay",
    "lat": 45.0482734,
    "lng": 3.8923199,
    "phone": "",
@@ -608,14 +621,15 @@
      "url": "https://www.quick.fr/restaurants/le-puy-en-velay"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-784307559",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "3 Rue de Compiègne",
+   "zip": "75010",
+   "city": "Paris",
    "lat": 48.8801006,
    "lng": 2.3534566,
    "phone": "",
@@ -627,14 +641,15 @@
      "url": "https://www.quick.fr/restaurants/paris-gare-du-nord"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-835721269",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "35 Place du Maréchal Leclerc",
+   "zip": "86000",
+   "city": "Poitiers",
    "lat": 46.5799279,
    "lng": 0.3398759,
    "phone": "",
@@ -646,14 +661,15 @@
      "url": "https://www.quick.fr/restaurants/poitiers-cv"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-928176867",
    "name": "Quick",
    "address": "4 Boulevard Gambetta",
-   "zip": "",
-   "city": "",
+   "zip": "59100",
+   "city": "Roubaix",
    "lat": 50.6910166,
    "lng": 3.1800915,
    "phone": "+33 3 20 73 38 42",
@@ -670,9 +686,9 @@
   {
    "id": "osm-node-1027301085",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "Forum de Coignières",
+   "zip": "78310",
+   "city": "Coignières",
    "lat": 48.756511,
    "lng": 1.9384462,
    "phone": "",
@@ -684,7 +700,8 @@
      "url": "https://www.quick.fr/restaurants/coignieres"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1030117396",
@@ -708,9 +725,9 @@
   {
    "id": "osm-node-1180738772",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "62 Rue de la République",
+   "zip": "93200",
+   "city": "Saint-Denis",
    "lat": 48.936804,
    "lng": 2.35277,
    "phone": "",
@@ -722,7 +739,8 @@
      "url": "https://www.quick.fr/restaurants/saint-denis-cv"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1234595352",
@@ -746,9 +764,9 @@
   {
    "id": "osm-node-1284060339",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "22 Allées Jean Jaurès",
+   "zip": "31000",
+   "city": "Toulouse",
    "lat": 43.6058004,
    "lng": 1.4494074,
    "phone": "+33 5 64 00 00 46",
@@ -760,14 +778,15 @@
      "url": "https://www.quick.fr/restaurants/toulouse-jean-jaures"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1455725415",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "170c Avenue Jean Moulin",
+   "zip": "84500",
+   "city": "Bollène",
    "lat": 44.3248975,
    "lng": 4.7414912,
    "phone": "",
@@ -779,14 +798,15 @@
      "url": "https://www.quick.fr/restaurants/bollene"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1469291689",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "10 Rue Yvonne Jean-Haffen",
+   "zip": "35000",
+   "city": "Rennes",
    "lat": 48.1064796,
    "lng": -1.6757406,
    "phone": "",
@@ -798,14 +818,15 @@
      "url": "https://www.quick.fr/restaurants/rennes-centre-ville"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1627459975",
    "name": "Quick",
    "address": "4 Avenue Foch",
-   "zip": "",
-   "city": "",
+   "zip": "54000",
+   "city": "Nancy",
    "lat": 48.6895269,
    "lng": 6.1761692,
    "phone": "+33 3 83 21 79 87",
@@ -823,8 +844,8 @@
    "id": "osm-node-1658344853",
    "name": "Quick",
    "address": "",
-   "zip": "",
-   "city": "",
+   "zip": "57790",
+   "city": "Hattigny",
    "lat": 48.6213718,
    "lng": 6.9839784,
    "phone": "",
@@ -836,14 +857,15 @@
      "url": "https://www.quick.fr/restaurants/center-parcs-moselle"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1943319548",
    "name": "Quick",
    "address": "62 Rue Roland Garros",
    "zip": "31700",
-   "city": "",
+   "city": "Blagnac",
    "lat": 43.6444981,
    "lng": 1.3667307,
    "phone": "",
@@ -860,9 +882,9 @@
   {
    "id": "osm-node-1947350871",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "59 Avenue Chabaud Latour",
+   "zip": "25200",
+   "city": "Montbéliard",
    "lat": 47.5092513,
    "lng": 6.809866,
    "phone": "",
@@ -874,7 +896,8 @@
      "url": "https://www.quick.fr/restaurants/montbeliard"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-1979030602",
@@ -917,9 +940,9 @@
   {
    "id": "osm-node-2299768709",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "Bretelle entree sud",
+   "zip": "13014",
+   "city": "Marseille",
    "lat": 43.3297796,
    "lng": 5.3993911,
    "phone": "",
@@ -931,12 +954,13 @@
      "url": "https://www.quick.fr/restaurants/marseille-le-merlan"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2299895366",
    "name": "Quick",
-   "address": "",
+   "address": "Le Haut de Gally",
    "zip": "93600",
    "city": "Aulnay-sous-Bois",
    "lat": 48.9565641,
@@ -950,14 +974,15 @@
      "url": "https://www.quick.fr/restaurants/aulnay-cc"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2299941625",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "267 Route de Genas",
+   "zip": "69100",
+   "city": "Villeurbanne",
    "lat": 45.7508645,
    "lng": 4.9103848,
    "phone": "",
@@ -969,14 +994,15 @@
      "url": "https://www.quick.fr/restaurants/villeurbanne-route-de-genas"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2301631993",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "42 avenue des Etats-Unis",
+   "zip": "63000",
+   "city": "Clermont-Ferrand",
    "lat": 45.7780858,
    "lng": 3.0815849,
    "phone": "",
@@ -988,14 +1014,15 @@
      "url": "https://www.quick.fr/restaurants/clermont-ferrand"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2301643227",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "2 Centre Commercial Chelles 2",
+   "zip": "77500",
+   "city": "Chelles",
    "lat": 48.8775196,
    "lng": 2.61414,
    "phone": "+33 1 83 15 00 01",
@@ -1007,12 +1034,13 @@
      "url": "https://www.quick.fr/restaurants/chelles"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2301673907",
    "name": "Quick",
-   "address": "",
+   "address": "8 Ccal des Beaudottes",
    "zip": "93600",
    "city": "Sevran",
    "lat": 48.9494555,
@@ -1026,14 +1054,15 @@
      "url": "https://www.quick.fr/restaurants/beausevran"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2301683637",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "55 Boulevard Rouget de Lisle",
+   "zip": "93100",
+   "city": "Montreuil",
    "lat": 48.8585331,
    "lng": 2.4374221,
    "phone": "",
@@ -1045,14 +1074,15 @@
      "url": "https://www.quick.fr/restaurants/montreuil"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2301688102",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "1 rue du Clocher",
+   "zip": "87000",
+   "city": "Limoges",
    "lat": 45.831005,
    "lng": 1.2590687,
    "phone": "",
@@ -1064,14 +1094,15 @@
      "url": "https://www.quick.fr/restaurants/limoges-jean-jaures"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-2304213368",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "Autoroute Aire de Toul Chaudeney",
+   "zip": "54200",
+   "city": "Chaudeney-sur-Moselle",
    "lat": 48.661466,
    "lng": 5.9082675,
    "phone": "",
@@ -1083,14 +1114,15 @@
      "url": "https://www.quick.fr/restaurants/toul-dommartin-a31"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-3634114925",
    "name": "Quick",
    "address": "",
-   "zip": "",
-   "city": "",
+   "zip": "13015",
+   "city": "Marseille",
    "lat": 43.3635584,
    "lng": 5.3488163,
    "phone": "",
@@ -1102,14 +1134,15 @@
      "url": "https://www.quick.fr/restaurants/marseille-grand-littoral"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-3835982314",
    "name": "Quick",
    "address": "",
-   "zip": "",
-   "city": "",
+   "zip": "13730",
+   "city": "Saint-Victoret",
    "lat": 43.4175095,
    "lng": 5.2291226,
    "phone": "",
@@ -1121,14 +1154,15 @@
      "url": "https://www.quick.fr/restaurants/marignane-saint-victoret"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-4077174884",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "58bis Avenue Jean Médecin",
+   "zip": "06000",
+   "city": "Nice",
    "lat": 43.7047057,
    "lng": 7.265633,
    "phone": "+33 4 84 72 01 46",
@@ -1140,14 +1174,15 @@
      "url": "https://www.quick.fr/restaurants/nice-medecin"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-4400170253",
    "name": "Quick",
    "address": "2 Avenue Edmond Esmonin",
-   "zip": "",
-   "city": "",
+   "zip": "38130",
+   "city": "Échirolles",
    "lat": 45.1596689,
    "lng": 5.7215247,
    "phone": "",
@@ -1164,9 +1199,9 @@
   {
    "id": "osm-node-4596867490",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "185 Avenue Paul Vaillant-Couturier",
+   "zip": "93120",
+   "city": "La Courneuve",
    "lat": 48.9274875,
    "lng": 2.4171962,
    "phone": "",
@@ -1178,14 +1213,15 @@
      "url": "https://www.quick.fr/restaurants/la-courneuve-2"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-4954891333",
    "name": "Quick",
    "address": "27 Boulevard des Italiens",
-   "zip": "",
-   "city": "",
+   "zip": "75002",
+   "city": "Paris",
    "lat": 48.8709807,
    "lng": 2.3353503,
    "phone": "",
@@ -1202,9 +1238,9 @@
   {
    "id": "osm-node-4994562467",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "7 Place Edouard Bouillière",
+   "zip": "31100",
+   "city": "Toulouse",
    "lat": 43.569888,
    "lng": 1.3936597,
    "phone": "",
@@ -1216,14 +1252,15 @@
      "url": "https://www.quick.fr/restaurants/toulouse-mirail"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-5323865984",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "960 Chemin de l’Avelanede",
+   "zip": "13400",
+   "city": "Aubagne",
    "lat": 43.2937766,
    "lng": 5.5909461,
    "phone": "+33 4 42 82 25 17",
@@ -1235,14 +1272,15 @@
      "url": "https://www.quick.fr/restaurants/aubagne-route-de-gemenos"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-6517896481",
    "name": "Quick",
    "address": "4 Rue Rose Bertin",
-   "zip": "",
-   "city": "",
+   "zip": "80100",
+   "city": "Abbeville",
    "lat": 50.0979249,
    "lng": 1.8662158,
    "phone": "+33 3 67 64 00 51",
@@ -1297,9 +1335,9 @@
   {
    "id": "osm-node-7499087325",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "21 Rue Neuve",
+   "zip": "69001",
+   "city": "Lyon",
    "lat": 45.7654066,
    "lng": 4.836136,
    "phone": "+33484720274",
@@ -1311,7 +1349,8 @@
      "url": "https://www.quick.fr/restaurants/lyon-republique"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-7885211359",
@@ -1335,9 +1374,9 @@
   {
    "id": "osm-node-9101742778",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "2 Rue de Sarre",
+   "zip": "57070",
+   "city": "Metz",
    "lat": 49.1183529,
    "lng": 6.2308424,
    "phone": "+33 3 74 93 00 02",
@@ -1349,7 +1388,8 @@
      "url": "https://www.quick.fr/restaurants/metz-borny"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-9625988776",
@@ -1374,8 +1414,8 @@
    "id": "osm-node-9730590923",
    "name": "Quick",
    "address": "",
-   "zip": "",
-   "city": "",
+   "zip": "27130",
+   "city": "Pullay",
    "lat": 48.7279679,
    "lng": 0.8399874,
    "phone": "",
@@ -1387,7 +1427,8 @@
      "url": "https://www.quick.fr/restaurants/center-parcs-normandie-bois-francs"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-10916572743",
@@ -1430,9 +1471,9 @@
   {
    "id": "osm-node-10992666071",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "11 Allée du Trident",
+   "zip": "13800",
+   "city": "Istres",
    "lat": 43.4990007,
    "lng": 4.9797606,
    "phone": "",
@@ -1444,14 +1485,15 @@
      "url": "https://www.quick.fr/restaurants/istres"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-10998039558",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "226 Boulevard d'Alsace-lorraine",
+   "zip": "93110",
+   "city": "Rosny-sous-Bois",
    "lat": 48.8823447,
    "lng": 2.4934626,
    "phone": "",
@@ -1463,14 +1505,15 @@
      "url": "https://www.quick.fr/restaurants/rosny-di-2"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-11207825619",
    "name": "Quick",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "5 Rue Paul Montrochet",
+   "zip": "69002",
+   "city": "Lyon",
    "lat": 45.7413566,
    "lng": 4.8161267,
    "phone": "",
@@ -1482,14 +1525,15 @@
      "url": "https://www.quick.fr/restaurants/lyon-confluence"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-11224218237",
    "name": "Quick",
    "address": "Rond-Point Georges Pompidou",
-   "zip": "",
-   "city": "",
+   "zip": "62000",
+   "city": "Arras",
    "lat": 50.3031364,
    "lng": 2.7266666,
    "phone": "+33 3 74 89 00 49",
@@ -1526,8 +1570,8 @@
    "id": "osm-node-11939332954",
    "name": "Quick",
    "address": "",
-   "zip": "",
-   "city": "",
+   "zip": "80080",
+   "city": "Amiens",
    "lat": 49.9228593,
    "lng": 2.306475,
    "phone": "",
@@ -1539,7 +1583,8 @@
      "url": "https://www.quick.fr/restaurants/amiens-nord"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "overture-dc120dda-cb28-469c-b823-077d5cd729d2",
@@ -1565,7 +1610,7 @@
    "name": "Suprême Pizza",
    "address": "14 Rue de l'Église",
    "zip": "92000",
-   "city": "",
+   "city": "Nanterre",
    "lat": 48.8905151,
    "lng": 2.1967823,
    "phone": "+33147242424",
@@ -1606,9 +1651,9 @@
   {
    "id": "osm-node-4533853303",
    "name": "Tandoori Kitchen 786",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "109 Avenue Aristide Briand",
+   "zip": "94230",
+   "city": "Cachan",
    "lat": 48.7948386,
    "lng": 2.3215793,
    "phone": "+33 6 27 16 88 93",
@@ -1620,14 +1665,15 @@
      "url": "https://tandoorikitchen786.fr/fr"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   },
   {
    "id": "osm-node-4239161090",
    "name": "The Garden",
-   "address": "",
-   "zip": "",
-   "city": "",
+   "address": "5 Boulevard Adolphe Billault",
+   "zip": "44200",
+   "city": "Nantes",
    "lat": 47.2014148,
    "lng": -1.5464408,
    "phone": "+33 7 88 40 72 87",
@@ -1639,7 +1685,8 @@
      "url": "https://brunchthegarden-nantes.fr/"
     }
    ],
-   "checked": "2026-12-31"
+   "checked": "2026-12-31",
+   "guessed": true
   }
  ]
 }

@@ -16,7 +16,7 @@
     <header class="top">
       <h1>Mes restos halal</h1>
       <div class="tools">
-        <button type="button" id="about-open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="m8.5 12 2.5 2.3 4.5-4.6"/></svg>Labels</button>
+        <button type="button" id="certs-open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="m8.5 12 2.5 2.3 4.5-4.6"/></svg>Certifications</button>
         <button type="button" id="add-open" aria-label="Ajouter un resto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
       </div>
     </header>
@@ -45,48 +45,15 @@
     <ul id="notices" class="notices"></ul>
     <section id="empty" class="empty" hidden></section>
     <ol id="list" class="list"></ol>
-  </main>
 
-  <div class="mapwrap">
-    <div id="map" role="region" aria-label="Carte des restos"></div>
-    <button type="button" id="here" class="btn main here" hidden>Chercher dans cette zone</button>
-    <section id="card" class="card" aria-label="Resto choisi sur la carte" hidden></section>
-  </div>
-
-  <nav id="views" class="views" aria-label="Affichage">
-    <a href="#liste"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste</a>
-    <a href="#carte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 2.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg>Carte</a>
-  </nav>
-
-  <dialog id="about" aria-labelledby="about-title">
-    <header>
-      <h2 id="about-title">Comprendre les labels</h2>
-      <button type="button" class="close" id="about-close" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </header>
-    <section>
-      <h3>Avec tampon : le resto est agréé</h3>
-      <p class="intro">Il figure sur la liste officielle de l’organisme.</p>
+    <section id="certs" class="certs" aria-labelledby="certs-title">
+      <button type="button" id="certs-back" class="link back">Retour aux restos</button>
+      <h2 id="certs-title" tabindex="-1">Certifications</h2>
+      <p class="intro">Ce que chaque organisme dit contrôler, relevé sur son site le 31/12/2026. Ouvre un nom pour voir ses critères.</p>
+      <div id="certs-list"></div>
+      <h3>Les restos sans tampon</h3>
       <ul class="labels">
-        <li id="about-avs">
-          <span class="stamp" style="--c: var(--avs)" aria-hidden="true"><span>AVS</span><span>agréé</span></span>
-          <div><strong>AVS</strong><p>Refuse tout étourdissement des animaux, volailles comprises.</p><a href="https://avs.fr/en/about-avs/" target="_blank" rel="noopener">Lire leurs critères</a></div>
-        </li>
-        <li id="about-achahada">
-          <span class="stamp" style="--c: var(--achahada)" aria-hidden="true"><span>Achahada</span><span>agréé</span></span>
-          <div><strong>Achahada</strong><p>Refuse l’étourdissement des volailles, par électronarcose ou électrochoc.</p><a href="https://achahada.com/sacrifice/" target="_blank" rel="noopener">Lire leurs critères</a></div>
-        </li>
-        <li id="about-argml">
-          <span class="stamp" style="--c: var(--argml)" aria-hidden="true"><span>Mosquée</span><span>de Lyon</span></span>
-          <div><strong>Mosquée de Lyon (ARGML)</strong><p>Accepte l’électronarcose des volailles si l’animal reste vivant. Sacrifice à la main.</p><a href="https://argml.com/certification-halal/viandes/electronarcose/" target="_blank" rel="noopener">Lire leurs critères</a></div>
-        </li>
-        <li id="about-assalam">
-          <span class="stamp" style="--c: var(--assalam)" aria-hidden="true"><span>Assalam</span><span>Tomblaine</span></span>
-          <div><strong>Assalam Tomblaine</strong><p>Mosquée de Tomblaine, autour de Nancy seulement. Refuse tout étourdissement avant et après la saignée, et annonce un contrôle quotidien des restos.</p><a href="https://mosqueetomblaine.fr/certification-halal/" target="_blank" rel="noopener">Lire leurs critères</a></div>
-        </li>
-      </ul>
-      <h3>Sans tampon : le resto n’est pas agréé</h3>
-      <ul class="labels">
-        <li id="about-supplied">
+        <li id="certif-supplied">
           <span class="tag" style="--c: var(--supplied)" aria-hidden="true"><span>Viande</span><b>AVS</b></span>
           <div><strong>Viande certifiée</strong><p>Le resto dit acheter de la viande certifiée, mais aucun organisme ne contrôle le resto lui-même. Ouvre la fiche pour lire sa phrase exacte.</p></div>
         </li>
@@ -106,6 +73,31 @@
       <h3>D’où viennent les restos, et de quand</h3>
       <dl id="origins"></dl>
     </section>
+  </main>
+
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Carte des restos"></div>
+    <button type="button" id="here" class="btn main here" hidden>Chercher dans cette zone</button>
+    <section id="card" class="card" aria-label="Resto choisi sur la carte" hidden></section>
+  </div>
+
+  <nav id="views" class="views" aria-label="Affichage">
+    <a href="#liste"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste</a>
+    <a href="#carte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 2.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg>Carte</a>
+    <a href="#certifications"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="m8.5 12 2.5 2.3 4.5-4.6"/></svg>Certifications</a>
+  </nav>
+
+  <dialog id="photo" aria-labelledby="photo-title">
+    <header>
+      <h2 id="photo-title"></h2>
+      <button type="button" class="close" id="photo-close" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div id="photo-view"></div>
+    <footer>
+      <p id="photo-credit"></p>
+      <button type="button" class="btn square" id="photo-prev" aria-label="Photo précédente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+      <button type="button" class="btn square" id="photo-next" aria-label="Photo suivante"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    </footer>
   </dialog>
 
   <dialog id="add" aria-labelledby="add-title">
@@ -120,6 +112,8 @@
           <option value="achahada">Certificat Achahada vu sur place</option>
           <option value="argml">Certificat Mosquée de Lyon vu sur place</option>
           <option value="assalam">Certificat Assalam vu sur place</option>
+          <option value="halalservices">Certificat Halal Services vu sur place</option>
+          <option value="alajna">Certificat Alajna vu sur place</option>
           <option value="viande">Dit acheter de la viande certifiée</option>
           <option value="tawakkoul">Trouvé sur Tawakkoul</option>
           <option value="autre">Autre certificat</option>

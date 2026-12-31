@@ -95,6 +95,23 @@ export function matchesRule(rule, pathname) {
   return last === null || (pathname.length - last.length >= at && pathname.endsWith(last));
 }
 
+// Respecte robots.txt : règles du groupe « * »
+export async function allowedBy(origin) {
+  let rules = [];
+  try {
+    const { body } = await readPage(`${origin}/robots.txt`);
+    let mine = false, reading = false;
+    for (const line of body.split(/\r?\n/)) {
+      const [, k, v] = line.match(/^\s*([a-z-]+)\s*:\s*([^#]*)/i) || [];
+      if (!k) continue;
+      if (/^user-agent$/i.test(k)) { mine = (reading ? false : mine) || v.trim() === '*'; reading = false; }
+      else { reading = true; if (mine && /^disallow$/i.test(k) && v.trim()) rules.push(v.trim().slice(0, 500)); }
+    }
+  } catch { /* pas de robots.txt lisible : rien d'interdit */ }
+  rules = rules.slice(0, 1000);
+  return (p) => !rules.some((r) => matchesRule(r, p.slice(0, 2000)));
+}
+
 // Enlève les commentaires, scripts et styles en un seul passage, même si une balise n'est jamais fermée.
 export function dropBlocks(html) {
   const opening = /<!--|<(script|style|noscript|svg)\b/gi;

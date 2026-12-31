@@ -7,15 +7,15 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { readPage, isWebSite, matchesRule, dropBlocks, tagsOf, attribute } from './lire-page.mjs';
+import { readPage, isWebSite, allowedBy, dropBlocks, tagsOf, attribute } from './lire-page.mjs';
 import { fillAddresses } from '../osm.mjs';
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'donnees');
 const UA = 'carte-halal-locale/1.0';
 const PARALLEL = 40; // sites différents lus en même temps ; un même site est toujours lu page après page
 const MAX_PER_HOST = 60;
-// Plateformes : la page ne parle pas au nom du resto, ou demande une connexion.
-const SKIP = /(^|\.)(instagram|facebook|tiktok|snapchat|ubereats|deliveroo|just-eat|google|goo|g|tripadvisor|thefork|lafourchette|linktr|order|youtube|wa|bestofhalal|pagesjaunes|twitter|x)\.[a-z.]+$/i;
+// Plateformes et annuaires : la page ne parle pas au nom du resto, ou demande une connexion.
+export const SKIP = /(^|\.)(instagram|facebook|tiktok|snapchat|ubereats|deliveroo|just-eat|google|goo|g|tripadvisor|thefork|lafourchette|linktr|order|youtube|wa|bestofhalal|mon-resto-halal|grandest-halal|restaurantguru|pagesjaunes|twitter|x)\.[a-z.]+$/i;
 
 const MEAT = /halal|viande|certifi|agré|poulet|b(?:oe|œ)uf|volaille|abatt|label/i;
 const CERTS = [
@@ -23,6 +23,8 @@ const CERTS = [
   ['Achahada', /\ba[cs]?chahada\b|\bashahada\b/gi],
   ['Mosquée de Lyon', /\bARGML\b|mosqu[ée]e de lyon/gi],
   ['Assalam Tomblaine', /mosqu[ée]e (?:assalam )?de tomblaine/gi],
+  ['Halal Services', /\b(?:european )?halal[ -]services\b/gi, true],
+  ['Alajna', /\bal[ -]?l?ajna\b/gi, true],
   ['HMC', /\bHMC\b/g, true],
   ['HAC', /\bHAC\b/g, true],
   ['EHT', /\bEHT\b/g, true],
@@ -60,23 +62,6 @@ export const toText = (html) => {
     .replace(/&([a-z])(acute|grave|circ|uml|cedil);/gi, (_, l, a) => (l + ACCENTS[a.toLowerCase()]).normalize('NFC'))
     .replace(/&(\w+);/g, (m, n) => ENT[n] ?? m).replace(/\s+/g, ' ');
 };
-
-// Respecte robots.txt : règles du groupe « * »
-async function allowedBy(origin) {
-  let rules = [];
-  try {
-    const { body } = await readPage(`${origin}/robots.txt`);
-    let mine = false, reading = false;
-    for (const line of body.split(/\r?\n/)) {
-      const [, k, v] = line.match(/^\s*([a-z-]+)\s*:\s*([^#]*)/i) || [];
-      if (!k) continue;
-      if (/^user-agent$/i.test(k)) { mine = (reading ? false : mine) || v.trim() === '*'; reading = false; }
-      else { reading = true; if (mine && /^disallow$/i.test(k) && v.trim()) rules.push(v.trim().slice(0, 500)); }
-    }
-  } catch { /* pas de robots.txt lisible : rien d'interdit */ }
-  rules = rules.slice(0, 1000);
-  return (p) => !rules.some((r) => matchesRule(r, p.slice(0, 2000)));
-}
 
 // Au plus deux pages du même site qui peuvent parler du label, les plus prometteuses d'abord.
 // robots.txt n'est consulté que pour 200 adresses au plus : une page piégée peut contenir des milliers de liens.

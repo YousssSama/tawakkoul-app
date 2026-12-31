@@ -3,6 +3,8 @@ const UA = 'carte-halal-locale/1.0';
 const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 // Certains sites laissent parfois une connexion sans réponse : des essais courts valent mieux qu'une longue attente.
+// Certaines fiches ont un e-mail ou « no » à la place du site : on ne garde qu'une vraie adresse web.
+export const siteOf = (v) => String(v || '').split(/;| /)[0].match(/^(?:https?:\/\/)?[^\s@/]+\.[a-z]{2,}(?:[/?#:].*)?$/i)?.[0] || '';
 export async function request(url, { timeout = 6_000, tries = 3, ...options } = {}) {
   for (let n = 1; ; n++) {
     try {
@@ -47,7 +49,7 @@ export async function fetchOsm(zone, { before = '', timeout = 25 } = {}) {
       address: t['addr:street'] ? text([t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ')) : '',
       zip: text(t['addr:postcode']), city: text(t['addr:city']),
       lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon,
-      phone: text(t.phone || t['contact:phone']), cuisine: text(t.cuisine).replace(/;/g, ', ').replace(/_/g, ' '),
+      site: siteOf(t.website || t['contact:website']), phone: text(t.phone || t['contact:phone']), cuisine: text(t.cuisine).replace(/;/g, ', ').replace(/_/g, ' '),
       halal: t['diet:halal'] || (/halal/i.test(t.name) ? 'name' : 'unknown'),
       updated: (e.timestamp || '').slice(0, 10), link: `https://www.openstreetmap.org/${e.type}/${e.id}`,
     };

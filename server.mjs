@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { distanceKm } from './public/merge.js';
 import { pickCities, findRestos, closeNames } from './public/recherche.js';
+import { sitePhotos, streetView } from './photos.mjs';
 import { request, text, fetchOsm, fetchFrance } from './osm.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -40,7 +41,7 @@ async function avs({ lat, lng, radius }) {
       .filter((r) => r.active && r.displayInTheWebSite)
       .map((r) => ({
         id: `avs-${r.id}`, name: text(r.name), address: text(r.address), zip: text(r.zipCode), city: text(r.city),
-        lat: Number(r.latitude), lng: Number(r.longitude), ref: text(r.agreementNumber),
+        lat: Number(r.latitude), lng: Number(r.longitude), ref: text(r.agreementNumber), site: text(r.webSite),
         link: 'https://avs.fr/etablissements/',
       }));
   });
@@ -49,7 +50,12 @@ async function avs({ lat, lng, radius }) {
 
 // ARGML et Achahada : une seule requête, celle que fait leur propre carte publique.
 // Le résultat ne reste que quelques minutes en mémoire, rien n'est enregistré.
-function storeLocator({ key, base, max, link, filter }) {
+// Ces cartes donnent aussi une image par resto : une photo de façade chez l'un, souvent un logo chez l'autre.
+function storeImage(thumb, own) {
+  const src = text(String(thumb || '').match(/src="([^"]+)"/)?.[1]);
+  return /^https:/.test(src) && !own.test(src) ? src : '';
+}
+function storeLocator({ key, base, max, link, filter, own, image = (u) => u }) {
   return ({ lat, lng, radius }) =>
     cached(`${key}:${lat.toFixed(3)},${lng.toFixed(3)},${radius}`, 10 * MIN, async () => {
       const q = new URLSearchParams({ action: 'store_search', lat, lng, max_results: max, search_radius: radius });
@@ -60,15 +66,17 @@ function storeLocator({ key, base, max, link, filter }) {
       const items = rows.map((r) => ({
         id: `${key}-${r.id}`, name: text(r.store), address: text([r.address, r.address2].filter(Boolean).join(', ')),
         zip: text(r.zip), city: text(r.city), lat: Number(r.lat), lng: Number(r.lng), phone: text(r.phone), link,
+        photo: image(storeImage(r.thumb, own)),
       }));
       return { items: near(items, lat, lng, radius), capped: rows.length >= max };
     });
 }
 const argml = storeLocator({
-  key: 'argml', base: 'https://argml.com', max: 25, link: 'https://argml.com/certifies/les-restaurants-certifies/',
+  key: 'argml', base: 'https://argml.com', max: 25, link: 'https://argml.com/certifies/les-restaurants-certifies/', own: /logo/i,
 });
 const achahada = storeLocator({
   key: 'achahada', base: 'https://achahada.com', max: 20, link: 'https://achahada.com/les-restaurants/', filter: '29',
+  own: /cropped-main_logo/i, image: (u) => u.replace(/-\d+x\d+(?=\.\w+$)/, ''), // la vignette fait 150 px, on prend l'original
 });
 
 // OpenStreetMap : toute la France est gardée dans un fichier local, relu en arrière-plan une fois par semaine.
@@ -123,15 +131,18 @@ async function assalam({ lat, lng, radius }) {
     const html = await request(ASSALAM);
     // Chaque fiche : une image dont le texte dit « restaurant X », puis l'adresse.
     const cards = [...html.matchAll(/alt="restaurant ([^"]+)"[\s\S]*?<p[^>]*>([\s\S]*?\d{5}[\s\S]*?)<\/p>/gi)];
+    // L'image est dans la même balise que son texte, juste avant.
+    const photoOf = (card) => html.slice(html.lastIndexOf('<img', card.index), card.index).match(/\sdata-src="(https:[^"]+)"/)?.[1] || '';
     if (!cards.length) throw new Error('la page a changé, aucune fiche lue');
-    const items = await Promise.all(cards.map(async ([, alt, where], n) => {
+    const items = await Promise.all(cards.map(async (card, n) => {
+      const [, alt, where] = card;
       const raw = text(alt).replace(/ nancy$/i, '').toLowerCase();
       const address = text(where);
       const [place] = await geocode(address, 1);
       if (!place || place.score < 0.5) { console.error('[assalam] adresse introuvable :', address); return null; }
       return {
         id: `assalam-${n}`, name: NAMES[raw] || raw.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase()),
-        address: address.replace(/,?\s*\d{5}.*$/, ''), zip: place.zip, city: place.city, lat: place.lat, lng: place.lng, link: ASSALAM,
+        address: address.replace(/,?\s*\d{5}.*$/, ''), zip: place.zip, city: place.city, lat: place.lat, lng: place.lng, link: ASSALAM, photo: photoOf(card),
       };
     }));
     return items.filter(Boolean);
@@ -177,7 +188,7 @@ const writeMine = (list) => writeSafe(MINE, JSON.stringify(list, null, 2));
 let queue = Promise.resolve();
 const locked = (job) => (queue = queue.catch(() => {}).then(job)); // une écriture à la fois
 
-const CERTS = ['avs', 'achahada', 'argml', 'assalam', 'viande', 'tawakkoul', 'autre', 'aucun'];
+const CERTS = ['avs', 'achahada', 'argml', 'assalam', 'halalservices', 'alajna', 'viande', 'tawakkoul', 'autre', 'aucun'];
 async function geocode(q, limit = 5) {
   const data = await getJson(`https://data.geopf.fr/geocodage/search?${new URLSearchParams({ q, limit })}`);
   return (data.features || []).map((f) => ({
@@ -233,6 +244,18 @@ async function searchByName(q, from) {
   return { ...found, missing, close: found.best ? [] : closeNames(q, Object.values(lists).flat()) };
 }
 
+// Sites connus d'un resto affiché : on part de ses numéros de fiche, jamais d'une adresse envoyée par la page.
+async function sitesOf(ids, at) {
+  const lists = await Promise.all(['avs', 'mine', 'supplied', 'osm', 'overture'].map((s) => SOURCES[s]({ ...at, radius: 0.5 }).then((d) => d.items, () => [])));
+  const all = lists.flat().filter((r) => ids.includes(r.id)).map((r) => r.site || r.certs?.[0]?.url).filter((u) => URL.canParse(u || ''));
+  return [...new Map(all.map((u) => [new URL(u).hostname, u])).values()].slice(0, 2);
+}
+async function photosOf(ids, at) {
+  const found = await Promise.all((await sitesOf(ids, at)).map((site) =>
+    cached(`photos:${site}`, 12 * 60 * MIN, () => sitePhotos(site)).catch((e) => { console.error('[photos]', new URL(site).hostname, e.message); return null; })));
+  return { sites: found.filter(Boolean) };
+}
+
 // Page d'erreur pour un navigateur ; les appels de l'appli reçoivent toujours du JSON.
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const ERRORS = {
@@ -268,6 +291,13 @@ async function route(req, url) {
   if (p === '/api/geocode') {
     const q = (url.searchParams.get('q') || '').trim().slice(0, 200);
     return q.length < 3 ? [] : places(q);
+  }
+  if (p === '/api/config') return { google: (await readFile(path.join(ROOT, 'donnees', 'cle-google.txt'), 'utf8').catch(() => '')).trim() };
+  if (p === '/api/photos' || p === '/api/street') {
+    const [lat, lng] = ['lat', 'lng'].map((k) => Number(url.searchParams.get(k) || NaN));
+    if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw new HttpError(400, 'Zone invalide.');
+    if (p === '/api/photos') return photosOf((url.searchParams.get('ids') || '').split(',').slice(0, 10), { lat, lng });
+    return { street: await cached(`rue:${lat.toFixed(5)},${lng.toFixed(5)}`, 12 * 60 * MIN, () => streetView({ lat, lng })).catch((e) => { console.error('[rue]', e.message); return null; }) };
   }
   if (p === '/api/search') {
     const q = (url.searchParams.get('q') || '').trim().slice(0, 100);

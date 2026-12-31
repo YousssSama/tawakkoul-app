@@ -1,6 +1,8 @@
 import { mergeAll, countKinds, distanceKm, LABELS } from './merge.js';
 import { matchResto, decide, GOOD } from './recherche.js';
 import { words } from './texte.js';
+import { gallery, setupPhotos } from './photos.js';
+import { drawCertifs } from './certifs.js';
 
 const $ = (id) => document.getElementById(id);
 const KINDS = {
@@ -16,7 +18,8 @@ const KINDS = {
 const SOURCES = { avs: 'AVS', achahada: 'Achahada', argml: 'Mosquée de Lyon', assalam: 'Assalam Tomblaine', mine: 'Mes ajouts', supplied: 'Viande certifiée', osm: 'OpenStreetMap', overture: 'Overture Maps' };
 const MY_CERTS = {
   avs: 'Certificat AVS vu sur place', achahada: 'Certificat Achahada vu sur place',
-  argml: 'Certificat Mosquée de Lyon vu sur place', assalam: 'Certificat Assalam vu sur place', viande: 'Dit acheter de la viande certifiée', tawakkoul: 'Trouvé sur Tawakkoul',
+  argml: 'Certificat Mosquée de Lyon vu sur place', assalam: 'Certificat Assalam vu sur place',
+  halalservices: 'Certificat Halal Services vu sur place', alajna: 'Certificat Alajna vu sur place', viande: 'Dit acheter de la viande certifiée', tawakkoul: 'Trouvé sur Tawakkoul',
   autre: 'Autre certificat', aucun: 'Pas de certificat',
 };
 const css = getComputedStyle(document.documentElement);
@@ -75,21 +78,27 @@ function setFilter(k, on) {
   render();
 }
 
-// ---------- petit écran : la liste ou la carte, jamais les deux ----------
+// ---------- vues : liste, carte (petit écran seulement) et certifications ----------
 const mobile = matchMedia('(max-width: 820px)');
 const onMap = () => location.hash === '#carte';
+const onCerts = () => location.hash === '#certifications';
+const panel = document.querySelector('.panel');
+const scrolled = (y) => { if (mobile.matches) window.scrollTo(0, y); else panel.scrollTop = y; };
+let wanted = null; // certification demandée depuis une fiche
 history.scrollRestoration = 'manual'; // on replace nous-mêmes la liste au bon endroit
 const mapVisible = () => !mobile.matches || onMap();
 // L'adresse de la page dit quelle vue est ouverte : le bouton retour du téléphone ramène donc à la liste.
 function applyView() {
-  const before = document.body.dataset.view, next = onMap() ? 'map' : 'list';
-  if (before === 'list' && next === 'map') listScroll = window.scrollY;
+  const before = document.body.dataset.view, next = onCerts() ? 'certs' : onMap() && mobile.matches ? 'map' : 'list';
+  if (before === 'list' && next !== 'list') listScroll = mobile.matches ? window.scrollY : panel.scrollTop;
   document.body.dataset.view = next;
   if (mobile.matches && next === 'map') window.scrollTo(0, 0);
   for (const a of $('views').children) {
-    if ((a.hash === '#carte') === (next === 'map')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (a.hash === { list: '#liste', map: '#carte', certs: '#certifications' }[next]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
-  if (mapVisible()) {
+  if (next === 'certs') $('certs-open').setAttribute('aria-current', 'page'); else $('certs-open').removeAttribute('aria-current');
+  if (next === 'certs' && before !== 'certs') showCertif();
+  if (mapVisible() && next !== 'certs') {
     map.invalidateSize({ animate: false });
     const r = restos.find((x) => x.id === openId);
     if (r && mobile.matches) map.setView([r.lat, r.lng], Math.max(map.getZoom() || 0, 15), { animate: false });
@@ -98,7 +107,8 @@ function applyView() {
   render();
   // La fiche couvre le bas de la carte : le resto se place au milieu de ce qui reste visible.
   if (mobile.matches && next === 'map' && !$('card').hidden) map.panBy([0, ($('card').offsetHeight + 26) / 2], { animate: false });
-  if (mobile.matches && next === 'list' && before === 'map') {
+  if (next === 'list' && before === 'certs') scrolled(listScroll); // exactement là où on était
+  else if (mobile.matches && next === 'list' && before === 'map') {
     const open = openId && $(`r-${openId}`);
     if (open) open.scrollIntoView({ block: 'center' }); else window.scrollTo(0, listScroll);
   }
@@ -371,6 +381,11 @@ function render() {
   if (!shown.length && loading.length && !found) {
     $('list').append(...Array.from({ length: 6 }, () => el('li', { className: 'ghost', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'))));
   }
+  // Peu de certifiés : on dit que les listes officielles s'arrêtent là, pour ne pas laisser croire à un oubli.
+  const complete = ['avs', 'achahada', 'argml', 'assalam'].every((s) => status[s] === 'ok' && KINDS[s].on);
+  if (!found && complete && certified < 5) {
+    $('list').append(el('li', { className: 'more' }, el('p', {}, `${certified ? 'Aucun autre resto certifié' : 'Aucun resto certifié'} dans cette zone sur les listes d’AVS, d’Achahada, de la Mosquée de Lyon et d’Assalam.`)));
+  }
   // Ce que les filtres masquent par défaut reste annoncé en bas de liste.
   const visible = new Set(shown);
   for (const [k, what] of [['declared', 'déclarés halal, sans certificat vérifié'], ['unknown', 'à vérifier : personne n’a précisé s’ils sont halal']]) {
@@ -406,11 +421,13 @@ function render() {
 // La liste est reconstruite à chaque changement : on remet le clavier là où il était.
 function focusedInList() {
   const active = document.activeElement, item = active?.closest?.('#list .resto');
-  return item && { id: item.id, index: [...item.querySelectorAll('a, button')].indexOf(active) };
+  if (!item) return null;
+  const all = [...item.querySelectorAll('a, button')], index = all.indexOf(active);
+  return { id: item.id, index: index ? index - all.length : 0 }; // depuis la fin : les photos arrivent au début de la fiche
 }
 function restoreFocus(f) {
   const targets = f && $(f.id)?.querySelectorAll('a, button');
-  if (targets?.length) (targets[f.index] || targets[0]).focus({ preventScroll: true });
+  if (targets?.length) ([...targets].at(f.index) || targets[0]).focus({ preventScroll: true });
 }
 const focusRow = (r) => { if (r) $(`r-${r.id}`)?.querySelector('button').focus(); };
 
@@ -468,7 +485,7 @@ const OSM_TEXT = {
 };
 const proof = (kind, text, ...extra) => el('li', {}, dot(kind), el('div', {}, el('p', {}, text), ...extra));
 const links = (...items) => el('div', { className: 'links' }, ...items);
-const explain = (k, label) => el('button', { type: 'button', className: 'link', onclick: () => openAbout(k) }, label);
+const explain = (k, label) => el('button', { type: 'button', className: 'link', onclick: () => { wanted = k; location.hash = '#certifications'; } }, label);
 function proofLine(p) {
   if (LABELS.includes(p.source)) {
     return proof(p.source, el('span', {}, `Sur la liste officielle ${KINDS[p.source].name}`, p.ref ? el('span', {}, ', agrément ', el('span', { className: 'ref' }, p.ref)) : null, '.'),
@@ -495,12 +512,13 @@ function proofLine(p) {
 function detail(r, inCard = false) {
   const place = encodeURIComponent([r.name, r.address, r.city].filter(Boolean).join(' '));
   return el('div', { className: 'detail' },
+    gallery(r, r.name, { el, api }),
     r.withdrawn ? el('p', { className: 'warn' }, 'Achahada indique avoir retiré l’agrément d’un resto de ce nom à cet endroit. ', link('https://achahada.com/resiliations/', 'Voir leur liste')) : null,
     r.sameDoor ? el('p', { className: 'warn' }, `Même adresse que ${r.sameDoor}, qui est certifié. C’est peut-être son ancien nom.`) : null,
     el('ul', {}, ...r.proofs.map(proofLine)),
     el('div', { className: 'go' },
       go(`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`, 'route', 'Itinéraire', true),
-      go(`https://www.google.com/maps/search/?api=1&query=${place}`, 'star', 'Avis et horaires'),
+      go(`https://www.google.com/maps/search/?api=1&query=${place}`, 'star', 'Avis et photos'),
       r.phone ? el('a', { className: 'btn', href: `tel:${r.phone.replace(/[^\d+]/g, '')}` }, icon('phone'), r.phone) : null,
       found ? el('button', { type: 'button', className: 'btn', onclick: () => around(r) }, icon('around'), 'Restos autour') : null,
       inCard ? el('button', { type: 'button', className: 'btn square', 'aria-label': 'Fermer la fiche', onclick: () => toggle(r.id) }, icon('close')) : el('a', { href: '#carte', className: 'btn tomap' }, icon('map'), 'Sur la carte')));
@@ -508,6 +526,7 @@ function detail(r, inCard = false) {
 const go = (href, sign, label, main = false) => el('a', { className: main ? 'btn main' : 'btn', href, target: '_blank', rel: 'noopener' }, icon(sign), label);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function toggle(id, fromMap = false) {
+  if (onCerts()) { location.hash = '#liste'; applyView(); } // resto touché sur la carte pendant la lecture des certifications
   openId = openId === id && !fromMap ? null : id;
   pressed = openId;
   render();
@@ -597,15 +616,22 @@ function openAdd(name = '') {
   if (name) $('add-form').elements.name.value = name;
   $('add').showModal();
 }
-// L'aide s'ouvre sur le label demandé depuis une fiche.
-function openAbout(k) {
-  for (const li of $('about').querySelectorAll('.labels li')) li.classList.toggle('lit', li.id === `about-${k}`);
-  $('about').showModal();
-  if (k) $(`about-${k}`)?.scrollIntoView({ block: 'nearest' }); else $('about').scrollTop = 0;
+// L'onglet s'ouvre sur la certification demandée depuis une fiche, sinon en haut.
+function showCertif() {
+  const target = wanted && $(`certif-${wanted}`);
+  for (const d of $('certs-list').querySelectorAll('details')) d.open = d === target;
+  for (const li of $('certs').querySelectorAll('.labels li')) li.classList.toggle('lit', li === target);
+  scrolled(0);
+  if (target) target.scrollIntoView({ block: 'center' });
+  const focus = target ? target.querySelector('summary') || target : $('certs-title');
+  if (!focus.matches('summary')) focus.tabIndex = -1;
+  focus.focus({ preventScroll: true });
+  wanted = null;
 }
-$('about-open').addEventListener('click', () => openAbout());
-$('about-close').addEventListener('click', () => $('about').close());
-$('about').addEventListener('click', (e) => { if (e.target === $('about')) $('about').close(); }); // clic à côté
+setupPhotos();
+drawCertifs($('certs-list'), el);
+$('certs-open').addEventListener('click', () => { location.hash = onCerts() ? '#liste' : '#certifications'; });
+$('certs-back').addEventListener('click', () => { location.hash = '#liste'; });
 $('add-open').addEventListener('click', () => openAdd());
 $('back').addEventListener('click', backToZone);
 $('add-cancel').addEventListener('click', () => $('add').close());

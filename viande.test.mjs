@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findCerts, toText } from './outils/maj-viande.mjs';
+import { findCerts, toText, SKIP } from './outils/maj-viande.mjs';
 
 const names = (html) => findCerts(toText(html)).map((c) => c.name);
 
@@ -29,4 +29,12 @@ test('« certification AVS non trouvée » ne compte pas', () => {
 });
 test('les accents codés sont lus', () => {
   assert.match(toText('<p>fra&icirc;che r&ocirc;tisserie go&ucirc;ts</p>'), /fraîche rôtisserie goûts/);
+});
+test('Halal Services et Alajna sont reconnus, pas l’expression anglaise', () => {
+  assert.deepEqual(names('<p>Viande certifiée Halal-Services et poulet halal Al Ajna</p>'), ['Halal Services', 'Alajna']);
+  assert.deepEqual(names('<p>We offer halal services for your wedding</p>'), []);
+});
+test('une page d’annuaire n’est jamais prise pour le site du resto', () => {
+  assert.ok(SKIP.test('mon-resto-halal.com') && SKIP.test('www.pagesjaunes.fr'));
+  assert.ok(!SKIP.test('monresto-halal.fr'));
 });

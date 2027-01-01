@@ -18,6 +18,7 @@ L’adresse Vercel est ouverte : toute personne qui la connaît voit la carte. L
 
 1. Dans Vercel, importer ce dépôt et laisser le préréglage « Other ».
 2. Cliquer sur Deploy, puis ouvrir l’adresse sur le téléphone.
+3. Pour l’avoir comme une appli : sur iPhone, dans Safari, Partager puis « Sur l’écran d’accueil » ; sur Android, dans Chrome, le menu ⋮ puis « Ajouter à l’écran d’accueil ».
 
 Après un changement de variable, il faut redéployer.
 

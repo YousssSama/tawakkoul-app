@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Mes restos halal",
+  "short_name": "Restos halal",
+  "description": "Les restos halal autour de toi, avec la preuve de chaque certification.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1f1a3d",
+  "background_color": "#1f1a3d",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
